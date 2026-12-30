@@ -19,7 +19,20 @@ Un editor visivo, libero e gratuito, per fare siti in HTML e CSS. Disegni la pag
 
 I siti hanno una larghezza fissa, pensata per lo schermo di un computer: non c'è una versione per il telefono.
 
-## Provarlo
+## Scaricarlo per Mac
+
+Scarica il file `VisiWeb-1.6-Mac.zip` dalla pagina delle [versioni](https://github.com/silfox70/visiweb/releases/latest). Serve un Mac con Apple Silicon (M1 o più recente) e macOS 13 o successivo: sui Mac con processore Intel non funziona.
+
+L'app non è registrata presso Apple, quindi la prima volta il Mac la blocca:
+
+1. Apri lo zip con un doppio clic e sposta VisiWeb nella cartella Applicazioni.
+2. Apri VisiWeb: il Mac dice che non può verificarla. Chiudi l'avviso, senza spostarla nel Cestino.
+3. Apri Impostazioni di Sistema, Privacy e sicurezza, scorri fino a Sicurezza e premi "Apri comunque".
+4. Conferma con "Apri", e con la tua password se la chiede. Dalla volta dopo si apre normalmente.
+
+Fallo solo se hai scaricato l'app da questa pagina.
+
+## Avviarlo dal sorgente
 
 Serve [Node.js](https://nodejs.org/) 22 o più recente.
 
@@ -30,7 +43,7 @@ npm start
 
 È scritto per Mac, Windows e Linux. Finora le prove automatiche girano su Linux, e l'unico pacchetto pronto è quello per Mac con Apple Silicon (`sh pacchetto-mac.sh cartella`).
 
-Per chi vuole metterci le mani, com'è fatto dentro è spiegato in [LEGGIMI.md](LEGGIMI.md).
+Com'è fatto dentro è spiegato in [LEGGIMI.md](LEGGIMI.md).
 
 ## Licenza
 
