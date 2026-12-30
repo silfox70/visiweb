@@ -347,8 +347,9 @@ const FORMATI: Record<string, string> = { woff2: "woff2", woff: "woff", ttf: "tr
 
 /** Da un nome qualsiasi a uno buono per un file: "Però! Foto" -> "pero-foto". */
 export function nomeFile(nome: string, riserva: string): string {
-  return nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  const n = nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
     .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || riserva;
+  return /^(con|prn|aux|nul|com\d|lpt\d)$/.test(n) ? `${n}-1` : n; // nomi che Windows tiene per sé
 }
 
 export function sitoVuoto(): Sito {

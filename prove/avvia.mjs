@@ -3,12 +3,12 @@
 import { _electron } from "playwright-core";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 
 export const errori = [];
 export const passo = (t) => console.log("ok", t);
 export const dir = mkdtempSync(join(tmpdir(), "prova-"));
-export const presa = join(dir, "claude.sock");
+export const presa = process.platform === "win32" ? `\\\\.\\pipe\\${basename(dir)}` : join(dir, "claude.sock");
 /** Il testo intero nel riquadro del codice: a schermo ci sono solo le righe che si vedono. */
 export const codice = async (w) => {
   await w.click("#copia"); await w.waitForTimeout(20);
@@ -24,8 +24,10 @@ export function conMenu(w) {
   };
 }
 export async function avvia(ambiente = {}) {
+  const pronta = process.env.VISIWEB_APP; // per provare il programma già impacchettato invece del sorgente
   const app = await _electron.launch({
-    args: [`--user-data-dir=${join(dir, "dati")}`, ...(process.getuid?.() === 0 ? ["--no-sandbox"] : []), "."],
+    ...(pronta ? { executablePath: pronta, chromiumSandbox: true } : {}),
+    args: [`--user-data-dir=${join(dir, "dati")}`, ...(process.getuid?.() === 0 ? ["--no-sandbox"] : []), ...(pronta ? [] : ["."])],
     env: { ...process.env, EDITOR_VISIVO_PRESA: presa, ...ambiente }, timeout: 15000,
   });
   const w = await app.firstWindow({ timeout: 10000 });

@@ -1,0 +1,34 @@
+# Prova VisiWeb, gia' impacchettato, su un Windows vero e su un Mac vero.
+name: Prove
+on:
+  push:
+    branches: [prove-sistemi]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prove:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { sistema: windows-latest, piattaforma: win32, arch: x64, programma: "fuori/VisiWeb-win32-x64/VisiWeb.exe", icona: icona/icona.ico }
+          - { sistema: macos-latest, piattaforma: darwin, arch: arm64, programma: "fuori/VisiWeb-darwin-arm64/VisiWeb.app/Contents/MacOS/VisiWeb", icona: icona/icona.icns }
+    runs-on: ${{ matrix.sistema }}
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run build
+      - run: npx electron-packager . VisiWeb --platform=${{ matrix.piattaforma }} --arch=${{ matrix.arch }} --out=fuori --overwrite --no-asar --icon=${{ matrix.icona }} --ignore="$(cat pacchetto-ignora.txt)"
+      - name: Prove sul programma impacchettato
+        run: |
+          mkdir -p scatti
+          export VISIWEB_APP="$PWD/${{ matrix.programma }}" SCATTI="$PWD/scatti"
+          node prove/tutte.mjs prova codice pagine progetto fasce spazio elementi modelli disegno caratteri esci tabelle clic sfondo stili raccolte social claude chiudi moduli forza

@@ -617,8 +617,8 @@ function menu(): Menu {
       label: "Inserisci",
       submenu: [
         clic("Testo", "piu-testo"), clic("Immagine…", "piu-immagine"), clic("Riquadro", "piu-riquadro"), clic("Pulsante", "piu-pulsante"), separa,
-        clic("Fascia a tutta larghezza", "piu-fascia"), clic("Tabella", "piu-tabella"), clic("Elenco a righe", "piu-elenco"), separa,
-        clic("Galleria…", "piu-galleria"), clic("Prima e dopo…", "piu-confronto"), clic("Video o audio…", "piu-media"), clic("Modulo di contatto", "piu-modulo"), clic("File da scaricare…", "piu-file"), clic("Codice HTML", "piu-codice"), separa, clic("Area riservata", "piu-riservata"),
+        clic("Fascia a tutta larghezza", "piu-fascia"), clic("Tabella", "piu-tabella"), clic("Elenco a righe", "piu-elenco"), clic("Elenco degli articoli", "piu-blog"), clic("Elenco del catalogo", "piu-catalogo"), separa,
+        clic("Galleria…", "piu-galleria"), clic("Prima e dopo…", "piu-confronto"), clic("Video o audio…", "piu-media"), clic("Collegamenti ai social…", "piu-social"), clic("Modulo di contatto", "piu-modulo"), clic("File da scaricare…", "piu-file"), clic("Codice HTML", "piu-codice"), separa, clic("Area riservata", "piu-riservata"),
       ],
     },
     {
@@ -631,7 +631,7 @@ function menu(): Menu {
     {
       label: "Sito",
       submenu: [
-        clic("Colori e stili…", "apri-stili"), clic("Sfondo…", "apri-sfondo"), clic("Caratteri…", "apri-caratteri"), clic("Favicon…", "apri-favicon"), clic("Impostazioni del sito…", "apri-sito"), clic("Area riservata…", "apri-riservata"), clic("Controllo…", "apri-controllo"), clic("Usa con Claude…", "apri-claude"), separa,
+        clic("Blog…", "apri-blog"), clic("Catalogo…", "apri-catalogo"), separa, clic("Colori e stili…", "apri-stili"), clic("Sfondo…", "apri-sfondo"), clic("Caratteri…", "apri-caratteri"), clic("Favicon…", "apri-favicon"), clic("Impostazioni del sito…", "apri-sito"), clic("Area riservata…", "apri-riservata"), clic("Controllo…", "apri-controllo"), clic("Usa con Claude…", "apri-claude"), separa,
         clic("Invia al server…", "apri-pubblica", "CmdOrCtrl+Shift+U"),
       ],
     },
@@ -651,9 +651,11 @@ app.on("second-instance", () => { if (finestra.isMinimized()) finestra.restore()
 
 app.whenReady().then(async () => {
   finestra = new BrowserWindow({
-    width: 1520, height: 940, minWidth: 1100, minHeight: 560,
+    width: 1520, height: 940, minWidth: 1100, minHeight: 560, ...(process.platform === "linux" ? { icon: join(import.meta.dirname, "icona.png") } : {}),
     webPreferences: { preload: join(import.meta.dirname, "preload.cjs"), sandbox: true, contextIsolation: true },
   });
+  // Su Windows e Linux i menù sono già nella finestra: quelli di sistema restano solo per le scorciatoie.
+  if (process.platform !== "darwin") finestra.setMenuBarVisibility(false);
   // La finestra mostra solo l'editor: niente navigazione e niente finestre nuove.
   finestra.webContents.on("will-navigate", (e) => e.preventDefault());
   finestra.webContents.setWindowOpenHandler(() => ({ action: "deny" }));

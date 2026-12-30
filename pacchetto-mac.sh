@@ -6,8 +6,9 @@ npm run build
 npx electron-packager . "VisiWeb" --platform=darwin --arch=arm64 --out="$1" --overwrite --no-asar \
   --icon=icona/icona.icns \
   --app-bundle-id=it.rc-retrocomputer.editor-visivo \
-  --ignore='^/(src|prove|modelli|icona|node_modules|tsconfig\.json|costruisci\.mjs|pacchetto-mac\.sh|LEGGIMI\.md|README\.md|ECCEZIONE\.md|immagini|\.git)'
+  --ignore="$(cat pacchetto-ignora.txt)"
 cd "$1/VisiWeb-darwin-arm64"
+chmod -R u=rwX,go=rX "VisiWeb.app"
 rcodesign sign "VisiWeb.app"
 rm -f "../VisiWeb (Mac).zip"
 zip -qry "../VisiWeb (Mac).zip" "VisiWeb.app"

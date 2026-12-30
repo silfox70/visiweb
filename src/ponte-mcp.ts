@@ -31,7 +31,7 @@ function chiedi(strumento: string, argomenti: unknown): Promise<Contenuto[]> {
   });
 }
 
-const server = new McpServer({ name: "editor-visivo", version: "1.6.0" }, {
+const server = new McpServer({ name: "editor-visivo", version: "1.6.1" }, {
   instructions:
     "VisiWeb disegna una pagina web a posizioni fisse, in pixel, con l'origine in alto a sinistra. " +
     "Il sito ha una o più pagine: gli strumenti lavorano su quella aperta, che cambi con vai_a_pagina. " +
