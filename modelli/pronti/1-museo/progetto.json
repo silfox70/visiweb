@@ -1,0 +1,1639 @@
+{
+ "versione": 4,
+ "lingua": "it",
+ "indirizzo": "",
+ "icona": "museo-icona.png",
+ "colori": [
+  {
+   "id": "c1",
+   "nome": "Nero dei testi",
+   "valore": "#141414"
+  },
+  {
+   "id": "c2",
+   "nome": "Bianco degli sfondi",
+   "valore": "#ffffff"
+  },
+  {
+   "id": "c3",
+   "nome": "Bianco dei testi",
+   "valore": "#ffffff"
+  },
+  {
+   "id": "c4",
+   "nome": "Grigio chiaro",
+   "valore": "#e8e8e5"
+  },
+  {
+   "id": "c5",
+   "nome": "Nero degli sfondi",
+   "valore": "#141414"
+  },
+  {
+   "id": "c6",
+   "nome": "Rosso",
+   "valore": "#cf2e1c"
+  },
+  {
+   "id": "c7",
+   "nome": "Rosso 2",
+   "valore": "#a82113"
+  },
+  {
+   "id": "c8",
+   "nome": "Grigio chiaro 2",
+   "valore": "#d9d9d5"
+  },
+  {
+   "id": "c9",
+   "nome": "Grigio",
+   "valore": "#5a5a56"
+  }
+ ],
+ "stili": [
+  {
+   "id": "s1",
+   "nome": "Testo",
+   "carattere": "Archivo",
+   "corpo": 17,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.5,
+   "spaziatura": 0,
+   "colore": "#ffffff",
+   "usa": {
+    "colore": "c3"
+   }
+  },
+  {
+   "id": "s2",
+   "nome": "Sottotitolo",
+   "carattere": "Archivo",
+   "corpo": 60,
+   "peso": 700,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": -1.5,
+   "colore": "#141414",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s3",
+   "nome": "Testo piccolo",
+   "carattere": "Archivo",
+   "corpo": 16,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.5,
+   "spaziatura": 0,
+   "colore": "#141414",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s4",
+   "nome": "Testo grande",
+   "carattere": "Archivo",
+   "corpo": 19,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.5,
+   "spaziatura": 0,
+   "colore": "#ffffff",
+   "usa": {
+    "colore": "c3"
+   }
+  },
+  {
+   "id": "s5",
+   "nome": "Titolo",
+   "carattere": "Archivo",
+   "corpo": 124,
+   "peso": 700,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 0.92,
+   "spaziatura": -4,
+   "colore": "#141414",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s6",
+   "nome": "Titolo piccolo",
+   "carattere": "Archivo",
+   "corpo": 96,
+   "peso": 700,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": -3,
+   "colore": "#141414",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s7",
+   "nome": "Titolo piccolo 2",
+   "carattere": "Archivo",
+   "corpo": 84,
+   "peso": 700,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": -2.6,
+   "colore": "#141414",
+   "usa": {
+    "colore": "c1"
+   }
+  }
+ ],
+ "font": [
+  {
+   "nome": "Archivo",
+   "generico": "sans-serif",
+   "facce": [
+    {
+     "file": "archivo-variabile-ext.woff2",
+     "pesoMin": 100,
+     "pesoMax": 900,
+     "corsivo": false,
+     "intervallo": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+    },
+    {
+     "file": "archivo-variabile.woff2",
+     "pesoMin": 100,
+     "pesoMax": 900,
+     "corsivo": false,
+     "intervallo": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+    },
+    {
+     "file": "archivo-variabile-corsivo-ext.woff2",
+     "pesoMin": 100,
+     "pesoMax": 900,
+     "corsivo": true,
+     "intervallo": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+    },
+    {
+     "file": "archivo-variabile-corsivo.woff2",
+     "pesoMin": 100,
+     "pesoMax": 900,
+     "corsivo": true,
+     "intervallo": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+    }
+   ]
+  }
+ ],
+ "comuni": [
+  {
+   "id": "testo-1",
+   "x": 0,
+   "y": 30,
+   "larghezza": 400,
+   "link": "pagina:home",
+   "usa": {
+    "colore": "c1"
+   },
+   "tipo": "testo",
+   "tratti": [
+    {
+     "testo": "Museo della Radio"
+    }
+   ],
+   "ruolo": "p",
+   "carattere": "Archivo",
+   "corpo": 20,
+   "peso": 700,
+   "corsivo": false,
+   "sottolineato": false,
+   "maiuscolo": false,
+   "interlinea": 1.5,
+   "spaziatura": 0,
+   "allineamento": "left",
+   "colore": "#141414"
+  },
+  {
+   "id": "menu-1",
+   "x": 700,
+   "y": 30,
+   "larghezza": 500,
+   "css": "justify-content: flex-end;",
+   "usa": {
+    "colore": "c1",
+    "coloreQui": "c6"
+   },
+   "tipo": "menu",
+   "altezza": 32,
+   "carattere": "Archivo",
+   "corpo": 17,
+   "peso": 500,
+   "colore": "#141414",
+   "coloreQui": "#cf2e1c",
+   "spazio": 32,
+   "verticale": false
+  }
+ ],
+ "pagine": [
+  {
+   "id": "p1",
+   "nome": "Home",
+   "titolo": "Museo della Radio",
+   "larghezza": 1200,
+   "altezza": 2890,
+   "sfondo": "#e8e8e5",
+   "usa": {
+    "sfondo": "c4"
+   },
+   "descrizione": "Una collezione di apparecchi radio dagli anni '30 agli anni '70.",
+   "elementi": [
+    {
+     "id": "fascia-1",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 0,
+     "larghezza": 100,
+     "altezza": 800,
+     "colore": "#e8e8e5",
+     "nome": "Apertura",
+     "usa": {
+      "colore": "c4"
+     }
+    },
+    {
+     "id": "testo-2",
+     "x": 0,
+     "y": 150,
+     "larghezza": 700,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s5",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Museo\ndella Radio"
+      }
+     ],
+     "ruolo": "h1",
+     "carattere": "Archivo",
+     "corpo": 124,
+     "peso": 700,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 0.92,
+     "spaziatura": -4,
+     "allineamento": "left",
+     "colore": "#141414"
+    },
+    {
+     "id": "testo-3",
+     "x": 0,
+     "y": 430,
+     "larghezza": 440,
+     "usa": {
+      "colore": "c1"
+     },
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Sessant'anni di voci, musica e notizie, raccontati dagli apparecchi che le hanno portate nelle case."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Archivo",
+     "corpo": 21,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#141414"
+    },
+    {
+     "id": "pulsante-1",
+     "x": 0,
+     "y": 590,
+     "larghezza": 250,
+     "link": "pagina:p2",
+     "usa": {
+      "colore": "c3",
+      "sfondo": "c6",
+      "sfondoSopra": "c7"
+     },
+     "tipo": "pulsante",
+     "altezza": 52,
+     "testo": "Guarda la collezione",
+     "carattere": "Archivo",
+     "corpo": 17,
+     "peso": 600,
+     "colore": "#ffffff",
+     "sfondo": "#cf2e1c",
+     "sfondoSopra": "#a82113",
+     "bordo": 0,
+     "coloreBordo": "#141414",
+     "angoli": 0
+    },
+    {
+     "id": "immagine-1",
+     "x": 520,
+     "y": 150,
+     "larghezza": 680,
+     "link": "pagina:p3",
+     "entrata": "dissolvenza",
+     "tipo": "immagine",
+     "file": "radio-valigetta.svg",
+     "altezza": 510,
+     "descrizione": "Radio portatile rossa e panna, con la maniglia"
+    },
+    {
+     "id": "riquadro-1",
+     "x": 960,
+     "y": 632,
+     "larghezza": 240,
+     "usa": {
+      "colore": "c2"
+     },
+     "tipo": "riquadro",
+     "altezza": 108,
+     "colore": "#ffffff",
+     "bordo": 0,
+     "coloreBordo": "#141414",
+     "angoli": 0
+    },
+    {
+     "id": "testo-4",
+     "x": 978,
+     "y": 646,
+     "larghezza": 210,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s3",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Portatile a valigetta",
+       "grassetto": true
+      },
+      {
+       "testo": "\nAnni '50\nPlastica e metallo"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Archivo",
+     "corpo": 16,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#141414"
+    },
+    {
+     "id": "fascia-2",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 800,
+     "larghezza": 100,
+     "altezza": 660,
+     "colore": "#141414",
+     "nome": "Mostra",
+     "usa": {
+      "colore": "c5"
+     }
+    },
+    {
+     "id": "immagine-2",
+     "x": 0,
+     "y": 890,
+     "larghezza": 560,
+     "sopra": "ingrandisci",
+     "tipo": "immagine",
+     "file": "radio-cattedrale.svg",
+     "altezza": 420,
+     "descrizione": "Radio di legno a forma di cattedrale"
+    },
+    {
+     "id": "testo-5",
+     "x": 660,
+     "y": 950,
+     "larghezza": 540,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s2",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "La radio che riuniva la famiglia"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Archivo",
+     "corpo": 60,
+     "peso": 700,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": -1.5,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "testo-6",
+     "x": 660,
+     "y": 1106,
+     "larghezza": 480,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s4",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Prima del televisore c'era un mobile di legno al centro del salotto. La mostra ricostruisce le sere degli anni '30, con le registrazioni dell'epoca."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Archivo",
+     "corpo": 19,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "pulsante-2",
+     "x": 660,
+     "y": 1250,
+     "larghezza": 200,
+     "link": "pagina:p3",
+     "usa": {
+      "colore": "c1",
+      "sfondo": "c2",
+      "sfondoSopra": "c8"
+     },
+     "tipo": "pulsante",
+     "altezza": 52,
+     "testo": "Leggi la scheda",
+     "carattere": "Archivo",
+     "corpo": 17,
+     "peso": 600,
+     "colore": "#141414",
+     "sfondo": "#ffffff",
+     "sfondoSopra": "#d9d9d5",
+     "bordo": 0,
+     "coloreBordo": "#141414",
+     "angoli": 0
+    },
+    {
+     "id": "fascia-3",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 1460,
+     "larghezza": 100,
+     "altezza": 830,
+     "colore": "#ffffff",
+     "nome": "Elenco",
+     "usa": {
+      "colore": "c2"
+     }
+    },
+    {
+     "id": "testo-7",
+     "x": 0,
+     "y": 1560,
+     "larghezza": 900,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s2",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "La collezione per periodo"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Archivo",
+     "corpo": 60,
+     "peso": 700,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": -1.5,
+     "allineamento": "left",
+     "colore": "#141414"
+    },
+    {
+     "id": "tabella-1",
+     "x": 0,
+     "y": 1680,
+     "larghezza": 1200,
+     "usa": {
+      "colore": "c1",
+      "coloreLinea": "c5",
+      "coloreSopra": "c6"
+     },
+     "tipo": "tabella",
+     "righe": [
+      {
+       "celle": [
+        "Anni '30",
+        "Radio di legno, a cattedrale e da tavolo",
+        "8"
+       ],
+       "link": "pagina:p2"
+      },
+      {
+       "celle": [
+        "Anni '40",
+        "Bachelite e apparecchi popolari",
+        "11"
+       ],
+       "link": "pagina:p2"
+      },
+      {
+       "celle": [
+        "Anni '50",
+        "Le prime portatili, con la maniglia",
+        "9"
+       ],
+       "link": "pagina:p2"
+      },
+      {
+       "celle": [
+        "Anni '60",
+        "Transistor da taschino e mobili stereo",
+        "14"
+       ],
+       "link": "pagina:p2"
+      },
+      {
+       "celle": [
+        "Anni '70",
+        "Radiosveglie e plastica colorata",
+        "6"
+       ],
+       "link": "pagina:p2"
+      }
+     ],
+     "colonne": [
+      {
+       "larghezza": 26,
+       "corpo": 36,
+       "peso": 700
+      },
+      {
+       "larghezza": 66
+      },
+      {
+       "larghezza": 8,
+       "allineamento": "right",
+       "corpo": 26,
+       "peso": 700,
+       "colore": "#cf2e1c"
+      }
+     ],
+     "intestazione": false,
+     "carattere": "Archivo",
+     "corpo": 17,
+     "peso": 400,
+     "colore": "#141414",
+     "coloreSopra": "#cf2e1c",
+     "linea": 1,
+     "coloreLinea": "#141414",
+     "spazio": 20
+    },
+    {
+     "id": "fascia-4",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 2290,
+     "larghezza": 100,
+     "altezza": 480,
+     "colore": "#e8e8e5",
+     "nome": "Visita",
+     "usa": {
+      "colore": "c4"
+     }
+    },
+    {
+     "id": "testo-8",
+     "x": 0,
+     "y": 2390,
+     "larghezza": 460,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s2",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Vieni a trovarci"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Archivo",
+     "corpo": 60,
+     "peso": 700,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": -1.5,
+     "allineamento": "left",
+     "colore": "#141414"
+    },
+    {
+     "id": "testo-9",
+     "x": 0,
+     "y": 2486,
+     "larghezza": 420,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s4",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "L'ingresso è libero. Per i gruppi e le scuole è meglio scrivere qualche giorno prima."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Archivo",
+     "corpo": 19,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#141414"
+    },
+    {
+     "id": "tabella-2",
+     "x": 620,
+     "y": 2394,
+     "larghezza": 580,
+     "usa": {
+      "colore": "c1",
+      "coloreLinea": "c5"
+     },
+     "tipo": "tabella",
+     "righe": [
+      {
+       "celle": [
+        "Da martedì a venerdì",
+        "15 – 19"
+       ]
+      },
+      {
+       "celle": [
+        "Sabato e domenica",
+        "10 – 19"
+       ]
+      },
+      {
+       "celle": [
+        "Lunedì",
+        "Chiuso"
+       ]
+      },
+      {
+       "celle": [
+        "Telefono",
+        "02 0000 0000"
+       ]
+      }
+     ],
+     "colonne": [
+      {
+       "larghezza": 1
+      },
+      {
+       "larghezza": 1,
+       "allineamento": "right",
+       "peso": 700
+      }
+     ],
+     "intestazione": false,
+     "carattere": "Archivo",
+     "corpo": 19,
+     "peso": 400,
+     "colore": "#141414",
+     "coloreSopra": "#cf2e1c",
+     "linea": 1,
+     "coloreLinea": "#141414",
+     "spazio": 15
+    },
+    {
+     "id": "fascia-5",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 2770,
+     "larghezza": 100,
+     "altezza": 120,
+     "colore": "#141414",
+     "nome": "Fondo",
+     "usa": {
+      "colore": "c5"
+     }
+    },
+    {
+     "id": "testo-10",
+     "x": 0,
+     "y": 2816,
+     "larghezza": 600,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Museo della Radio, via dell'Antenna 12"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Archivo",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "testo-11",
+     "x": 700,
+     "y": 2816,
+     "larghezza": 500,
+     "link": "mailto:info@esempio.it",
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "info@esempio.it"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Archivo",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "right",
+     "colore": "#ffffff"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "nome": "Collezione",
+   "titolo": "La collezione, Museo della Radio",
+   "larghezza": 1200,
+   "altezza": 1580,
+   "sfondo": "#e8e8e5",
+   "usa": {
+    "sfondo": "c4"
+   },
+   "descrizione": "Gli apparecchi in mostra, dal legno degli anni '30 alla plastica degli anni '70.",
+   "elementi": [
+    {
+     "id": "fascia-6",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 0,
+     "larghezza": 100,
+     "altezza": 380,
+     "colore": "#e8e8e5",
+     "nome": "Titolo",
+     "usa": {
+      "colore": "c4"
+     }
+    },
+    {
+     "id": "testo-12",
+     "x": 0,
+     "y": 150,
+     "larghezza": 900,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s6",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "La collezione"
+      }
+     ],
+     "ruolo": "h1",
+     "carattere": "Archivo",
+     "corpo": 96,
+     "peso": 700,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": -3,
+     "allineamento": "left",
+     "colore": "#141414"
+    },
+    {
+     "id": "testo-13",
+     "x": 0,
+     "y": 280,
+     "larghezza": 560,
+     "usa": {
+      "colore": "c1"
+     },
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Clicca un apparecchio per leggere la sua scheda."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Archivo",
+     "corpo": 20,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#141414"
+    },
+    {
+     "id": "fascia-7",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 380,
+     "larghezza": 100,
+     "altezza": 1080,
+     "colore": "#e8e8e5",
+     "nome": "Apparecchi",
+     "usa": {
+      "colore": "c4"
+     }
+    },
+    {
+     "id": "riquadro-2",
+     "x": 0,
+     "y": 380,
+     "larghezza": 380,
+     "link": "pagina:p3",
+     "usa": {
+      "colore": "c2"
+     },
+     "tipo": "riquadro",
+     "altezza": 330,
+     "colore": "#ffffff",
+     "bordo": 0,
+     "coloreBordo": "#141414",
+     "angoli": 0
+    },
+    {
+     "id": "immagine-3",
+     "x": 20,
+     "y": 418,
+     "larghezza": 340,
+     "link": "pagina:p3",
+     "sopra": "ingrandisci",
+     "tipo": "immagine",
+     "file": "radio-cattedrale.svg",
+     "altezza": 255,
+     "descrizione": "Radio a cattedrale"
+    },
+    {
+     "id": "testo-14",
+     "x": 0,
+     "y": 726,
+     "larghezza": 380,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Radio a cattedrale",
+       "grassetto": true
+      },
+      {
+       "testo": "\nAnni '30\nLegno di noce, cinque valvole"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Archivo",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#141414"
+    },
+    {
+     "id": "riquadro-3",
+     "x": 410,
+     "y": 380,
+     "larghezza": 380,
+     "link": "pagina:p3",
+     "usa": {
+      "colore": "c2"
+     },
+     "tipo": "riquadro",
+     "altezza": 330,
+     "colore": "#ffffff",
+     "bordo": 0,
+     "coloreBordo": "#141414",
+     "angoli": 0
+    },
+    {
+     "id": "immagine-4",
+     "x": 430,
+     "y": 418,
+     "larghezza": 340,
+     "link": "pagina:p3",
+     "sopra": "ingrandisci",
+     "tipo": "immagine",
+     "file": "radio-bachelite.svg",
+     "altezza": 255,
+     "descrizione": "Radio in bachelite"
+    },
+    {
+     "id": "testo-15",
+     "x": 410,
+     "y": 726,
+     "larghezza": 380,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Radio in bachelite",
+       "grassetto": true
+      },
+      {
+       "testo": "\nAnni '40\nBachelite verde, onde medie"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Archivo",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#141414"
+    },
+    {
+     "id": "riquadro-4",
+     "x": 820,
+     "y": 380,
+     "larghezza": 380,
+     "link": "pagina:p3",
+     "usa": {
+      "colore": "c2"
+     },
+     "tipo": "riquadro",
+     "altezza": 330,
+     "colore": "#ffffff",
+     "bordo": 0,
+     "coloreBordo": "#141414",
+     "angoli": 0
+    },
+    {
+     "id": "immagine-5",
+     "x": 840,
+     "y": 418,
+     "larghezza": 340,
+     "link": "pagina:p3",
+     "sopra": "ingrandisci",
+     "tipo": "immagine",
+     "file": "radio-valigetta.svg",
+     "altezza": 255,
+     "descrizione": "Portatile a valigetta"
+    },
+    {
+     "id": "testo-16",
+     "x": 820,
+     "y": 726,
+     "larghezza": 380,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Portatile a valigetta",
+       "grassetto": true
+      },
+      {
+       "testo": "\nAnni '50\nPlastica e metallo, valvole a batteria"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Archivo",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#141414"
+    },
+    {
+     "id": "riquadro-5",
+     "x": 0,
+     "y": 890,
+     "larghezza": 380,
+     "link": "pagina:p3",
+     "usa": {
+      "colore": "c2"
+     },
+     "tipo": "riquadro",
+     "altezza": 330,
+     "colore": "#ffffff",
+     "bordo": 0,
+     "coloreBordo": "#141414",
+     "angoli": 0
+    },
+    {
+     "id": "immagine-6",
+     "x": 20,
+     "y": 928,
+     "larghezza": 340,
+     "link": "pagina:p3",
+     "sopra": "ingrandisci",
+     "tipo": "immagine",
+     "file": "radio-tascabile.svg",
+     "altezza": 255,
+     "descrizione": "Tascabile a transistor"
+    },
+    {
+     "id": "testo-17",
+     "x": 0,
+     "y": 1236,
+     "larghezza": 380,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Tascabile a transistor",
+       "grassetto": true
+      },
+      {
+       "testo": "\nAnni '60\nSei transistor, antenna telescopica"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Archivo",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#141414"
+    },
+    {
+     "id": "riquadro-6",
+     "x": 410,
+     "y": 890,
+     "larghezza": 380,
+     "link": "pagina:p3",
+     "usa": {
+      "colore": "c2"
+     },
+     "tipo": "riquadro",
+     "altezza": 330,
+     "colore": "#ffffff",
+     "bordo": 0,
+     "coloreBordo": "#141414",
+     "angoli": 0
+    },
+    {
+     "id": "immagine-7",
+     "x": 430,
+     "y": 928,
+     "larghezza": 340,
+     "link": "pagina:p3",
+     "sopra": "ingrandisci",
+     "tipo": "immagine",
+     "file": "radio-mobile.svg",
+     "altezza": 255,
+     "descrizione": "Mobile stereo"
+    },
+    {
+     "id": "testo-18",
+     "x": 410,
+     "y": 1236,
+     "larghezza": 380,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Mobile stereo",
+       "grassetto": true
+      },
+      {
+       "testo": "\nAnni '60\nTeak, radio e amplificatore"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Archivo",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#141414"
+    },
+    {
+     "id": "riquadro-7",
+     "x": 820,
+     "y": 890,
+     "larghezza": 380,
+     "link": "pagina:p3",
+     "usa": {
+      "colore": "c2"
+     },
+     "tipo": "riquadro",
+     "altezza": 330,
+     "colore": "#ffffff",
+     "bordo": 0,
+     "coloreBordo": "#141414",
+     "angoli": 0
+    },
+    {
+     "id": "immagine-8",
+     "x": 840,
+     "y": 928,
+     "larghezza": 340,
+     "link": "pagina:p3",
+     "sopra": "ingrandisci",
+     "tipo": "immagine",
+     "file": "radio-sveglia.svg",
+     "altezza": 255,
+     "descrizione": "Radiosveglia a palette"
+    },
+    {
+     "id": "testo-19",
+     "x": 820,
+     "y": 1236,
+     "larghezza": 380,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Radiosveglia a palette",
+       "grassetto": true
+      },
+      {
+       "testo": "\nAnni '70\nOrologio meccanico a palette"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Archivo",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#141414"
+    },
+    {
+     "id": "fascia-8",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 1460,
+     "larghezza": 100,
+     "altezza": 120,
+     "colore": "#141414",
+     "nome": "Fondo",
+     "usa": {
+      "colore": "c5"
+     }
+    },
+    {
+     "id": "testo-20",
+     "x": 0,
+     "y": 1506,
+     "larghezza": 600,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Museo della Radio, via dell'Antenna 12"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Archivo",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "testo-21",
+     "x": 700,
+     "y": 1506,
+     "larghezza": 500,
+     "link": "mailto:info@esempio.it",
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "info@esempio.it"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Archivo",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "right",
+     "colore": "#ffffff"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "nome": "Scheda",
+   "titolo": "Portatile a valigetta, Museo della Radio",
+   "larghezza": 1200,
+   "altezza": 1240,
+   "sfondo": "#e8e8e5",
+   "usa": {
+    "sfondo": "c4"
+   },
+   "descrizione": "Scheda di una radio portatile degli anni '50.",
+   "fuoriMenu": true,
+   "elementi": [
+    {
+     "id": "fascia-9",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 0,
+     "larghezza": 100,
+     "altezza": 1120,
+     "colore": "#e8e8e5",
+     "nome": "Scheda",
+     "usa": {
+      "colore": "c4"
+     }
+    },
+    {
+     "id": "testo-22",
+     "x": 0,
+     "y": 130,
+     "larghezza": 400,
+     "link": "pagina:p2",
+     "usa": {
+      "colore": "c6"
+     },
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "← Tutta la collezione"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Archivo",
+     "corpo": 17,
+     "peso": 600,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#cf2e1c"
+    },
+    {
+     "id": "testo-23",
+     "x": 0,
+     "y": 176,
+     "larghezza": 1200,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s7",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Portatile a valigetta"
+      }
+     ],
+     "ruolo": "h1",
+     "carattere": "Archivo",
+     "corpo": 84,
+     "peso": 700,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": -2.6,
+     "allineamento": "left",
+     "colore": "#141414"
+    },
+    {
+     "id": "riquadro-8",
+     "x": 0,
+     "y": 320,
+     "larghezza": 700,
+     "usa": {
+      "colore": "c2"
+     },
+     "tipo": "riquadro",
+     "altezza": 560,
+     "colore": "#ffffff",
+     "bordo": 0,
+     "coloreBordo": "#141414",
+     "angoli": 0
+    },
+    {
+     "id": "immagine-9",
+     "x": 40,
+     "y": 358,
+     "larghezza": 620,
+     "ingrandisci": true,
+     "tipo": "immagine",
+     "file": "radio-valigetta.svg",
+     "altezza": 465,
+     "descrizione": "Radio portatile rossa e panna, con la maniglia"
+    },
+    {
+     "id": "testo-24",
+     "x": 0,
+     "y": 904,
+     "larghezza": 700,
+     "usa": {
+      "colore": "c9"
+     },
+     "stile": "s3",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Duplica questa pagina per ogni oggetto, e cambia foto, tabella e testo."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Archivo",
+     "corpo": 16,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#5a5a56"
+    },
+    {
+     "id": "tabella-3",
+     "x": 760,
+     "y": 320,
+     "larghezza": 440,
+     "usa": {
+      "colore": "c1",
+      "coloreLinea": "c5"
+     },
+     "tipo": "tabella",
+     "righe": [
+      {
+       "celle": [
+        "Periodo",
+        "Anni '50"
+       ]
+      },
+      {
+       "celle": [
+        "Tipo",
+        "Portatile a valvole"
+       ]
+      },
+      {
+       "celle": [
+        "Materiali",
+        "Plastica e metallo"
+       ]
+      },
+      {
+       "celle": [
+        "Alimentazione",
+        "Batterie o rete"
+       ]
+      },
+      {
+       "celle": [
+        "Gamme",
+        "Onde medie e lunghe"
+       ]
+      },
+      {
+       "celle": [
+        "Peso",
+        "3,2 kg"
+       ]
+      },
+      {
+       "celle": [
+        "Stato",
+        "Funzionante"
+       ]
+      }
+     ],
+     "colonne": [
+      {
+       "larghezza": 2
+      },
+      {
+       "larghezza": 3,
+       "peso": 700
+      }
+     ],
+     "intestazione": false,
+     "carattere": "Archivo",
+     "corpo": 17,
+     "peso": 400,
+     "colore": "#141414",
+     "coloreSopra": "#cf2e1c",
+     "linea": 1,
+     "coloreLinea": "#141414",
+     "spazio": 12
+    },
+    {
+     "id": "testo-25",
+     "x": 760,
+     "y": 700,
+     "larghezza": 440,
+     "usa": {
+      "colore": "c1"
+     },
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Si chiudeva come una borsa e si portava in spiaggia o in campagna. Le valvole consumavano molto: con una serie di batterie nuove si ascoltavano poche decine di ore.\n\nQuesto esemplare è stato restaurato sostituendo i condensatori e la tela dell'altoparlante."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Archivo",
+     "corpo": 18,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#141414"
+    },
+    {
+     "id": "fascia-10",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 1120,
+     "larghezza": 100,
+     "altezza": 120,
+     "colore": "#141414",
+     "nome": "Fondo",
+     "usa": {
+      "colore": "c5"
+     }
+    },
+    {
+     "id": "testo-26",
+     "x": 0,
+     "y": 1166,
+     "larghezza": 600,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Museo della Radio, via dell'Antenna 12"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Archivo",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "testo-27",
+     "x": 700,
+     "y": 1166,
+     "larghezza": 500,
+     "link": "mailto:info@esempio.it",
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "info@esempio.it"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Archivo",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "right",
+     "colore": "#ffffff"
+    }
+   ]
+  }
+ ]
+}

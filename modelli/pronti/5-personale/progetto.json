@@ -1,0 +1,1277 @@
+{
+ "versione": 4,
+ "lingua": "it",
+ "indirizzo": "",
+ "icona": "personale-icona.png",
+ "colori": [
+  {
+   "id": "c1",
+   "nome": "Blu scuro",
+   "valore": "#11173a"
+  },
+  {
+   "id": "c2",
+   "nome": "Bianco dei testi",
+   "valore": "#ffffff"
+  },
+  {
+   "id": "c3",
+   "nome": "Blu",
+   "valore": "#2036d6"
+  },
+  {
+   "id": "c4",
+   "nome": "Bianco degli sfondi",
+   "valore": "#ffffff"
+  },
+  {
+   "id": "c5",
+   "nome": "Blu chiaro",
+   "valore": "#dfe7ff"
+  },
+  {
+   "id": "c6",
+   "nome": "Blu chiaro 2",
+   "valore": "#b9c4ee"
+  }
+ ],
+ "stili": [
+  {
+   "id": "s1",
+   "nome": "Testo",
+   "carattere": "Instrument Sans",
+   "corpo": 16,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.5,
+   "spaziatura": 0,
+   "colore": "#ffffff",
+   "usa": {
+    "colore": "c2"
+   }
+  },
+  {
+   "id": "s2",
+   "nome": "Sottotitolo",
+   "carattere": "Newsreader",
+   "corpo": 30,
+   "peso": 600,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": 0,
+   "colore": "#ffffff",
+   "usa": {
+    "colore": "c2"
+   }
+  },
+  {
+   "id": "s3",
+   "nome": "Testo grande",
+   "carattere": "Instrument Sans",
+   "corpo": 18,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.5,
+   "spaziatura": 0,
+   "colore": "#ffffff",
+   "usa": {
+    "colore": "c2"
+   }
+  },
+  {
+   "id": "s4",
+   "nome": "Testo grande 2",
+   "carattere": "Instrument Sans",
+   "corpo": 18,
+   "peso": 700,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.5,
+   "spaziatura": 0,
+   "colore": "#11173a",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s5",
+   "nome": "Testo grande 3",
+   "carattere": "Instrument Sans",
+   "corpo": 20,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.5,
+   "spaziatura": 0,
+   "colore": "#11173a",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s6",
+   "nome": "Sottotitolo grande",
+   "carattere": "Newsreader",
+   "corpo": 48,
+   "peso": 500,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": 0,
+   "colore": "#11173a",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s7",
+   "nome": "Titolo",
+   "carattere": "Newsreader",
+   "corpo": 72,
+   "peso": 500,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.06,
+   "spaziatura": -1.4,
+   "colore": "#11173a",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s8",
+   "nome": "Titolo grande",
+   "carattere": "Newsreader",
+   "corpo": 84,
+   "peso": 500,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": -1.6,
+   "colore": "#11173a",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s9",
+   "nome": "Titolo grande 2",
+   "carattere": "Newsreader",
+   "corpo": 84,
+   "peso": 500,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.02,
+   "spaziatura": -1.6,
+   "colore": "#11173a",
+   "usa": {
+    "colore": "c1"
+   }
+  }
+ ],
+ "font": [
+  {
+   "nome": "Newsreader",
+   "generico": "serif",
+   "facce": [
+    {
+     "file": "newsreader-variabile-ext.woff2",
+     "pesoMin": 200,
+     "pesoMax": 800,
+     "corsivo": false,
+     "intervallo": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+    },
+    {
+     "file": "newsreader-variabile.woff2",
+     "pesoMin": 200,
+     "pesoMax": 800,
+     "corsivo": false,
+     "intervallo": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+    },
+    {
+     "file": "newsreader-variabile-corsivo-ext.woff2",
+     "pesoMin": 200,
+     "pesoMax": 800,
+     "corsivo": true,
+     "intervallo": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+    },
+    {
+     "file": "newsreader-variabile-corsivo.woff2",
+     "pesoMin": 200,
+     "pesoMax": 800,
+     "corsivo": true,
+     "intervallo": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+    }
+   ]
+  },
+  {
+   "nome": "Instrument Sans",
+   "generico": "sans-serif",
+   "facce": [
+    {
+     "file": "instrument-sans-variabile-ext.woff2",
+     "pesoMin": 400,
+     "pesoMax": 700,
+     "corsivo": false,
+     "intervallo": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+    },
+    {
+     "file": "instrument-sans-variabile.woff2",
+     "pesoMin": 400,
+     "pesoMax": 700,
+     "corsivo": false,
+     "intervallo": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+    },
+    {
+     "file": "instrument-sans-variabile-corsivo-ext.woff2",
+     "pesoMin": 400,
+     "pesoMax": 700,
+     "corsivo": true,
+     "intervallo": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+    },
+    {
+     "file": "instrument-sans-variabile-corsivo.woff2",
+     "pesoMin": 400,
+     "pesoMax": 700,
+     "corsivo": true,
+     "intervallo": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+    }
+   ]
+  }
+ ],
+ "comuni": [
+  {
+   "id": "testo-1",
+   "x": 0,
+   "y": 30,
+   "larghezza": 300,
+   "link": "pagina:home",
+   "usa": {
+    "colore": "c1"
+   },
+   "stile": "s4",
+   "tipo": "testo",
+   "tratti": [
+    {
+     "testo": "Anna Rinaldi"
+    }
+   ],
+   "ruolo": "p",
+   "carattere": "Instrument Sans",
+   "corpo": 18,
+   "peso": 700,
+   "corsivo": false,
+   "sottolineato": false,
+   "maiuscolo": false,
+   "interlinea": 1.5,
+   "spaziatura": 0,
+   "allineamento": "left",
+   "colore": "#11173a"
+  },
+  {
+   "id": "menu-1",
+   "x": 480,
+   "y": 30,
+   "larghezza": 600,
+   "css": "justify-content: flex-end;",
+   "usa": {
+    "colore": "c1",
+    "coloreQui": "c3"
+   },
+   "tipo": "menu",
+   "altezza": 32,
+   "carattere": "Instrument Sans",
+   "corpo": 17,
+   "peso": 500,
+   "colore": "#11173a",
+   "coloreQui": "#2036d6",
+   "spazio": 32,
+   "verticale": false
+  }
+ ],
+ "pagine": [
+  {
+   "id": "p1",
+   "nome": "Chi sono",
+   "titolo": "Anna Rinaldi, traduttrice",
+   "larghezza": 1080,
+   "altezza": 2040,
+   "sfondo": "#ffffff",
+   "usa": {
+    "sfondo": "c4"
+   },
+   "descrizione": "Traduttrice di romanzi e saggi dall'inglese e dal francese.",
+   "elementi": [
+    {
+     "id": "fascia-1",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 0,
+     "larghezza": 100,
+     "altezza": 760,
+     "colore": "#dfe7ff",
+     "nome": "Presentazione",
+     "usa": {
+      "colore": "c5"
+     }
+    },
+    {
+     "id": "testo-2",
+     "x": 0,
+     "y": 160,
+     "larghezza": 580,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s7",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Traduco romanzi e saggi, "
+      },
+      {
+       "testo": "una parola alla volta.",
+       "corsivo": true,
+       "colore": "#2036d6"
+      }
+     ],
+     "ruolo": "h1",
+     "carattere": "Newsreader",
+     "corpo": 72,
+     "peso": 500,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.06,
+     "spaziatura": -1.4,
+     "allineamento": "left",
+     "colore": "#11173a"
+    },
+    {
+     "id": "testo-3",
+     "x": 0,
+     "y": 430,
+     "larghezza": 500,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s5",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Lavoro dall'inglese e dal francese per editori, riviste e musei. Vivo vicino al mare con due gatti e troppi dizionari."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Instrument Sans",
+     "corpo": 20,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#11173a"
+    },
+    {
+     "id": "pulsante-1",
+     "x": 0,
+     "y": 562,
+     "larghezza": 160,
+     "link": "pagina:p3",
+     "usa": {
+      "sfondoSopra": "c1",
+      "colore": "c2",
+      "sfondo": "c3"
+     },
+     "tipo": "pulsante",
+     "altezza": 52,
+     "testo": "Scrivimi",
+     "carattere": "Instrument Sans",
+     "corpo": 17,
+     "peso": 600,
+     "colore": "#ffffff",
+     "sfondo": "#2036d6",
+     "sfondoSopra": "#11173a",
+     "bordo": 0,
+     "coloreBordo": "#11173a",
+     "angoli": 4
+    },
+    {
+     "id": "immagine-1",
+     "x": 620,
+     "y": 130,
+     "larghezza": 460,
+     "angoli": 4,
+     "tipo": "immagine",
+     "file": "ritratto.svg",
+     "altezza": 560,
+     "descrizione": "Ritratto disegnato di una donna con gli occhiali"
+    },
+    {
+     "id": "fascia-2",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 760,
+     "larghezza": 100,
+     "altezza": 680,
+     "colore": "#ffffff",
+     "nome": "Lavori scelti",
+     "usa": {
+      "colore": "c4"
+     }
+    },
+    {
+     "id": "testo-4",
+     "x": 0,
+     "y": 860,
+     "larghezza": 700,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s6",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Lavori scelti"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Newsreader",
+     "corpo": 48,
+     "peso": 500,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#11173a"
+    },
+    {
+     "id": "tabella-1",
+     "x": 0,
+     "y": 950,
+     "larghezza": 1080,
+     "usa": {
+      "colore": "c1",
+      "coloreLinea": "c6"
+     },
+     "tipo": "tabella",
+     "righe": [
+      {
+       "celle": [
+        "2025",
+        "L'isola senza orologi",
+        "Romanzo, dall'inglese"
+       ]
+      },
+      {
+       "celle": [
+        "2024",
+        "Breve storia del buio",
+        "Saggio, dal francese"
+       ]
+      },
+      {
+       "celle": [
+        "2023",
+        "Lettere da una stazione",
+        "Epistolario, dall'inglese"
+       ]
+      },
+      {
+       "celle": [
+        "2022",
+        "Il giardino in affitto",
+        "Romanzo, dal francese"
+       ]
+      }
+     ],
+     "colonne": [
+      {
+       "larghezza": 14,
+       "peso": 600,
+       "colore": "#2036d6"
+      },
+      {
+       "larghezza": 50,
+       "corpo": 26,
+       "peso": 500
+      },
+      {
+       "larghezza": 36
+      }
+     ],
+     "intestazione": false,
+     "carattere": "Instrument Sans",
+     "corpo": 17,
+     "peso": 400,
+     "colore": "#11173a",
+     "coloreSopra": "#2036d6",
+     "linea": 1,
+     "coloreLinea": "#b9c4ee",
+     "spazio": 19
+    },
+    {
+     "id": "testo-5",
+     "x": 0,
+     "y": 1318,
+     "larghezza": 300,
+     "link": "pagina:p2",
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s4",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Tutti i lavori →"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Instrument Sans",
+     "corpo": 18,
+     "peso": 700,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#2036d6"
+    },
+    {
+     "id": "fascia-3",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 1440,
+     "larghezza": 100,
+     "altezza": 470,
+     "colore": "#2036d6",
+     "nome": "Che cosa faccio",
+     "usa": {
+      "colore": "c3"
+     }
+    },
+    {
+     "id": "testo-6",
+     "x": 0,
+     "y": 1540,
+     "larghezza": 900,
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s6",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Che cosa posso fare per te"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Newsreader",
+     "corpo": 48,
+     "peso": 500,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "testo-7",
+     "x": 0,
+     "y": 1670,
+     "larghezza": 340,
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s2",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Tradurre"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Newsreader",
+     "corpo": 30,
+     "peso": 600,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "testo-8",
+     "x": 0,
+     "y": 1722,
+     "larghezza": 310,
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s3",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Libri, articoli e cataloghi, con un campione di prova gratuito."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Instrument Sans",
+     "corpo": 18,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "testo-9",
+     "x": 370,
+     "y": 1670,
+     "larghezza": 340,
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s2",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Rivedere"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Newsreader",
+     "corpo": 30,
+     "peso": 600,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "testo-10",
+     "x": 370,
+     "y": 1722,
+     "larghezza": 310,
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s3",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Traduzioni già fatte che hanno bisogno di suonare in italiano."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Instrument Sans",
+     "corpo": 18,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "testo-11",
+     "x": 740,
+     "y": 1670,
+     "larghezza": 340,
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s2",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Insegnare"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Newsreader",
+     "corpo": 30,
+     "peso": 600,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "testo-12",
+     "x": 740,
+     "y": 1722,
+     "larghezza": 310,
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s3",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Laboratori di traduzione per scuole e biblioteche."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Instrument Sans",
+     "corpo": 18,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "fascia-4",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 1910,
+     "larghezza": 100,
+     "altezza": 130,
+     "colore": "#11173a",
+     "nome": "Fondo",
+     "usa": {
+      "colore": "c1"
+     }
+    },
+    {
+     "id": "testo-13",
+     "x": 0,
+     "y": 1962,
+     "larghezza": 500,
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Anna Rinaldi"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Instrument Sans",
+     "corpo": 16,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "testo-14",
+     "x": 500,
+     "y": 1962,
+     "larghezza": 580,
+     "link": "mailto:anna@esempio.it",
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "anna@esempio.it"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Instrument Sans",
+     "corpo": 16,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "right",
+     "colore": "#ffffff"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "nome": "Lavori",
+   "titolo": "Lavori, Anna Rinaldi",
+   "larghezza": 1080,
+   "altezza": 1250,
+   "sfondo": "#ffffff",
+   "usa": {
+    "sfondo": "c4"
+   },
+   "descrizione": "L'elenco completo delle traduzioni.",
+   "elementi": [
+    {
+     "id": "fascia-5",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 0,
+     "larghezza": 100,
+     "altezza": 1120,
+     "colore": "#ffffff",
+     "nome": "Lavori",
+     "usa": {
+      "colore": "c4"
+     }
+    },
+    {
+     "id": "testo-15",
+     "x": 0,
+     "y": 150,
+     "larghezza": 900,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s8",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Lavori"
+      }
+     ],
+     "ruolo": "h1",
+     "carattere": "Newsreader",
+     "corpo": 84,
+     "peso": 500,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": -1.6,
+     "allineamento": "left",
+     "colore": "#11173a"
+    },
+    {
+     "id": "testo-16",
+     "x": 0,
+     "y": 268,
+     "larghezza": 560,
+     "usa": {
+      "colore": "c1"
+     },
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Dal più recente. I titoli sono inventati: scrivi qui i tuoi."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Instrument Sans",
+     "corpo": 19,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#11173a"
+    },
+    {
+     "id": "tabella-2",
+     "x": 0,
+     "y": 370,
+     "larghezza": 1080,
+     "usa": {
+      "colore": "c1",
+      "coloreLinea": "c6"
+     },
+     "tipo": "tabella",
+     "righe": [
+      {
+       "celle": [
+        "2025",
+        "L'isola senza orologi",
+        "Romanzo, dall'inglese"
+       ]
+      },
+      {
+       "celle": [
+        "2024",
+        "Breve storia del buio",
+        "Saggio, dal francese"
+       ]
+      },
+      {
+       "celle": [
+        "2023",
+        "Lettere da una stazione",
+        "Epistolario, dall'inglese"
+       ]
+      },
+      {
+       "celle": [
+        "2022",
+        "Il giardino in affitto",
+        "Romanzo, dal francese"
+       ]
+      },
+      {
+       "celle": [
+        "2021",
+        "Mappe per distratti",
+        "Racconti, dall'inglese"
+       ]
+      },
+      {
+       "celle": [
+        "2020",
+        "La cucina delle erbe",
+        "Manuale, dal francese"
+       ]
+      },
+      {
+       "celle": [
+        "2019",
+        "Un inverno al faro",
+        "Diario, dall'inglese"
+       ]
+      },
+      {
+       "celle": [
+        "2018",
+        "Piccola guida ai temporali",
+        "Per ragazzi, dal francese"
+       ]
+      }
+     ],
+     "colonne": [
+      {
+       "larghezza": 14,
+       "peso": 600,
+       "colore": "#2036d6"
+      },
+      {
+       "larghezza": 50,
+       "corpo": 26,
+       "peso": 500
+      },
+      {
+       "larghezza": 36
+      }
+     ],
+     "intestazione": false,
+     "carattere": "Instrument Sans",
+     "corpo": 17,
+     "peso": 400,
+     "colore": "#11173a",
+     "coloreSopra": "#2036d6",
+     "linea": 1,
+     "coloreLinea": "#b9c4ee",
+     "spazio": 19
+    },
+    {
+     "id": "fascia-6",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 1120,
+     "larghezza": 100,
+     "altezza": 130,
+     "colore": "#11173a",
+     "nome": "Fondo",
+     "usa": {
+      "colore": "c1"
+     }
+    },
+    {
+     "id": "testo-17",
+     "x": 0,
+     "y": 1172,
+     "larghezza": 500,
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Anna Rinaldi"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Instrument Sans",
+     "corpo": 16,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "testo-18",
+     "x": 500,
+     "y": 1172,
+     "larghezza": 580,
+     "link": "mailto:anna@esempio.it",
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "anna@esempio.it"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Instrument Sans",
+     "corpo": 16,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "right",
+     "colore": "#ffffff"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "nome": "Contatti",
+   "titolo": "Contatti, Anna Rinaldi",
+   "larghezza": 1080,
+   "altezza": 930,
+   "sfondo": "#ffffff",
+   "usa": {
+    "sfondo": "c4"
+   },
+   "descrizione": "Come scrivere ad Anna Rinaldi.",
+   "elementi": [
+    {
+     "id": "fascia-7",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 0,
+     "larghezza": 100,
+     "altezza": 800,
+     "colore": "#dfe7ff",
+     "nome": "Contatti",
+     "usa": {
+      "colore": "c5"
+     }
+    },
+    {
+     "id": "testo-19",
+     "x": 0,
+     "y": 150,
+     "larghezza": 440,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s9",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Scrivimi due righe"
+      }
+     ],
+     "ruolo": "h1",
+     "carattere": "Newsreader",
+     "corpo": 84,
+     "peso": 500,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.02,
+     "spaziatura": -1.6,
+     "allineamento": "left",
+     "colore": "#11173a"
+    },
+    {
+     "id": "testo-20",
+     "x": 0,
+     "y": 370,
+     "larghezza": 380,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s5",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Raccontami il testo, la lingua, quante pagine sono e per quando ti serve. Rispondo entro due giorni."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Instrument Sans",
+     "corpo": 20,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#11173a"
+    },
+    {
+     "id": "testo-21",
+     "x": 0,
+     "y": 520,
+     "larghezza": 380,
+     "link": "mailto:anna@esempio.it",
+     "usa": {
+      "colore": "c3"
+     },
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "anna@esempio.it"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Instrument Sans",
+     "corpo": 20,
+     "peso": 700,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#2036d6"
+    },
+    {
+     "id": "modulo-1",
+     "x": 520,
+     "y": 164,
+     "larghezza": 560,
+     "usa": {
+      "colore": "c1",
+      "sfondo": "c3"
+     },
+     "tipo": "modulo",
+     "invia": "Invia il messaggio",
+     "grazie": "Grazie, ti risponderò presto.",
+     "invio": "php",
+     "destinatario": "",
+     "servizio": "",
+     "campi": [
+      {
+       "nome": "Nome",
+       "tipo": "riga",
+       "obbligatorio": true
+      },
+      {
+       "nome": "Email",
+       "tipo": "email",
+       "obbligatorio": true
+      },
+      {
+       "nome": "Messaggio",
+       "tipo": "lungo",
+       "obbligatorio": true
+      }
+     ],
+     "carattere": "Instrument Sans",
+     "corpo": 16,
+     "peso": 400,
+     "colore": "#11173a",
+     "sfondo": "#2036d6",
+     "angoli": 4
+    },
+    {
+     "id": "fascia-8",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 800,
+     "larghezza": 100,
+     "altezza": 130,
+     "colore": "#11173a",
+     "nome": "Fondo",
+     "usa": {
+      "colore": "c1"
+     }
+    },
+    {
+     "id": "testo-22",
+     "x": 0,
+     "y": 852,
+     "larghezza": 500,
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Anna Rinaldi"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Instrument Sans",
+     "corpo": 16,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "testo-23",
+     "x": 500,
+     "y": 852,
+     "larghezza": 580,
+     "link": "mailto:anna@esempio.it",
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "anna@esempio.it"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Instrument Sans",
+     "corpo": 16,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "right",
+     "colore": "#ffffff"
+    }
+   ]
+  }
+ ]
+}

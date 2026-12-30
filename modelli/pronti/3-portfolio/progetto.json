@@ -1,0 +1,1124 @@
+{
+ "versione": 4,
+ "lingua": "it",
+ "indirizzo": "",
+ "icona": "portfolio-icona.png",
+ "css": ".modulo :is(input:not([type=checkbox]), textarea, select) { color: #eef0f1; background: #22262b; border: 1px solid #4a4f55; }\n.modulo button { color: #15171a; }\nfigcaption { color: #a3a9ae; }",
+ "colori": [
+  {
+   "id": "c1",
+   "nome": "Grigio chiaro dei testi",
+   "valore": "#eef0f1"
+  },
+  {
+   "id": "c2",
+   "nome": "Nero degli sfondi",
+   "valore": "#15171a"
+  },
+  {
+   "id": "c3",
+   "nome": "Grigio",
+   "valore": "#a3a9ae"
+  },
+  {
+   "id": "c4",
+   "nome": "Nero dei testi",
+   "valore": "#15171a"
+  },
+  {
+   "id": "c5",
+   "nome": "Bianco dei testi",
+   "valore": "#ffffff"
+  },
+  {
+   "id": "c6",
+   "nome": "Grigio chiaro degli sfondi",
+   "valore": "#eef0f1"
+  },
+  {
+   "id": "c7",
+   "nome": "Grigio 2",
+   "valore": "#4a4f55"
+  },
+  {
+   "id": "c8",
+   "nome": "Bianco degli sfondi",
+   "valore": "#ffffff"
+  }
+ ],
+ "stili": [
+  {
+   "id": "s1",
+   "nome": "Testo",
+   "carattere": "Hanken Grotesk",
+   "corpo": 16,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.5,
+   "spaziatura": 0,
+   "colore": "#a3a9ae",
+   "usa": {
+    "colore": "c3"
+   }
+  },
+  {
+   "id": "s2",
+   "nome": "Testo grande",
+   "carattere": "Hanken Grotesk",
+   "corpo": 18,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.5,
+   "spaziatura": 0,
+   "colore": "#a3a9ae",
+   "usa": {
+    "colore": "c3"
+   }
+  },
+  {
+   "id": "s3",
+   "nome": "Sottotitolo",
+   "carattere": "Syne",
+   "corpo": 44,
+   "peso": 700,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": 0,
+   "colore": "#eef0f1",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s4",
+   "nome": "Titolo",
+   "carattere": "Syne",
+   "corpo": 88,
+   "peso": 800,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": -2,
+   "colore": "#eef0f1",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s5",
+   "nome": "Titolo grande",
+   "carattere": "Syne",
+   "corpo": 118,
+   "peso": 800,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1,
+   "spaziatura": -3,
+   "colore": "#eef0f1",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s6",
+   "nome": "Sottotitolo grande",
+   "carattere": "Syne",
+   "corpo": 60,
+   "peso": 700,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": 0,
+   "colore": "#15171a",
+   "usa": {
+    "colore": "c4"
+   }
+  }
+ ],
+ "font": [
+  {
+   "nome": "Syne",
+   "generico": "sans-serif",
+   "facce": [
+    {
+     "file": "syne-variabile-ext.woff2",
+     "pesoMin": 400,
+     "pesoMax": 800,
+     "corsivo": false,
+     "intervallo": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+    },
+    {
+     "file": "syne-variabile.woff2",
+     "pesoMin": 400,
+     "pesoMax": 800,
+     "corsivo": false,
+     "intervallo": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+    }
+   ]
+  },
+  {
+   "nome": "Hanken Grotesk",
+   "generico": "sans-serif",
+   "facce": [
+    {
+     "file": "hanken-grotesk-variabile-ext.woff2",
+     "pesoMin": 100,
+     "pesoMax": 900,
+     "corsivo": false,
+     "intervallo": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+    },
+    {
+     "file": "hanken-grotesk-variabile.woff2",
+     "pesoMin": 100,
+     "pesoMax": 900,
+     "corsivo": false,
+     "intervallo": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+    },
+    {
+     "file": "hanken-grotesk-variabile-corsivo-ext.woff2",
+     "pesoMin": 100,
+     "pesoMax": 900,
+     "corsivo": true,
+     "intervallo": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+    },
+    {
+     "file": "hanken-grotesk-variabile-corsivo.woff2",
+     "pesoMin": 100,
+     "pesoMax": 900,
+     "corsivo": true,
+     "intervallo": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+    }
+   ]
+  }
+ ],
+ "comuni": [
+  {
+   "id": "testo-1",
+   "x": 0,
+   "y": 28,
+   "larghezza": 400,
+   "link": "pagina:home",
+   "davanti": true,
+   "usa": {
+    "colore": "c1"
+   },
+   "tipo": "testo",
+   "tratti": [
+    {
+     "testo": "Elio Vanni"
+    }
+   ],
+   "ruolo": "p",
+   "carattere": "Syne",
+   "corpo": 24,
+   "peso": 700,
+   "corsivo": false,
+   "sottolineato": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": 0,
+   "allineamento": "left",
+   "colore": "#eef0f1"
+  },
+  {
+   "id": "menu-1",
+   "x": 600,
+   "y": 28,
+   "larghezza": 600,
+   "css": "justify-content: flex-end;",
+   "davanti": true,
+   "usa": {
+    "colore": "c1",
+    "coloreQui": "c5"
+   },
+   "tipo": "menu",
+   "altezza": 32,
+   "carattere": "Hanken Grotesk",
+   "corpo": 17,
+   "peso": 500,
+   "colore": "#eef0f1",
+   "coloreQui": "#ffffff",
+   "spazio": 32,
+   "verticale": false
+  }
+ ],
+ "pagine": [
+  {
+   "id": "p1",
+   "nome": "Home",
+   "titolo": "Elio Vanni, fotografo",
+   "larghezza": 1200,
+   "altezza": 3190,
+   "sfondo": "#15171a",
+   "usa": {
+    "sfondo": "c2"
+   },
+   "descrizione": "Fotografie di paesaggio di Elio Vanni.",
+   "condivisione": "foto-nebbia.jpg",
+   "elementi": [
+    {
+     "id": "fascia-1",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 0,
+     "larghezza": 100,
+     "altezza": 900,
+     "colore": "#15171a",
+     "css": "background: linear-gradient(#15171a88, #15171a00 30%, #15171a00 55%, #15171a) , url(\"immagini/foto-nebbia.jpg\") center / cover;",
+     "nome": "Copertina",
+     "usa": {
+      "colore": "c2"
+     }
+    },
+    {
+     "id": "immagine-1",
+     "x": 0,
+     "y": 0,
+     "larghezza": 10,
+     "bloccato": true,
+     "opacita": 0,
+     "tipo": "immagine",
+     "file": "foto-nebbia.jpg",
+     "altezza": 10,
+     "descrizione": "Montagne nella nebbia"
+    },
+    {
+     "id": "testo-2",
+     "x": 0,
+     "y": 470,
+     "larghezza": 1200,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s5",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Paesaggi\nin attesa"
+      }
+     ],
+     "ruolo": "h1",
+     "carattere": "Syne",
+     "corpo": 118,
+     "peso": 800,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1,
+     "spaziatura": -3,
+     "allineamento": "left",
+     "colore": "#eef0f1"
+    },
+    {
+     "id": "testo-3",
+     "x": 0,
+     "y": 730,
+     "larghezza": 560,
+     "usa": {
+      "colore": "c1"
+     },
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Fotografo luoghi vuoti, di solito prima che arrivi qualcuno."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Hanken Grotesk",
+     "corpo": 21,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#eef0f1"
+    },
+    {
+     "id": "fascia-2",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 900,
+     "larghezza": 100,
+     "altezza": 1640,
+     "colore": "#15171a",
+     "nome": "Serie",
+     "usa": {
+      "colore": "c2"
+     }
+    },
+    {
+     "id": "immagine-2",
+     "x": 0,
+     "y": 1000,
+     "larghezza": 760,
+     "link": "pagina:p2",
+     "entrata": "dissolvenza",
+     "sopra": "illumina",
+     "tipo": "immagine",
+     "file": "foto-dune.jpg",
+     "altezza": 507,
+     "descrizione": "Dune illuminate dal tramonto"
+    },
+    {
+     "id": "immagine-3",
+     "x": 800,
+     "y": 1130,
+     "larghezza": 400,
+     "link": "pagina:p2",
+     "entrata": "dissolvenza",
+     "entrataRitardo": 0.15,
+     "sopra": "illumina",
+     "tipo": "immagine",
+     "file": "foto-valle.jpg",
+     "altezza": 520,
+     "descrizione": "Colline verdi una dietro l'altra"
+    },
+    {
+     "id": "testo-4",
+     "x": 0,
+     "y": 1530,
+     "larghezza": 620,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s3",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Terra ferma"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Syne",
+     "corpo": 44,
+     "peso": 700,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#eef0f1"
+    },
+    {
+     "id": "testo-5",
+     "x": 0,
+     "y": 1594,
+     "larghezza": 620,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s2",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "2024. Dune e colline, tre settimane a piedi."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Hanken Grotesk",
+     "corpo": 18,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#a3a9ae"
+    },
+    {
+     "id": "immagine-4",
+     "x": 440,
+     "y": 1790,
+     "larghezza": 760,
+     "link": "pagina:p2",
+     "entrata": "dissolvenza",
+     "sopra": "illumina",
+     "tipo": "immagine",
+     "file": "foto-mare.jpg",
+     "altezza": 507,
+     "descrizione": "Tramonto sul mare"
+    },
+    {
+     "id": "immagine-5",
+     "x": 0,
+     "y": 1920,
+     "larghezza": 400,
+     "link": "pagina:p2",
+     "entrata": "dissolvenza",
+     "entrataRitardo": 0.15,
+     "sopra": "illumina",
+     "tipo": "immagine",
+     "file": "foto-notte.jpg",
+     "altezza": 520,
+     "descrizione": "Cielo stellato sopra le montagne"
+    },
+    {
+     "id": "testo-6",
+     "x": 440,
+     "y": 2320,
+     "larghezza": 620,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s3",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Acqua"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Syne",
+     "corpo": 44,
+     "peso": 700,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#eef0f1"
+    },
+    {
+     "id": "testo-7",
+     "x": 440,
+     "y": 2384,
+     "larghezza": 620,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s2",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "2023. Lo stesso punto della costa, in ogni stagione."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Hanken Grotesk",
+     "corpo": 18,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#a3a9ae"
+    },
+    {
+     "id": "fascia-3",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 2540,
+     "larghezza": 100,
+     "altezza": 520,
+     "colore": "#eef0f1",
+     "nome": "Chi sono",
+     "usa": {
+      "colore": "c6"
+     }
+    },
+    {
+     "id": "testo-8",
+     "x": 0,
+     "y": 2640,
+     "larghezza": 480,
+     "usa": {
+      "colore": "c4"
+     },
+     "stile": "s6",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Chi sono"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Syne",
+     "corpo": 60,
+     "peso": 700,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#15171a"
+    },
+    {
+     "id": "testo-9",
+     "x": 520,
+     "y": 2644,
+     "larghezza": 680,
+     "usa": {
+      "colore": "c4"
+     },
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Lavoro con poche cose: una macchina, un treppiede, un termos. Le mie fotografie sono state esposte in piccole gallerie e stampate in tre libri. Accetto lavori su commissione e vendo stampe numerate."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Hanken Grotesk",
+     "corpo": 24,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.55,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#15171a"
+    },
+    {
+     "id": "testo-10",
+     "x": 520,
+     "y": 2880,
+     "larghezza": 300,
+     "link": "pagina:p3",
+     "usa": {
+      "colore": "c4"
+     },
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Scrivimi"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Hanken Grotesk",
+     "corpo": 19,
+     "peso": 700,
+     "corsivo": false,
+     "sottolineato": true,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#15171a"
+    },
+    {
+     "id": "fascia-4",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 3060,
+     "larghezza": 100,
+     "altezza": 130,
+     "colore": "#15171a",
+     "nome": "Fondo",
+     "usa": {
+      "colore": "c2"
+     }
+    },
+    {
+     "id": "testo-11",
+     "x": 0,
+     "y": 3110,
+     "larghezza": 600,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "© Elio Vanni"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Hanken Grotesk",
+     "corpo": 16,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#a3a9ae"
+    },
+    {
+     "id": "testo-12",
+     "x": 600,
+     "y": 3110,
+     "larghezza": 600,
+     "link": "mailto:elio@esempio.it",
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "elio@esempio.it"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Hanken Grotesk",
+     "corpo": 16,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "right",
+     "colore": "#a3a9ae"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "nome": "Fotografie",
+   "titolo": "Fotografie, Elio Vanni",
+   "larghezza": 1200,
+   "altezza": 1940,
+   "sfondo": "#15171a",
+   "usa": {
+    "sfondo": "c2"
+   },
+   "descrizione": "Tutte le fotografie.",
+   "elementi": [
+    {
+     "id": "fascia-5",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 0,
+     "larghezza": 100,
+     "altezza": 1810,
+     "colore": "#15171a",
+     "nome": "Fotografie",
+     "usa": {
+      "colore": "c2"
+     }
+    },
+    {
+     "id": "testo-13",
+     "x": 0,
+     "y": 150,
+     "larghezza": 900,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s4",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Fotografie"
+      }
+     ],
+     "ruolo": "h1",
+     "carattere": "Syne",
+     "corpo": 88,
+     "peso": 800,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": -2,
+     "allineamento": "left",
+     "colore": "#eef0f1"
+    },
+    {
+     "id": "testo-14",
+     "x": 0,
+     "y": 268,
+     "larghezza": 600,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s2",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Clicca una fotografia per vederla a tutto schermo."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Hanken Grotesk",
+     "corpo": 18,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#a3a9ae"
+    },
+    {
+     "id": "galleria-1",
+     "x": 0,
+     "y": 350,
+     "larghezza": 1200,
+     "tipo": "galleria",
+     "altezza": 1350,
+     "foto": [
+      {
+       "file": "foto-alba.jpg",
+       "didascalia": "Alba, primo giorno"
+      },
+      {
+       "file": "foto-valle.jpg",
+       "didascalia": "La valle chiusa"
+      },
+      {
+       "file": "foto-dune.jpg",
+       "didascalia": "Dune al tramonto"
+      },
+      {
+       "file": "foto-notte.jpg",
+       "didascalia": "Cielo di agosto"
+      },
+      {
+       "file": "foto-mare.jpg",
+       "didascalia": "Ultima luce"
+      },
+      {
+       "file": "foto-sabbia.jpg",
+       "didascalia": "Sabbia"
+      },
+      {
+       "file": "foto-citta.jpg",
+       "didascalia": "Finestre accese"
+      },
+      {
+       "file": "foto-blu.jpg",
+       "didascalia": "Luna piena"
+      },
+      {
+       "file": "foto-inverno.jpg",
+       "didascalia": "Mare d'inverno"
+      },
+      {
+       "file": "foto-nebbia.jpg",
+       "didascalia": "Nebbia di marzo"
+      }
+     ],
+     "disposizione": "muratura",
+     "colonne": 3,
+     "spazio": 20,
+     "angoli": 0,
+     "didascalie": true,
+     "ingrandisci": true,
+     "secondi": 0
+    },
+    {
+     "id": "fascia-6",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 1810,
+     "larghezza": 100,
+     "altezza": 130,
+     "colore": "#15171a",
+     "nome": "Fondo",
+     "usa": {
+      "colore": "c2"
+     }
+    },
+    {
+     "id": "testo-15",
+     "x": 0,
+     "y": 1860,
+     "larghezza": 600,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "© Elio Vanni"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Hanken Grotesk",
+     "corpo": 16,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#a3a9ae"
+    },
+    {
+     "id": "testo-16",
+     "x": 600,
+     "y": 1860,
+     "larghezza": 600,
+     "link": "mailto:elio@esempio.it",
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "elio@esempio.it"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Hanken Grotesk",
+     "corpo": 16,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "right",
+     "colore": "#a3a9ae"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "nome": "Contatti",
+   "titolo": "Contatti, Elio Vanni",
+   "larghezza": 1200,
+   "altezza": 990,
+   "sfondo": "#15171a",
+   "usa": {
+    "sfondo": "c2"
+   },
+   "descrizione": "Lavori su commissione e stampe.",
+   "elementi": [
+    {
+     "id": "fascia-7",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 0,
+     "larghezza": 100,
+     "altezza": 860,
+     "colore": "#15171a",
+     "nome": "Contatti",
+     "usa": {
+      "colore": "c2"
+     }
+    },
+    {
+     "id": "testo-17",
+     "x": 0,
+     "y": 150,
+     "larghezza": 900,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s4",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Contatti"
+      }
+     ],
+     "ruolo": "h1",
+     "carattere": "Syne",
+     "corpo": 88,
+     "peso": 800,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": -2,
+     "allineamento": "left",
+     "colore": "#eef0f1"
+    },
+    {
+     "id": "testo-18",
+     "x": 0,
+     "y": 320,
+     "larghezza": 440,
+     "usa": {
+      "colore": "c1"
+     },
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Per una stampa scrivi quale fotografia ti interessa e la misura. Per un lavoro su commissione racconta il luogo."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Hanken Grotesk",
+     "corpo": 20,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#eef0f1"
+    },
+    {
+     "id": "tabella-1",
+     "x": 0,
+     "y": 470,
+     "larghezza": 440,
+     "usa": {
+      "colore": "c1",
+      "coloreLinea": "c7"
+     },
+     "tipo": "tabella",
+     "righe": [
+      {
+       "celle": [
+        "Stampa 30 × 45 cm",
+        "90 €"
+       ]
+      },
+      {
+       "celle": [
+        "Stampa 50 × 75 cm",
+        "180 €"
+       ]
+      },
+      {
+       "celle": [
+        "Stampa 80 × 120 cm",
+        "340 €"
+       ]
+      }
+     ],
+     "colonne": [
+      {
+       "larghezza": 2
+      },
+      {
+       "larghezza": 1,
+       "allineamento": "right",
+       "peso": 700
+      }
+     ],
+     "intestazione": false,
+     "carattere": "Hanken Grotesk",
+     "corpo": 17,
+     "peso": 400,
+     "colore": "#eef0f1",
+     "coloreSopra": "#ffffff",
+     "linea": 1,
+     "coloreLinea": "#4a4f55",
+     "spazio": 15
+    },
+    {
+     "id": "modulo-1",
+     "x": 620,
+     "y": 326,
+     "larghezza": 580,
+     "css": "--campo: #22262b;",
+     "usa": {
+      "colore": "c1",
+      "sfondo": "c8"
+     },
+     "tipo": "modulo",
+     "invia": "Invia il messaggio",
+     "grazie": "Grazie, ti risponderò presto.",
+     "invio": "php",
+     "destinatario": "",
+     "servizio": "",
+     "campi": [
+      {
+       "nome": "Nome",
+       "tipo": "riga",
+       "obbligatorio": true
+      },
+      {
+       "nome": "Email",
+       "tipo": "email",
+       "obbligatorio": true
+      },
+      {
+       "nome": "Messaggio",
+       "tipo": "lungo",
+       "obbligatorio": true
+      }
+     ],
+     "carattere": "Hanken Grotesk",
+     "corpo": 16,
+     "peso": 400,
+     "colore": "#eef0f1",
+     "sfondo": "#ffffff",
+     "angoli": 0
+    },
+    {
+     "id": "fascia-8",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 860,
+     "larghezza": 100,
+     "altezza": 130,
+     "colore": "#15171a",
+     "nome": "Fondo",
+     "usa": {
+      "colore": "c2"
+     }
+    },
+    {
+     "id": "testo-19",
+     "x": 0,
+     "y": 910,
+     "larghezza": 600,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "© Elio Vanni"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Hanken Grotesk",
+     "corpo": 16,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#a3a9ae"
+    },
+    {
+     "id": "testo-20",
+     "x": 600,
+     "y": 910,
+     "larghezza": 600,
+     "link": "mailto:elio@esempio.it",
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "elio@esempio.it"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Hanken Grotesk",
+     "corpo": 16,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "right",
+     "colore": "#a3a9ae"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1370 @@
+{
+ "versione": 4,
+ "lingua": "it",
+ "indirizzo": "",
+ "icona": "blog-icona.svg",
+ "css": ".raccolta .testi { gap: 6px; font-family: \"Source Serif 4\", serif; line-height: 1.45; }\n.raccolta .nome { font-family: \"Bricolage Grotesque\", sans-serif; line-height: 1.15; }\n.raccolta.schede ul { row-gap: 56px; }\n.raccolta.schede .testi { padding-top: 16px; }",
+ "colori": [
+  {
+   "id": "c1",
+   "nome": "Turchese scuro dei testi",
+   "valore": "#14362e"
+  },
+  {
+   "id": "c2",
+   "nome": "Marrone",
+   "valore": "#a83a12"
+  },
+  {
+   "id": "c3",
+   "nome": "Turchese chiaro dei testi",
+   "valore": "#cfe3ea"
+  },
+  {
+   "id": "c4",
+   "nome": "Bianco degli sfondi",
+   "valore": "#ffffff"
+  },
+  {
+   "id": "c5",
+   "nome": "Turchese scuro degli sfondi",
+   "valore": "#14362e"
+  },
+  {
+   "id": "c6",
+   "nome": "Turchese chiaro degli sfondi",
+   "valore": "#cfe3ea"
+  },
+  {
+   "id": "c7",
+   "nome": "Bianco dei testi",
+   "valore": "#ffffff"
+  },
+  {
+   "id": "c8",
+   "nome": "Turchese",
+   "valore": "#4d6660"
+  }
+ ],
+ "stili": [
+  {
+   "id": "s1",
+   "nome": "Testo",
+   "carattere": "Source Serif 4",
+   "corpo": 17,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.5,
+   "spaziatura": 0,
+   "colore": "#cfe3ea",
+   "usa": {
+    "colore": "c3"
+   }
+  },
+  {
+   "id": "s2",
+   "nome": "Testo grande",
+   "carattere": "Source Serif 4",
+   "corpo": 22,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.5,
+   "spaziatura": 0,
+   "colore": "#14362e",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s3",
+   "nome": "Testo grande 2",
+   "carattere": "Source Serif 4",
+   "corpo": 18,
+   "peso": 600,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.5,
+   "spaziatura": 0,
+   "colore": "#a83a12",
+   "usa": {
+    "colore": "c2"
+   }
+  },
+  {
+   "id": "s4",
+   "nome": "Titolo",
+   "carattere": "Bricolage Grotesque",
+   "corpo": 72,
+   "peso": 800,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": -1,
+   "colore": "#14362e",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s5",
+   "nome": "Titolo grande",
+   "carattere": "Bricolage Grotesque",
+   "corpo": 104,
+   "peso": 800,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 0.98,
+   "spaziatura": -2,
+   "colore": "#14362e",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s6",
+   "nome": "Sottotitolo",
+   "carattere": "Bricolage Grotesque",
+   "corpo": 44,
+   "peso": 800,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": 0,
+   "colore": "#14362e",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s7",
+   "nome": "Titolo piccolo",
+   "carattere": "Bricolage Grotesque",
+   "corpo": 60,
+   "peso": 800,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.05,
+   "spaziatura": -1,
+   "colore": "#14362e",
+   "usa": {
+    "colore": "c1"
+   }
+  }
+ ],
+ "raccolte": [
+  {
+   "id": "r1",
+   "nome": "Blog",
+   "campi": [
+    {
+     "id": "f1",
+     "nome": "Titolo",
+     "tipo": "riga"
+    },
+    {
+     "id": "f2",
+     "nome": "Data",
+     "tipo": "data"
+    },
+    {
+     "id": "f3",
+     "nome": "Categoria",
+     "tipo": "scelta"
+    },
+    {
+     "id": "f4",
+     "nome": "Riassunto",
+     "tipo": "riga"
+    },
+    {
+     "id": "f5",
+     "nome": "Foto",
+     "tipo": "foto"
+    },
+    {
+     "id": "f6",
+     "nome": "Testo",
+     "tipo": "lungo"
+    },
+    {
+     "id": "f7",
+     "nome": "Altre foto",
+     "tipo": "galleria"
+    }
+   ],
+   "voci": [
+    {
+     "id": "v1",
+     "valori": {
+      "f1": "La prima neve non fa rumore",
+      "f2": "2026-01-18",
+      "f3": "Montagna",
+      "f4": "Tre ore di salita nella nebbia, per vedere le cime dieci minuti.",
+      "f5": [
+       {
+        "file": "foto-nebbia.jpg",
+        "didascalia": "Creste di montagna nella nebbia"
+       }
+      ],
+      "f6": [
+       {
+        "testo": "Siamo partiti alle sei, con le torce e un termos di tè troppo zuccherato. La nebbia era così fitta che il sentiero finiva sempre tre passi più avanti.\n\nSopra i duemila metri ha cominciato a nevicare. Non c'era vento e nessuno parlava: si sentivano solo gli scarponi, e poi nemmeno quelli.\n\nIn cima abbiamo aspettato un'ora. Le nuvole si sono aperte per dieci minuti, il tempo di contare le creste una dietro l'altra. Poi si sono richiuse, e siamo scesi contenti."
+       }
+      ]
+     }
+    },
+    {
+     "id": "v2",
+     "valori": {
+      "f1": "Il mare quando non c'è nessuno",
+      "f2": "2026-02-22",
+      "f3": "Mare",
+      "f4": "La spiaggia d'inverno è un altro posto, e ci si arriva in treno.",
+      "f5": [
+       {
+        "file": "foto-inverno.jpg",
+        "didascalia": "Il mare grigio d'inverno con un sole pallido"
+       }
+      ],
+      "f6": [
+       {
+        "testo": "Il treno delle otto e dieci era mezzo vuoto. Alla stazione siamo scesi in due, io e un signore con una canna da pesca.\n\nD'inverno la spiaggia non ha ombrelloni, musica o indicazioni. Si cammina sulla sabbia dura, vicino all'acqua, finché ne hai voglia. Io ne ho avuta per undici chilometri.\n\nUn consiglio: portate un secondo paio di calze."
+       }
+      ]
+     }
+    },
+    {
+     "id": "v3",
+     "valori": {
+      "f1": "Dormire tra le dune",
+      "f2": "2026-04-05",
+      "f3": "Viaggi",
+      "f4": "Una notte nel deserto con poca acqua, molte stelle e un tè alla menta.",
+      "f5": [
+       {
+        "file": "foto-dune.jpg",
+        "didascalia": "Dune arancioni sotto un cielo azzurro"
+       }
+      ],
+      "f6": [
+       {
+        "testo": "Nel deserto si cammina presto e tardi. In mezzo ci si siede all'ombra e si aspetta, che è una cosa che non sapevo più fare.\n\nLa sabbia cambia colore ogni mezz'ora. All'inizio volevo fotografare tutto, poi ho messo via il telefono.\n\nLa notte fa freddo davvero. Il tè alla menta si beve in tre bicchieri: il primo è forte, il secondo dolce, il terzo non finisce mai."
+       }
+      ]
+     }
+    },
+    {
+     "id": "v4",
+     "valori": {
+      "f1": "Alba dal rifugio",
+      "f2": "2026-05-17",
+      "f3": "Montagna",
+      "f4": "Mettere la sveglia alle quattro, almeno una volta all'anno.",
+      "f5": [
+       {
+        "file": "foto-alba.jpg",
+        "didascalia": "Montagne rosa all'alba"
+       }
+      ],
+      "f6": [
+       {
+        "testo": "Il gestore del rifugio ci aveva avvisati: se volete vederla, dovete essere fuori prima che vi sembri sensato.\n\nAlle quattro e mezza le montagne erano sagome viola. Alle cinque avevano i bordi rosa. Alle cinque e un quarto era giorno e qualcuno, dentro, stava già facendo il caffè.\n\nLa salita è facile e adatta a tutti: due ore dal parcheggio, su una strada forestale."
+       }
+      ]
+     }
+    },
+    {
+     "id": "v5",
+     "valori": {
+      "f1": "Di notte, in città, a piedi",
+      "f2": "2026-07-03",
+      "f3": "Città",
+      "f4": "Quattordici chilometri da un capolinea all'altro, dopo l'ultimo tram.",
+      "f5": [
+       {
+        "file": "foto-citta.jpg",
+        "didascalia": "Palazzi di notte con le finestre accese"
+       }
+      ],
+      "f6": [
+       {
+        "testo": "L'idea era semplice: prendere l'ultimo tram fino al capolinea e tornare a casa a piedi.\n\nDopo mezzanotte la città è più piccola. I semafori lampeggiano, i forni sono accesi e dalle finestre aperte esce la stessa partita.\n\nSono arrivato alle tre e venti, con un cornetto caldo in mano. Quattordici chilometri, nessuna salita."
+       }
+      ]
+     }
+    },
+    {
+     "id": "v6",
+     "valori": {
+      "f1": "L'ultimo bagno di settembre",
+      "f2": "2026-09-27",
+      "f3": "Mare",
+      "f4": "Il sole scende presto, l'acqua è ancora calda e il chiosco sta chiudendo.",
+      "f5": [
+       {
+        "file": "foto-mare.jpg",
+        "didascalia": "Tramonto rosa sul mare"
+       }
+      ],
+      "f6": [
+       {
+        "testo": "Ogni anno provo a indovinare quale sarà l'ultimo bagno. Di solito me ne accorgo dopo, a ottobre.\n\nQuesta volta lo sapevo. L'acqua era più calda dell'aria e il chiosco stava impilando le sedie. Ho nuotato fino alla boa e sono tornato piano.\n\nPoi mi sono seduto a guardare il sole che scendeva, con l'asciugamano sulle spalle."
+       }
+      ]
+     }
+    }
+   ],
+   "blog": true,
+   "ordine": "f2",
+   "alContrario": true
+  }
+ ],
+ "font": [
+  {
+   "nome": "Bricolage Grotesque",
+   "generico": "sans-serif",
+   "facce": [
+    {
+     "file": "bricolage-grotesque-variabile-ext.woff2",
+     "pesoMin": 200,
+     "pesoMax": 800,
+     "corsivo": false,
+     "intervallo": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+    },
+    {
+     "file": "bricolage-grotesque-variabile.woff2",
+     "pesoMin": 200,
+     "pesoMax": 800,
+     "corsivo": false,
+     "intervallo": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+    }
+   ]
+  },
+  {
+   "nome": "Source Serif 4",
+   "generico": "serif",
+   "facce": [
+    {
+     "file": "source-serif-4-variabile-ext.woff2",
+     "pesoMin": 200,
+     "pesoMax": 900,
+     "corsivo": false,
+     "intervallo": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+    },
+    {
+     "file": "source-serif-4-variabile.woff2",
+     "pesoMin": 200,
+     "pesoMax": 900,
+     "corsivo": false,
+     "intervallo": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+    },
+    {
+     "file": "source-serif-4-variabile-corsivo-ext.woff2",
+     "pesoMin": 200,
+     "pesoMax": 900,
+     "corsivo": true,
+     "intervallo": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+    },
+    {
+     "file": "source-serif-4-variabile-corsivo.woff2",
+     "pesoMin": 200,
+     "pesoMax": 900,
+     "corsivo": true,
+     "intervallo": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+    }
+   ]
+  }
+ ],
+ "comuni": [
+  {
+   "id": "testo-1",
+   "x": 0,
+   "y": 30,
+   "larghezza": 300,
+   "link": "pagina:home",
+   "davanti": true,
+   "usa": {
+    "colore": "c1"
+   },
+   "tipo": "testo",
+   "tratti": [
+    {
+     "testo": "Passo lento"
+    }
+   ],
+   "ruolo": "p",
+   "carattere": "Bricolage Grotesque",
+   "corpo": 26,
+   "peso": 800,
+   "corsivo": false,
+   "sottolineato": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": 0,
+   "allineamento": "left",
+   "colore": "#14362e"
+  },
+  {
+   "id": "menu-1",
+   "x": 500,
+   "y": 30,
+   "larghezza": 600,
+   "css": "justify-content: flex-end;",
+   "davanti": true,
+   "usa": {
+    "colore": "c1",
+    "coloreQui": "c2"
+   },
+   "tipo": "menu",
+   "altezza": 32,
+   "carattere": "Source Serif 4",
+   "corpo": 18,
+   "peso": 500,
+   "colore": "#14362e",
+   "coloreQui": "#a83a12",
+   "spazio": 32,
+   "verticale": false
+  }
+ ],
+ "pagine": [
+  {
+   "id": "p1",
+   "nome": "Home",
+   "titolo": "Passo lento, un blog di cammini",
+   "larghezza": 1100,
+   "altezza": 1770,
+   "sfondo": "#ffffff",
+   "usa": {
+    "sfondo": "c4"
+   },
+   "descrizione": "Camminate in montagna, al mare e in città, raccontate senza fretta.",
+   "condivisione": "foto-alba.jpg",
+   "elementi": [
+    {
+     "id": "fascia-1",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 0,
+     "larghezza": 100,
+     "altezza": 520,
+     "colore": "#cfe3ea",
+     "nome": "Testata",
+     "usa": {
+      "colore": "c6"
+     }
+    },
+    {
+     "id": "testo-2",
+     "x": 0,
+     "y": 168,
+     "larghezza": 1000,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s5",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Si va a piedi,\npoi si racconta."
+      }
+     ],
+     "ruolo": "h1",
+     "carattere": "Bricolage Grotesque",
+     "corpo": 104,
+     "peso": 800,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 0.98,
+     "spaziatura": -2,
+     "allineamento": "left",
+     "colore": "#14362e"
+    },
+    {
+     "id": "testo-3",
+     "x": 0,
+     "y": 408,
+     "larghezza": 640,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s2",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Camminate in montagna, al mare e in città. Un articolo ogni tanto, quando c'è qualcosa da dire."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Source Serif 4",
+     "corpo": 22,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#14362e"
+    },
+    {
+     "id": "fascia-2",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 520,
+     "larghezza": 100,
+     "altezza": 1100,
+     "colore": "#ffffff",
+     "nome": "Articoli",
+     "usa": {
+      "colore": "c4"
+     }
+    },
+    {
+     "id": "testo-4",
+     "x": 0,
+     "y": 600,
+     "larghezza": 700,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s6",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Ultimi articoli"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Bricolage Grotesque",
+     "corpo": 44,
+     "peso": 800,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#14362e"
+    },
+    {
+     "id": "testo-5",
+     "x": 700,
+     "y": 616,
+     "larghezza": 400,
+     "link": "pagina:p2",
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s3",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Tutto l'archivio"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Source Serif 4",
+     "corpo": 18,
+     "peso": 600,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "right",
+     "colore": "#a83a12"
+    },
+    {
+     "id": "raccolta-1",
+     "x": 0,
+     "y": 690,
+     "larghezza": 1100,
+     "usa": {
+      "colore": "c1",
+      "coloreSopra": "c2"
+     },
+     "alta": 830,
+     "vuoto": true,
+     "tipo": "raccolta",
+     "raccolta": "r1",
+     "disposizione": "schede",
+     "colonne": 3,
+     "spazio": 36,
+     "foto": "f5",
+     "altezzaFoto": 230,
+     "intera": false,
+     "mostra": [
+      "f2",
+      "f4"
+     ],
+     "massimo": 6,
+     "carattere": "Bricolage Grotesque",
+     "corpo": 24,
+     "peso": 700,
+     "colore": "#14362e",
+     "coloreSopra": "#a83a12",
+     "sfondo": "#ffffff",
+     "bordo": 0,
+     "coloreBordo": "#14362e",
+     "angoli": 0,
+     "margine": 0
+    },
+    {
+     "id": "fascia-3",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 1620,
+     "larghezza": 100,
+     "altezza": 150,
+     "colore": "#14362e",
+     "nome": "Fondo",
+     "usa": {
+      "colore": "c5"
+     }
+    },
+    {
+     "id": "testo-6",
+     "x": 0,
+     "y": 1680,
+     "larghezza": 540,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Passo lento, il blog di Marta Riva"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Source Serif 4",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#cfe3ea"
+    },
+    {
+     "id": "testo-7",
+     "x": 560,
+     "y": 1680,
+     "larghezza": 540,
+     "link": "mailto:marta@esempio.it",
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "marta@esempio.it"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Source Serif 4",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "right",
+     "colore": "#cfe3ea"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "nome": "Archivio",
+   "titolo": "Archivio, Passo lento",
+   "larghezza": 1100,
+   "altezza": 1930,
+   "sfondo": "#ffffff",
+   "usa": {
+    "sfondo": "c4"
+   },
+   "descrizione": "Tutti gli articoli del blog, divisi per categoria.",
+   "elementi": [
+    {
+     "id": "fascia-4",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 0,
+     "larghezza": 100,
+     "altezza": 320,
+     "colore": "#cfe3ea",
+     "nome": "Testata",
+     "usa": {
+      "colore": "c6"
+     }
+    },
+    {
+     "id": "testo-8",
+     "x": 0,
+     "y": 170,
+     "larghezza": 900,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s4",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Archivio"
+      }
+     ],
+     "ruolo": "h1",
+     "carattere": "Bricolage Grotesque",
+     "corpo": 72,
+     "peso": 800,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": -1,
+     "allineamento": "left",
+     "colore": "#14362e"
+    },
+    {
+     "id": "fascia-5",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 320,
+     "larghezza": 100,
+     "altezza": 1460,
+     "colore": "#ffffff",
+     "nome": "Articoli",
+     "usa": {
+      "colore": "c4"
+     }
+    },
+    {
+     "id": "raccolta-2",
+     "x": 0,
+     "y": 400,
+     "larghezza": 1100,
+     "usa": {
+      "colore": "c1",
+      "coloreSopra": "c2"
+     },
+     "alta": 1300,
+     "gruppi": "f3",
+     "vuoto": true,
+     "tipo": "raccolta",
+     "raccolta": "r1",
+     "disposizione": "righe",
+     "colonne": 1,
+     "spazio": 24,
+     "foto": "f5",
+     "altezzaFoto": 120,
+     "intera": false,
+     "mostra": [
+      "f2",
+      "f4"
+     ],
+     "massimo": 0,
+     "carattere": "Bricolage Grotesque",
+     "corpo": 26,
+     "peso": 700,
+     "colore": "#14362e",
+     "coloreSopra": "#a83a12",
+     "sfondo": "#ffffff",
+     "bordo": 0,
+     "coloreBordo": "#14362e",
+     "angoli": 0,
+     "margine": 22
+    },
+    {
+     "id": "fascia-6",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 1780,
+     "larghezza": 100,
+     "altezza": 150,
+     "colore": "#14362e",
+     "nome": "Fondo",
+     "usa": {
+      "colore": "c5"
+     }
+    },
+    {
+     "id": "testo-9",
+     "x": 0,
+     "y": 1840,
+     "larghezza": 540,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Passo lento, il blog di Marta Riva"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Source Serif 4",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#cfe3ea"
+    },
+    {
+     "id": "testo-10",
+     "x": 560,
+     "y": 1840,
+     "larghezza": 540,
+     "link": "mailto:marta@esempio.it",
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "marta@esempio.it"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Source Serif 4",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "right",
+     "colore": "#cfe3ea"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "nome": "Articolo",
+   "titolo": "{Titolo}, Passo lento",
+   "larghezza": 1100,
+   "altezza": 1990,
+   "sfondo": "#ffffff",
+   "usa": {
+    "sfondo": "c4"
+   },
+   "descrizione": "{Riassunto}",
+   "raccolta": "r1",
+   "voce": "v6",
+   "elementi": [
+    {
+     "id": "fascia-7",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 0,
+     "larghezza": 100,
+     "altezza": 420,
+     "colore": "#cfe3ea",
+     "nome": "Testata",
+     "usa": {
+      "colore": "c6"
+     }
+    },
+    {
+     "id": "testo-11",
+     "x": 150,
+     "y": 150,
+     "larghezza": 400,
+     "usa": {
+      "colore": "c2"
+     },
+     "campo": "f3",
+     "alta": 27,
+     "stile": "s3",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Mare"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Source Serif 4",
+     "corpo": 18,
+     "peso": 600,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#a83a12"
+    },
+    {
+     "id": "testo-12",
+     "x": 150,
+     "y": 186,
+     "larghezza": 800,
+     "usa": {
+      "colore": "c1"
+     },
+     "campo": "f1",
+     "alta": 63,
+     "stile": "s7",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "L'ultimo bagno di settembre"
+      }
+     ],
+     "ruolo": "h1",
+     "carattere": "Bricolage Grotesque",
+     "corpo": 60,
+     "peso": 800,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.05,
+     "spaziatura": -1,
+     "allineamento": "left",
+     "colore": "#14362e"
+    },
+    {
+     "id": "testo-13",
+     "x": 150,
+     "y": 267,
+     "larghezza": 800,
+     "usa": {
+      "colore": "c1"
+     },
+     "campo": "f4",
+     "alta": 33,
+     "stile": "s2",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Il sole scende presto, l'acqua è ancora calda e il chiosco sta chiudendo."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Source Serif 4",
+     "corpo": 22,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#14362e"
+    },
+    {
+     "id": "testo-14",
+     "x": 150,
+     "y": 320,
+     "larghezza": 400,
+     "usa": {
+      "colore": "c8"
+     },
+     "campo": "f2",
+     "alta": 26,
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "27 settembre 2026"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Source Serif 4",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#4d6660"
+    },
+    {
+     "id": "fascia-8",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 420,
+     "larghezza": 100,
+     "altezza": 1420,
+     "colore": "#ffffff",
+     "nome": "Lettura",
+     "usa": {
+      "colore": "c4"
+     }
+    },
+    {
+     "id": "immagine-1",
+     "x": 0,
+     "y": 480,
+     "larghezza": 1100,
+     "campo": "f5",
+     "ingrandisci": true,
+     "tipo": "immagine",
+     "file": "foto-mare.jpg",
+     "altezza": 620,
+     "descrizione": "Tramonto rosa sul mare"
+    },
+    {
+     "id": "testo-15",
+     "x": 200,
+     "y": 1150,
+     "larghezza": 700,
+     "usa": {
+      "colore": "c1"
+     },
+     "campo": "f6",
+     "alta": 286,
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Ogni anno provo a indovinare quale sarà l'ultimo bagno. Di solito me ne accorgo dopo, a ottobre.\n\nQuesta volta lo sapevo. L'acqua era più calda dell'aria e il chiosco stava impilando le sedie. Ho nuotato fino alla boa e sono tornato piano.\n\nPoi mi sono seduto a guardare il sole che scendeva, con l'asciugamano sulle spalle."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Source Serif 4",
+     "corpo": 21,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.7,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#14362e"
+    },
+    {
+     "id": "galleria-1",
+     "x": 200,
+     "y": 1480,
+     "larghezza": 700,
+     "campo": "f7",
+     "tipo": "galleria",
+     "altezza": 180,
+     "foto": [],
+     "disposizione": "griglia",
+     "colonne": 3,
+     "spazio": 12,
+     "angoli": 0,
+     "didascalie": false,
+     "ingrandisci": true,
+     "secondi": 0
+    },
+    {
+     "id": "pulsante-1",
+     "x": 200,
+     "y": 1700,
+     "larghezza": 220,
+     "link": "voce:prima",
+     "usa": {
+      "sfondo": "c2",
+      "sfondoSopra": "c5",
+      "colore": "c7"
+     },
+     "tipo": "pulsante",
+     "altezza": 52,
+     "testo": "‹ Più recente",
+     "carattere": "Source Serif 4",
+     "corpo": 17,
+     "peso": 600,
+     "colore": "#ffffff",
+     "sfondo": "#a83a12",
+     "sfondoSopra": "#14362e",
+     "bordo": 0,
+     "coloreBordo": "#14362e",
+     "angoli": 0
+    },
+    {
+     "id": "pulsante-2",
+     "x": 680,
+     "y": 1700,
+     "larghezza": 220,
+     "link": "voce:dopo",
+     "usa": {
+      "sfondo": "c2",
+      "sfondoSopra": "c5",
+      "colore": "c7"
+     },
+     "tipo": "pulsante",
+     "altezza": 52,
+     "testo": "Più vecchio ›",
+     "carattere": "Source Serif 4",
+     "corpo": 17,
+     "peso": 600,
+     "colore": "#ffffff",
+     "sfondo": "#a83a12",
+     "sfondoSopra": "#14362e",
+     "bordo": 0,
+     "coloreBordo": "#14362e",
+     "angoli": 0
+    },
+    {
+     "id": "fascia-9",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 1840,
+     "larghezza": 100,
+     "altezza": 150,
+     "colore": "#14362e",
+     "nome": "Fondo",
+     "usa": {
+      "colore": "c5"
+     }
+    },
+    {
+     "id": "testo-16",
+     "x": 0,
+     "y": 1900,
+     "larghezza": 540,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Passo lento, il blog di Marta Riva"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Source Serif 4",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#cfe3ea"
+    },
+    {
+     "id": "testo-17",
+     "x": 560,
+     "y": 1900,
+     "larghezza": 540,
+     "link": "mailto:marta@esempio.it",
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "marta@esempio.it"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Source Serif 4",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "right",
+     "colore": "#cfe3ea"
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "nome": "Chi sono",
+   "titolo": "Chi sono, Passo lento",
+   "larghezza": 1100,
+   "altezza": 1010,
+   "sfondo": "#ffffff",
+   "usa": {
+    "sfondo": "c4"
+   },
+   "descrizione": "Marta Riva cammina e scrive.",
+   "elementi": [
+    {
+     "id": "fascia-10",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 0,
+     "larghezza": 100,
+     "altezza": 860,
+     "colore": "#cfe3ea",
+     "nome": "Presentazione",
+     "usa": {
+      "colore": "c6"
+     }
+    },
+    {
+     "id": "immagine-2",
+     "x": 0,
+     "y": 160,
+     "larghezza": 440,
+     "tipo": "immagine",
+     "file": "foto-valle.jpg",
+     "altezza": 600,
+     "descrizione": "Una valle verde con le montagne una dietro l'altra"
+    },
+    {
+     "id": "testo-18",
+     "x": 520,
+     "y": 150,
+     "larghezza": 580,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s4",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Chi sono"
+      }
+     ],
+     "ruolo": "h1",
+     "carattere": "Bricolage Grotesque",
+     "corpo": 72,
+     "peso": 800,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": -1,
+     "allineamento": "left",
+     "colore": "#14362e"
+    },
+    {
+     "id": "testo-19",
+     "x": 520,
+     "y": 264,
+     "larghezza": 560,
+     "usa": {
+      "colore": "c1"
+     },
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Mi chiamo Marta Riva. Di mestiere riparo biciclette, ma nel tempo libero preferisco andare a piedi.\n\nHo aperto questo blog per ricordarmi le strade fatte e per farmi consigliare le prossime. Le distanze sono vere, i tempi un po' meno: mi fermo spesso.\n\nSe conosci un sentiero che vale la pena, scrivimi."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Source Serif 4",
+     "corpo": 21,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.65,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#14362e"
+    },
+    {
+     "id": "pulsante-3",
+     "x": 520,
+     "y": 640,
+     "larghezza": 200,
+     "link": "mailto:marta@esempio.it",
+     "usa": {
+      "sfondo": "c2",
+      "sfondoSopra": "c5",
+      "colore": "c7"
+     },
+     "tipo": "pulsante",
+     "altezza": 52,
+     "testo": "Scrivimi",
+     "carattere": "Source Serif 4",
+     "corpo": 17,
+     "peso": 600,
+     "colore": "#ffffff",
+     "sfondo": "#a83a12",
+     "sfondoSopra": "#14362e",
+     "bordo": 0,
+     "coloreBordo": "#14362e",
+     "angoli": 0
+    },
+    {
+     "id": "fascia-11",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 860,
+     "larghezza": 100,
+     "altezza": 150,
+     "colore": "#14362e",
+     "nome": "Fondo",
+     "usa": {
+      "colore": "c5"
+     }
+    },
+    {
+     "id": "testo-20",
+     "x": 0,
+     "y": 920,
+     "larghezza": 540,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Passo lento, il blog di Marta Riva"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Source Serif 4",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#cfe3ea"
+    },
+    {
+     "id": "testo-21",
+     "x": 560,
+     "y": 920,
+     "larghezza": 540,
+     "link": "mailto:marta@esempio.it",
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "marta@esempio.it"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Source Serif 4",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "right",
+     "colore": "#cfe3ea"
+    }
+   ]
+  }
+ ]
+}

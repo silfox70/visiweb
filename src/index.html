@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src data:; frame-src 'self'">
+  <title>VisiWeb</title>
+  <link rel="stylesheet" href="editor.css">
+  <script type="module" src="editor.js"></script>
+</head>
+<body>
+  <header>
+    <div id="barra" role="menubar" aria-label="Menù">
+      <button popovertarget="menu-file" role="menuitem" aria-haspopup="menu">File</button>
+      <button popovertarget="menu-modifica" role="menuitem" aria-haspopup="menu">Modifica</button>
+      <button popovertarget="menu-inserisci" role="menuitem" aria-haspopup="menu">Inserisci</button>
+      <button popovertarget="menu-pagine" role="menuitem" aria-haspopup="menu">Pagine</button>
+      <button popovertarget="menu-sito" role="menuitem" aria-haspopup="menu">Sito</button>
+      <button popovertarget="menu-vista" role="menuitem" aria-haspopup="menu">Vista</button>
+    </div>
+    <div class="gruppo">
+      <button id="annulla" title="Annulla l'ultima modifica">Annulla</button>
+      <button id="ripeti" title="Rifai la modifica annullata">Ripeti</button>
+    </div>
+    <span id="nome"></span>
+    <div class="gruppo">
+      <button id="anteprima" title="Guarda il sito nel tuo browser">Anteprima</button>
+      <button id="apri-pubblica" class="forte" title="SFTP, SSH, FTPS o FTP">Invia al server</button>
+    </div>
+    <input type="file" id="scegli-file" hidden>
+    <input type="file" id="scegli-immagine" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml" hidden>
+  </header>
+  <nav id="pagine" aria-label="Pagine del sito">
+    <button id="apri-miniature" data-comando="miniature" aria-pressed="false" title="Tutte le pagine in piccolo, qui a sinistra">Miniature</button>
+    <div id="schede"></div>
+    <button id="piu-pagina" title="Aggiungi una pagina">+ Pagina</button>
+    <div id="ingrandimento">
+      <button id="zoom-meno" aria-label="Riduci">−</button>
+      <button id="zoom" title="Grandezza reale, o adatta alla finestra">100%</button>
+      <button id="zoom-piu" aria-label="Ingrandisci">+</button>
+    </div>
+  </nav>
+  <ul id="miniature" aria-label="Tutte le pagine" hidden></ul>
+  <section id="tavolo">
+    <div id="spazio"><div id="foglio">
+      <iframe id="pagina" sandbox="allow-same-origin" title="La pagina" tabindex="-1"></iframe>
+      <div id="griglia"></div>
+      <div id="sopra"></div>
+      <div id="vuoto">
+        <p>Aggiungi un testo, un'immagine o un riquadro dal menù Inserisci.</p>
+        <button id="da-modello" data-comando="nuovo">Parti da un sito già fatto</button>
+        <div id="recenti" hidden>
+          <h2>Progetti recenti</h2>
+          <ul></ul>
+        </div>
+      </div>
+    </div>
+      <div id="fine" role="separator" aria-orientation="horizontal" aria-label="Fine della pagina" tabindex="0" title="Trascina per allungare o accorciare la pagina. Due clic: finisce dopo l'ultimo elemento."><span></span></div>
+    </div>
+  </section>
+  <canvas id="righello-x" title="Trascina verso la pagina per mettere una guida"></canvas>
+  <canvas id="righello-y" title="Trascina verso la pagina per mettere una guida"></canvas>
+  <div id="angolo"></div>
+  <aside>
+    <form id="proprieta" autocomplete="off"></form>
+    <div id="codice">
+      <nav>
+        <button id="vedi-html" aria-pressed="false">index.html</button>
+        <button id="vedi-css" aria-pressed="true">stile.css</button>
+        <button id="vedi-livelli" aria-pressed="false">Livelli</button>
+        <button id="copia">Copia</button>
+        <button id="allarga" aria-pressed="false" title="Più spazio per il codice">Allarga</button>
+      </nav>
+      <p id="guai" role="status"></p>
+      <div id="scritto"></div>
+      <div id="righe" hidden></div>
+    </div>
+  </aside>
+  <div id="menu-file" class="menu" role="menu" popover>
+    <button id="nuovo" role="menuitem" data-tasti="N">Nuovo</button>
+    <button id="apri" role="menuitem" data-tasti="O">Apri…</button>
+    <hr>
+    <button id="salva" role="menuitem" data-tasti="S">Salva</button>
+    <button id="salvaCome" role="menuitem" data-tasti="Maiusc+S">Salva con nome…</button>
+    <hr>
+    <button id="apri-informazioni" role="menuitem">Informazioni…</button>
+    <hr>
+    <button role="menuitem" data-comando="chiudi" data-tasti="Q">Esci</button>
+  </div>
+  <div id="menu-modifica" class="menu" role="menu" popover>
+    <button role="menuitem" data-comando="duplica" data-tasti="D" data-servono="1">Duplica</button>
+    <button role="menuitem" data-comando="elimina" data-servono="1">Elimina</button>
+    <hr>
+    <button role="menuitem" data-comando="tutto" data-tasti="A">Seleziona tutto</button>
+    <button role="menuitem" data-comando="raggruppa" data-tasti="G" data-servono="2">Raggruppa</button>
+    <button role="menuitem" data-comando="separa" data-tasti="Maiusc+G" data-servono="gruppo">Separa il gruppo</button>
+    <hr>
+    <button role="menuitem" data-comando="copiaAspetto" data-tasti="Alt+C" data-servono="1">Copia l'aspetto</button>
+    <button role="menuitem" data-comando="incollaAspetto" data-tasti="Alt+V" data-servono="aspetto">Incolla l'aspetto</button>
+  </div>
+  <div id="menu-inserisci" class="menu" role="menu" popover>
+    <button id="piu-testo" role="menuitem">Testo</button>
+    <button id="piu-immagine" role="menuitem">Immagine…</button>
+    <button id="piu-riquadro" role="menuitem">Riquadro</button>
+    <button id="piu-pulsante" role="menuitem">Pulsante</button>
+    <hr>
+    <button id="piu-fascia" role="menuitem">Fascia a tutta larghezza<small>Divide la pagina, e porta con sé ciò che ha sopra</small></button>
+    <button id="piu-tabella" role="menuitem">Tabella<small>Schede tecniche, orari, prezzi</small></button>
+    <button id="piu-elenco" role="menuitem">Elenco a righe<small>Ogni riga può essere un link, tutta intera</small></button>
+    <button id="piu-blog" role="menuitem">Elenco degli articoli<small>Gli articoli del blog, prima gli ultimi: si aggiorna da solo</small></button>
+    <button id="piu-catalogo" role="menuitem">Elenco del catalogo<small>Ogni voce con la foto e il link alla sua pagina, si aggiorna da solo</small></button>
+    <hr>
+    <button id="piu-galleria" role="menuitem">Galleria…<small>Griglia, foto intere o a scorrimento, con ingrandimento</small></button>
+    <button id="piu-confronto" role="menuitem">Prima e dopo…<small>Due immagini con una linea da trascinare</small></button>
+    <button id="piu-media" role="menuitem">Video o audio…<small>Un file tuo, oppure YouTube o Vimeo</small></button>
+    <button id="piu-social" role="menuitem">Collegamenti ai social…<small>Instagram, Facebook, YouTube, WhatsApp e altri, con le loro icone</small></button>
+    <button id="piu-modulo" role="menuitem">Modulo di contatto<small>I messaggi ti arrivano per email</small></button>
+    <button id="piu-file" role="menuitem">File da scaricare…<small>Un PDF, uno zip, un documento, con il suo pulsante</small></button>
+    <button id="piu-codice" role="menuitem">Codice HTML<small>Mappe, moduli, contatori: quello che vuoi</small></button>
+    <hr>
+    <button id="piu-riservata" role="menuitem">Area riservata<small>Con la password carichi e scarichi i tuoi file</small></button>
+  </div>
+  <div id="menu-pagine" class="menu" role="menu" popover>
+    <button role="menuitem" data-comando="nuovaPagina">Nuova pagina</button>
+    <button role="menuitem" data-comando="duplicaPagina">Duplica questa pagina</button>
+    <button role="menuitem" data-comando="nuovaFinestra">Nuova finestra a comparsa<small>Si apre sopra alla pagina, da un link o da sola</small></button>
+    <hr>
+    <button role="menuitem" data-comando="mettiHome">Pulsante Home in ogni pagina<small>Riporta alla pagina di ingresso, anche dalle pagine nuove</small></button>
+    <button role="menuitem" data-comando="mettiMenu">Menù di tutte le pagine<small>Un link per ogni pagina, si aggiorna da solo</small></button>
+    <button role="menuitem" data-comando="collega" data-tasti="K" data-servono="link">Link dall'elemento scelto…<small>A una pagina, un altro sito, un'email o un telefono</small></button>
+  </div>
+  <div id="menu-sito" class="menu" role="menu" popover>
+    <button id="apri-stili" role="menuitem">Colori e stili…<small>Cambi un colore, un font o uno stile una volta, in tutto il sito</small></button>
+    <button id="apri-blog" role="menuitem">Blog…<small>Scrivi gli articoli: le loro pagine e l'elenco si fanno da soli</small></button>
+    <button id="apri-catalogo" role="menuitem">Catalogo…<small>Una collezione, dei prodotti, dei lavori: una pagina per ognuno, disegnata una volta sola</small></button>
+    <button id="apri-sfondo" role="menuitem">Sfondo…<small>Colore, gradiente, trama o immagine, per la pagina o per la fascia scelta</small></button>
+    <button id="apri-caratteri" role="menuitem">Caratteri…<small>I font del sito, da Google o da un tuo file</small></button>
+    <button id="apri-sito" role="menuitem">Impostazioni…<small>Indirizzo e lingua</small></button>
+    <button id="apri-favicon" role="menuitem">Favicon…<small>L'icona del sito nella scheda del browser e nei preferiti</small></button>
+    <button id="apri-riservata" role="menuitem">Area riservata…<small>Un servizio da attivare: password, pagine protette e file</small></button>
+    <button id="apri-controllo" role="menuitem">Controllo…<small>Cerca le dimenticanze prima di pubblicare</small></button>
+    <button id="apri-claude" role="menuitem">Usa con Claude…<small>Permetti a Claude di lavorare sulla pagina</small></button>
+  </div>
+  <div id="menu-vista" class="menu" role="menu" popover>
+    <button role="menuitemcheckbox" data-comando="nero" data-aiuto="nero">Interfaccia nera<small>Cambia solo l'editor, non il tuo sito</small></button>
+    <button role="menuitemcheckbox" data-comando="miniature" data-aiuto="miniature">Miniature delle pagine</button>
+    <hr>
+    <button role="menuitemcheckbox" data-comando="righelli" data-aiuto="righelli" data-tasti="R">Righelli</button>
+    <button role="menuitemcheckbox" data-comando="griglia" data-aiuto="griglia" data-tasti="'">Griglia</button>
+    <button role="menuitemcheckbox" data-comando="colonne" data-aiuto="colonne">Colonne</button>
+    <button role="menuitemcheckbox" data-comando="guide" data-aiuto="guide">Guide<small>Trascinale fuori dai righelli</small></button>
+    <hr>
+    <button role="menuitemcheckbox" data-comando="aggancia" data-aiuto="aggancia">Aggancia alla griglia<small>Con Alt premuto non si aggancia nulla</small></button>
+    <button role="menuitem" data-comando="misureGriglia">Misure di griglia e colonne…</button>
+    <button role="menuitem" data-comando="togliGuide" data-servono="guide">Togli le guide da questa pagina</button>
+    <button role="menuitem" data-comando="finePagina" data-servono="elementi">Fine pagina dopo l'ultimo elemento</button>
+    <hr>
+    <button role="menuitem" data-comando="zoomReale" data-tasti="0">Grandezza reale</button>
+    <button role="menuitem" data-comando="zoomAdatta" data-tasti="9">Adatta alla finestra</button>
+  </div>
+  <div id="avviso" role="status" popover="manual"></div>
+
+  <dialog id="caratteri" aria-labelledby="titolo-caratteri">
+    <div class="testata"><h2 id="titolo-caratteri">Caratteri</h2><button data-chiudi>Chiudi</button></div>
+    <section id="nel-progetto">
+      <h3>Nel progetto</h3>
+      <ul></ul>
+      <p class="nota">Vengono salvati accanto alla pagina, nella cartella "font". Il sito non dipende da nessun servizio esterno.</p>
+      <button id="importa-font">Importa un file…</button>
+      <p class="nota">TTF, OTF, WOFF o WOFF2. Controlla che la licenza ne permetta l'uso sul web.</p>
+      <input type="file" id="scegli-font" accept=".ttf,.otf,.woff,.woff2" multiple hidden>
+    </section>
+    <section id="catalogo">
+      <h3>Font gratuiti</h3>
+      <div class="cerca">
+        <input type="search" id="cerca-font" placeholder="Cerca per nome" aria-label="Cerca un font">
+        <select id="categoria-font" aria-label="Categoria">
+          <option value="">Consigliati</option><option value="*">Tutti</option><option value="s">Senza grazie</option>
+          <option value="r">Con grazie</option><option value="d">Per titoli</option><option value="h">Scritti a mano</option>
+          <option value="m">Da macchina</option>
+        </select>
+      </div>
+      <ul id="elenco-font"></ul>
+      <p class="nota">Dal catalogo Google Fonts. Google viene contattato solo per questo elenco e per scaricare i font che scegli.</p>
+    </section>
+  </dialog>
+
+  <dialog id="claude" aria-labelledby="titolo-claude">
+    <div class="testata"><h2 id="titolo-claude">Usare l'editor con Claude</h2><button data-chiudi>Chiudi</button></div>
+    <label class="interruttore"><input type="checkbox" id="mcp-acceso"> Permetti a Claude di usare l'editor</label>
+    <p>Claude potrà leggere, modificare, fotografare e salvare il progetto aperto. Vedi ogni modifica mentre succede e puoi annullarla.</p>
+    <h3>App Claude</h3>
+    <p>Serve una volta sola: si apre Claude e ti chiede di confermare l'installazione.</p>
+    <button id="installa-claude" class="forte">Installa nell'app Claude</button>
+    <h3>Claude Code</h3>
+    <div id="con-comando"><p>Copia questo comando nel Terminale:</p><code id="comando-claude"></code><button id="copia-comando">Copia</button></div>
+    <p id="senza-comando" hidden>Sposta prima "VisiWeb" nella cartella Applicazioni e riaprilo: qui comparirà il comando da copiare.</p>
+    <p id="errore-claude" role="alert"></p>
+  </dialog>
+
+  <dialog id="link" aria-labelledby="titolo-link">
+    <div class="testata"><h2 id="titolo-link">Link</h2><button data-chiudi>Annulla</button></div>
+    <form id="link-modulo" novalidate>
+      <label>Porta a <select id="link-dove"></select></label>
+      <label id="link-altro">Indirizzo <input id="link-indirizzo" placeholder="www.esempio.it, nome@esempio.it, 02 1234567"></label>
+      <p id="link-errore" class="errore" role="alert"></p>
+      <div class="fondo"><button type="button" id="link-togli">Togli il link</button><button class="forte">Metti il link</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="pubblica" aria-labelledby="titolo-pubblica">
+    <div class="testata"><h2 id="titolo-pubblica">Invia il sito al server</h2><button data-chiudi>Chiudi</button></div>
+    <p>I dati te li dà il tuo hosting, di solito alla voce "accesso FTP" o "accesso SSH".</p>
+    <form id="pubblica-modulo">
+      <label class="due">Collegamento
+        <select name="protocollo">
+          <option value="sftp">SFTP (protetto)</option><option value="ssh">SSH (protetto)</option><option value="ftps">FTPS (protetto)</option><option value="ftp">FTP (non protetto)</option>
+        </select>
+      </label>
+      <label class="tre">Server <input name="server" required placeholder="ftp.esempio.it" spellcheck="false"></label>
+      <label>Porta <input name="porta" required inputmode="numeric" value="22"></label>
+      <p class="nota tutto" id="pubblica-nota-ftp" hidden>Con FTP la password viaggia in chiaro. Usalo solo se l'hosting non offre SFTP o FTPS.</p>
+      <p class="nota tutto" id="pubblica-nota-ssh" hidden>Per i server che accettano SSH ma non offrono SFTP. Se c'è, SFTP è la scelta migliore.</p>
+      <label class="tre">Nome utente <input name="utente" required spellcheck="false" autocomplete="off"></label>
+      <label class="tre" id="pubblica-accesso">Accesso con <select name="accesso"><option value="password">Password</option><option value="chiave">Chiave SSH</option></select></label>
+      <div class="tutto riga" id="pubblica-chiave"><label>File della chiave <input name="chiave" placeholder="~/.ssh/id_ed25519" spellcheck="false"></label><button type="button" id="pubblica-scegli-chiave">Scegli…</button></div>
+      <label class="tre"><span id="pubblica-segreto">Password</span> <input name="password" type="password" autocomplete="off"></label>
+      <label class="tre">Cartella sul server <input name="cartella" placeholder="public_html, www, htdocs…" spellcheck="false"></label>
+      <label class="tre">Indirizzo del sito, se vuoi <input name="indirizzo" placeholder="www.esempio.it" spellcheck="false"></label>
+      <label class="tutto spunta"><input name="ricorda" type="checkbox"> <span id="pubblica-ricorda">Ricorda la password nel portachiavi di questo computer</span></label>
+      <div class="fondo tutto">
+        <button type="button" id="pubblica-prova">Prova il collegamento</button>
+        <button type="button" id="pubblica-apri" hidden>Apri il sito</button>
+        <button id="pubblica-vai" class="forte">Invia al server</button>
+      </div>
+    </form>
+    <p id="pubblica-stato" role="status"></p>
+    <div id="pubblica-cartelle"></div>
+  </dialog>
+
+  <dialog id="foto" class="semplice" aria-labelledby="titolo-foto">
+    <div class="testata"><h2 id="titolo-foto">Foto della galleria</h2><button data-chiudi>Fatto</button></div>
+    <p id="foto-vuota">Ancora nessuna foto.</p>
+    <ul id="elenco-foto"></ul>
+    <button id="aggiungi-foto" class="forte">Aggiungi foto…</button>
+  </dialog>
+
+  <dialog id="social" class="semplice" aria-labelledby="titolo-social">
+    <div class="testata"><h2 id="titolo-social">Collegamenti ai social</h2><button data-chiudi>Fatto</button></div>
+    <p>Scrivi il tuo nome utente, o incolla l'indirizzo del profilo. Per WhatsApp basta il numero.</p>
+    <ul id="elenco-social"></ul>
+    <button id="aggiungi-social">+ Aggiungi</button>
+  </dialog>
+  <dialog id="campi" class="semplice" aria-labelledby="titolo-campi">
+    <div class="testata"><h2 id="titolo-campi">Campi del modulo</h2><button data-chiudi>Fatto</button></div>
+    <ul id="elenco-campi"></ul>
+    <button id="aggiungi-campo" class="forte">Aggiungi un campo</button>
+  </dialog>
+
+  <dialog id="tabella" class="semplice" aria-labelledby="titolo-tabella">
+    <div class="testata"><h2 id="titolo-tabella">Righe e colonne</h2><button data-chiudi>Fatto</button></div>
+    <p class="nota">Puoi copiare le celle da Numbers, Excel o Google Fogli e incollarle qui: le righe e le colonne che mancano si aggiungono da sole.</p>
+    <div id="griglia-tabella"></div>
+    <div class="fondo"><button id="aggiungi-colonna">Aggiungi una colonna</button><button id="aggiungi-riga" class="forte">Aggiungi una riga</button></div>
+  </dialog>
+
+  <dialog id="video" class="semplice" aria-labelledby="titolo-video">
+    <div class="testata"><h2 id="titolo-video">Video o audio</h2><button data-chiudi>Annulla</button></div>
+    <form id="video-modulo" novalidate>
+      <label>Indirizzo del video <input id="video-indirizzo" placeholder="https://www.youtube.com/watch?v=…"></label>
+      <p id="video-errore" class="errore" role="alert"></p>
+      <div class="fondo"><button type="button" id="video-file">Scegli un file dal computer…</button><button class="forte">Usa questo indirizzo</button></div>
+      <p class="nota">File MP4, WebM, MOV, MP3, M4A, OGG o WAV, fino a 60 MB. I video di YouTube si vedono dopo la pubblicazione, non sempre nell'anteprima.</p>
+    </form>
+  </dialog>
+
+  <dialog id="sito" class="semplice" aria-labelledby="titolo-sito">
+    <div class="testata"><h2 id="titolo-sito">Impostazioni del sito</h2><button data-chiudi>Annulla</button></div>
+    <form id="sito-modulo" novalidate>
+      <label>Indirizzo del sito <input name="indirizzo" placeholder="www.esempio.it" spellcheck="false"></label>
+      <label>Lingua
+        <select name="lingua"><option value="it">Italiano</option><option value="en">Inglese</option><option value="fr">Francese</option><option value="de">Tedesco</option><option value="es">Spagnolo</option><option value="pt">Portoghese</option></select>
+      </label>
+      <p id="sito-errore" class="errore" role="alert"></p>
+      <div class="fondo"><button class="forte">Salva le impostazioni</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="modelli" class="semplice" aria-labelledby="titolo-modelli">
+    <div class="testata"><h2 id="titolo-modelli">Nuovo progetto</h2><button data-chiudi>Annulla</button></div>
+    <p>Parti da zero o da un sito già fatto: testi, immagini e colori si cambiano tutti.</p>
+    <div id="elenco-modelli"><button value="" id="modello-vuoto"><i></i><strong>Pagina vuota</strong><span>Un foglio bianco su cui disegnare quello che vuoi.</span></button></div>
+  </dialog>
+
+  <dialog id="informazioni" class="semplice" aria-labelledby="titolo-informazioni">
+    <div class="testata"><h2 id="titolo-informazioni"><img src="icona.png" alt="" width="52" height="52">VisiWeb</h2><button data-chiudi>Chiudi</button></div>
+    <p>Versione <span id="info-versione"></span>. Disegna pagine HTML e CSS e le pubblica. È gratuito per chiunque.</p>
+    <p><span id="info-autore"></span> <button id="info-sito" class="collegamento"></button></p>
+    <p class="nota">I siti che crei sono tuoi: l'editor non ci aggiunge nessuna firma.</p>
+    <h3>Software libero</h3>
+    <p>Copyright © 2026 Silvestro Scuderi. Puoi usarlo, copiarlo, cambiarlo e distribuirlo con la GNU General Public License versione 3. Non ha alcuna garanzia. I siti che crei non sono legati a questa licenza. <button class="collegamento" data-licenze="visiweb">Leggi la licenza</button></p>
+    <h3>Componenti liberi</h3>
+    <p>VisiWeb usa il lavoro di altre persone, distribuito con licenze libere. Grazie a chi lo ha scritto.</p>
+    <ul id="info-componenti"></ul>
+    <div class="fondo"><button data-licenze="chromium">Licenze di Chromium</button><button data-licenze="electron">Licenza di Electron</button><button data-licenze="font">Licenze dei font</button><button data-licenze="componenti">Licenze degli altri</button></div>
+  </dialog>
+
+  <style id="stili-facce"></style>
+  <dialog id="stili" class="semplice" aria-labelledby="titolo-stili">
+    <div class="testata"><h2 id="titolo-stili">Colori e stili</h2><button data-chiudi>Fatto</button></div>
+    <p class="nota">Quello che cambi qui cambia in tutto il sito.</p>
+    <h3>Colori del sito</h3>
+    <p id="stili-colori-vuoto" class="nota">Ancora nessuno.</p>
+    <ul id="stili-colori"></ul>
+    <h3>Stili di testo</h3>
+    <p id="stili-testi-vuoto" class="nota">Ancora nessuno. Puoi crearne uno anche da un testo, nel pannello a destra.</p>
+    <div id="stili-testi"></div>
+    <h3>Font usati</h3>
+    <p id="stili-font-vuoto" class="nota">Ancora nessuno.</p>
+    <div id="stili-font"></div>
+    <div class="fondo"><button type="button" id="stili-piu-colore">+ Colore</button><button type="button" id="stili-raccogli" class="forte">Raccogli dal sito</button></div>
+  </dialog>
+
+  <div id="tavolozza" popover><p id="tavolozza-vuota" class="nota">Qui stanno i colori che usi in tutto il sito.</p><div id="tavolozza-colori"></div><button type="button" id="tavolozza-piu">Aggiungi questo ai colori del sito</button><button type="button" id="tavolozza-stacca">Stacca: qui cambia da solo</button></div>
+
+  <dialog id="raccolte" class="semplice" aria-labelledby="titolo-raccolte">
+    <div class="testata"><h2 id="titolo-raccolte">Blog</h2><select id="raccolte-quale" aria-label="Quale"></select><div class="allinea" role="group" aria-label="Parti"><button type="button" data-parte="voci">Voci</button><button type="button" data-parte="campi">Campi e ordine</button><button type="button" data-parte="nuova">+ Nuovo catalogo</button></div><button data-chiudi>Fatto</button></div>
+    <div id="raccolte-corpo"></div>
+  </dialog>
+
+  <dialog id="sfondo" class="semplice" aria-labelledby="titolo-sfondo">
+    <div class="testata"><h2 id="titolo-sfondo">Sfondo</h2><button data-chiudi>Annulla</button></div>
+    <form id="sfondo-modulo" autocomplete="off">
+      <div class="allinea" role="group" aria-label="Tipo di sfondo"><button type="button" data-genere="tinta">Tinta</button><button type="button" data-genere="sfumatura">Gradiente</button><button type="button" data-genere="trama">Trama</button><button type="button" data-genere="immagine">Immagine</button></div>
+      <div class="foto-sfondo" data-per="immagine"><img id="sfondo-foto" alt="" hidden><button type="button" id="sfondo-scegli">Scegli un'immagine…</button></div>
+      <label data-con-foto>Come si dispone <select name="modo"><option value="copri">A tutto schermo</option><option value="larga">Larga quanto lo schermo, in cima</option><option value="ripeti">Ripetuta, come una carta da parati</option></select></label>
+      <label data-con-foto>Mentre la pagina scorre <select name="moto"><option value="">Scorre insieme</option><option value="25">Scorre un po' più lenta</option><option value="45">Scorre più lenta (parallasse)</option><option value="70">Scorre molto più lenta</option><option value="ferma">Resta ferma</option></select></label>
+      <label data-con-foto>Velo di colore, per leggere meglio i testi <span class="cursore"><input name="velo" type="range" min="0" max="95" step="5"><output id="sfondo-velo"></output></span></label>
+      <label data-per="trama">Trama <select name="trama"><option value="punti">Punti</option><option value="griglia">Quadretti</option><option value="righe">Righe da monitor</option></select></label>
+      <label data-per="sfumatura">Forma <select name="forma"><option value="lineare">Da un lato all'altro</option><option value="radiale">Dal centro</option></select></label>
+      <label id="sfondo-direzione">Direzione <span class="cursore"><input name="direzione" type="range" min="0" max="345" step="15"><output id="sfondo-gradi"></output></span></label>
+      <div class="colori"><label><span id="sfondo-colore">Colore</span> <input name="colore" type="color"></label><label data-per="sfumatura trama">Secondo colore <input name="colore2" type="color"></label></div>
+      <div class="fondo"><button type="button" id="sfondo-tutte">Usa in tutte le pagine</button><button class="forte">Fatto</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="favicon" class="semplice" aria-labelledby="titolo-favicon">
+    <div class="testata"><h2 id="titolo-favicon">Favicon</h2><button data-chiudi>Fatto</button></div>
+    <p id="favicon-stato"></p>
+    <div id="favicon-prova" hidden>
+      <div class="linguetta"><img alt=""><span></span></div>
+      <div class="linguetta scura"><img alt=""><span></span></div>
+      <figure><img alt="" width="64" height="64"><figcaption>Preferiti</figcaption></figure>
+      <figure><img alt="" width="64" height="64" class="mela"><figcaption>Dispositivi Apple</figcaption></figure>
+    </div>
+    <p class="nota">Scegli una sola immagine, meglio quadrata, semplice e di almeno 192 px: le altre misure le preparo io. PNG, JPG, SVG o WebP.</p>
+    <div class="fondo"><button type="button" id="sito-icona-via">Togli</button><button type="button" id="sito-icona-scegli" class="forte">Scegli un'immagine…</button></div>
+  </dialog>
+
+  <dialog id="riservata" class="semplice" aria-labelledby="titolo-riservata">
+    <div class="testata"><h2 id="titolo-riservata">Area riservata</h2><button data-chiudi>Annulla</button></div>
+    <form id="riservata-modulo" novalidate autocomplete="off">
+      <label class="interruttore"><input name="attiva" type="checkbox"> Attiva il servizio per questo sito</label>
+      <p class="nota">Finché è spento, sul server non va nulla. Quando è attivo puoi mettere il riquadro "Area riservata" in una pagina e chiedere la password per le pagine che vuoi.</p>
+      <label>Nome utente <input name="utente" spellcheck="false" autocomplete="off" maxlength="100"></label>
+      <label><span id="riservata-password">Password</span> <input name="password" type="password" autocomplete="new-password" maxlength="200"></label>
+      <label class="spunta"><input name="mostra" type="checkbox"> Mostra la password</label>
+      <label>Spazio per i file, in MB <input name="spazio" type="number" min="1" max="100000"></label>
+      <p class="nota">La password non viene salvata, né qui né sul server: se la dimentichi, ne metti una nuova. Servono PHP 7.3 o più recente e un sito con https.</p>
+      <p id="riservata-errore" class="errore" role="alert"></p>
+      <div class="fondo"><button class="forte">Salva</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="misure" class="semplice" aria-labelledby="titolo-misure">
+    <div class="testata"><h2 id="titolo-misure">Griglia e colonne</h2><button data-chiudi>Fatto</button></div>
+    <form id="misure-modulo" novalidate>
+      <label class="tutto">Lato dei quadretti (px) <input name="passo" type="number" min="2" max="500"></label>
+      <label>Colonne <input name="quante" type="number" min="1" max="24"></label>
+      <label>Margine ai lati (px) <input name="margine" type="number" min="0" max="1000"></label>
+      <label>Spazio tra loro (px) <input name="spazio" type="number" min="0" max="200"></label>
+      <p id="misure-esito" class="tutto" role="status"></p>
+    </form>
+  </dialog>
+
+  <dialog id="controllo" class="semplice" aria-labelledby="titolo-controllo">
+    <div class="testata"><h2 id="titolo-controllo">Controllo del sito</h2><button data-chiudi>Chiudi</button></div>
+    <p id="controllo-esito"></p>
+    <ul id="elenco-avvisi"></ul>
+    <button id="alleggerisci" class="forte"></button>
+  </dialog>
+</body>
+</html>

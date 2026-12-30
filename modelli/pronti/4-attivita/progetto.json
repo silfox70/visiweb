@@ -1,0 +1,1649 @@
+{
+ "versione": 4,
+ "lingua": "it",
+ "indirizzo": "",
+ "icona": "attivita-icona.png",
+ "colori": [
+  {
+   "id": "c1",
+   "nome": "Nero dei testi",
+   "valore": "#17261f"
+  },
+  {
+   "id": "c2",
+   "nome": "Verde scuro",
+   "valore": "#1d4a3a"
+  },
+  {
+   "id": "c3",
+   "nome": "Bianco dei testi",
+   "valore": "#ffffff"
+  },
+  {
+   "id": "c4",
+   "nome": "Bianco degli sfondi",
+   "valore": "#ffffff"
+  },
+  {
+   "id": "c5",
+   "nome": "Grigio chiaro",
+   "valore": "#eaf1e6"
+  },
+  {
+   "id": "c6",
+   "nome": "Verde scuro 2",
+   "valore": "#12332a"
+  },
+  {
+   "id": "c7",
+   "nome": "Grigio",
+   "valore": "#a9bfae"
+  },
+  {
+   "id": "c8",
+   "nome": "Giallo",
+   "valore": "#f7cb4d"
+  },
+  {
+   "id": "c9",
+   "nome": "Nero degli sfondi",
+   "valore": "#17261f"
+  },
+  {
+   "id": "c10",
+   "nome": "Grigio 2",
+   "valore": "#4d6156"
+  }
+ ],
+ "stili": [
+  {
+   "id": "s1",
+   "nome": "Testo",
+   "carattere": "Figtree",
+   "corpo": 17,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.5,
+   "spaziatura": 0,
+   "colore": "#ffffff",
+   "usa": {
+    "colore": "c3"
+   }
+  },
+  {
+   "id": "s2",
+   "nome": "Sottotitolo",
+   "carattere": "Young Serif",
+   "corpo": 30,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": 0,
+   "colore": "#17261f",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s3",
+   "nome": "Testo grande",
+   "carattere": "Figtree",
+   "corpo": 18,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.5,
+   "spaziatura": 0,
+   "colore": "#17261f",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s4",
+   "nome": "Testo grande 2",
+   "carattere": "Young Serif",
+   "corpo": 32,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": 0,
+   "colore": "#ffffff",
+   "usa": {
+    "colore": "c3"
+   }
+  },
+  {
+   "id": "s5",
+   "nome": "Testo 2",
+   "carattere": "Figtree",
+   "corpo": 17,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.7,
+   "spaziatura": 0,
+   "colore": "#ffffff",
+   "usa": {
+    "colore": "c3"
+   }
+  },
+  {
+   "id": "s6",
+   "nome": "Titolo",
+   "carattere": "Young Serif",
+   "corpo": 84,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": 0,
+   "colore": "#1d4a3a",
+   "usa": {
+    "colore": "c2"
+   }
+  },
+  {
+   "id": "s7",
+   "nome": "Sottotitolo grande",
+   "carattere": "Young Serif",
+   "corpo": 40,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": 0,
+   "colore": "#17261f",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s8",
+   "nome": "Testo grande 3",
+   "carattere": "Figtree",
+   "corpo": 21,
+   "peso": 700,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.5,
+   "spaziatura": 0,
+   "colore": "#1d4a3a",
+   "usa": {
+    "colore": "c2"
+   }
+  },
+  {
+   "id": "s9",
+   "nome": "Titolo grande",
+   "carattere": "Young Serif",
+   "corpo": 88,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.04,
+   "spaziatura": -1.5,
+   "colore": "#1d4a3a",
+   "usa": {
+    "colore": "c2"
+   }
+  },
+  {
+   "id": "s10",
+   "nome": "Sottotitolo grande 2",
+   "carattere": "Young Serif",
+   "corpo": 52,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": 0,
+   "colore": "#1d4a3a",
+   "usa": {
+    "colore": "c2"
+   }
+  },
+  {
+   "id": "s11",
+   "nome": "Sottotitolo grande 3",
+   "carattere": "Young Serif",
+   "corpo": 60,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": 0,
+   "colore": "#17261f",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s12",
+   "nome": "Sottotitolo grande 4",
+   "carattere": "Young Serif",
+   "corpo": 34,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": 0,
+   "colore": "#17261f",
+   "usa": {
+    "colore": "c1"
+   }
+  }
+ ],
+ "font": [
+  {
+   "nome": "Young Serif",
+   "generico": "serif",
+   "facce": [
+    {
+     "file": "young-serif-400-ext.woff2",
+     "pesoMin": 400,
+     "pesoMax": 400,
+     "corsivo": false,
+     "intervallo": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+    },
+    {
+     "file": "young-serif-400.woff2",
+     "pesoMin": 400,
+     "pesoMax": 400,
+     "corsivo": false,
+     "intervallo": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+    }
+   ]
+  },
+  {
+   "nome": "Figtree",
+   "generico": "sans-serif",
+   "facce": [
+    {
+     "file": "figtree-variabile-ext.woff2",
+     "pesoMin": 300,
+     "pesoMax": 900,
+     "corsivo": false,
+     "intervallo": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+    },
+    {
+     "file": "figtree-variabile.woff2",
+     "pesoMin": 300,
+     "pesoMax": 900,
+     "corsivo": false,
+     "intervallo": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+    },
+    {
+     "file": "figtree-variabile-corsivo-ext.woff2",
+     "pesoMin": 300,
+     "pesoMax": 900,
+     "corsivo": true,
+     "intervallo": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+    },
+    {
+     "file": "figtree-variabile-corsivo.woff2",
+     "pesoMin": 300,
+     "pesoMax": 900,
+     "corsivo": true,
+     "intervallo": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+    }
+   ]
+  }
+ ],
+ "comuni": [
+  {
+   "id": "testo-1",
+   "x": 0,
+   "y": 26,
+   "larghezza": 400,
+   "link": "pagina:home",
+   "usa": {
+    "colore": "c2"
+   },
+   "tipo": "testo",
+   "tratti": [
+    {
+     "testo": "Forno Aurora"
+    }
+   ],
+   "ruolo": "p",
+   "carattere": "Young Serif",
+   "corpo": 28,
+   "peso": 400,
+   "corsivo": false,
+   "sottolineato": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": 0,
+   "allineamento": "left",
+   "colore": "#1d4a3a"
+  },
+  {
+   "id": "menu-1",
+   "x": 620,
+   "y": 28,
+   "larghezza": 580,
+   "css": "justify-content: flex-end;",
+   "usa": {
+    "colore": "c1",
+    "coloreQui": "c2"
+   },
+   "tipo": "menu",
+   "altezza": 32,
+   "carattere": "Figtree",
+   "corpo": 17,
+   "peso": 600,
+   "colore": "#17261f",
+   "coloreQui": "#1d4a3a",
+   "spazio": 32,
+   "verticale": false
+  }
+ ],
+ "pagine": [
+  {
+   "id": "p1",
+   "nome": "Home",
+   "titolo": "Forno Aurora, pane e dolci",
+   "larghezza": 1200,
+   "altezza": 2300,
+   "sfondo": "#ffffff",
+   "usa": {
+    "sfondo": "c4"
+   },
+   "descrizione": "Pane a lievito madre, focaccia e dolci ogni mattina.",
+   "elementi": [
+    {
+     "id": "fascia-1",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 0,
+     "larghezza": 100,
+     "altezza": 740,
+     "colore": "#eaf1e6",
+     "nome": "Apertura",
+     "usa": {
+      "colore": "c5"
+     }
+    },
+    {
+     "id": "testo-2",
+     "x": 0,
+     "y": 160,
+     "larghezza": 580,
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s9",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Il pane buono, ogni mattina"
+      }
+     ],
+     "ruolo": "h1",
+     "carattere": "Young Serif",
+     "corpo": 88,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.04,
+     "spaziatura": -1.5,
+     "allineamento": "left",
+     "colore": "#1d4a3a"
+    },
+    {
+     "id": "testo-3",
+     "x": 0,
+     "y": 466,
+     "larghezza": 460,
+     "usa": {
+      "colore": "c1"
+     },
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Impastiamo la sera, inforniamo all'alba. Alle sette il banco è pieno."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Figtree",
+     "corpo": 21,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#17261f"
+    },
+    {
+     "id": "pulsante-1",
+     "x": 0,
+     "y": 580,
+     "larghezza": 200,
+     "link": "pagina:p2",
+     "usa": {
+      "sfondo": "c2",
+      "colore": "c3",
+      "sfondoSopra": "c6"
+     },
+     "tipo": "pulsante",
+     "altezza": 52,
+     "testo": "Guarda il listino",
+     "carattere": "Figtree",
+     "corpo": 17,
+     "peso": 600,
+     "colore": "#ffffff",
+     "sfondo": "#1d4a3a",
+     "sfondoSopra": "#12332a",
+     "bordo": 0,
+     "coloreBordo": "#17261f",
+     "angoli": 26
+    },
+    {
+     "id": "pulsante-2",
+     "x": 220,
+     "y": 580,
+     "larghezza": 160,
+     "link": "pagina:p3",
+     "usa": {
+      "colore": "c2",
+      "coloreBordo": "c2",
+      "sfondoSopra": "c4",
+      "sfondo": "c5"
+     },
+     "tipo": "pulsante",
+     "altezza": 52,
+     "testo": "Dove siamo",
+     "carattere": "Figtree",
+     "corpo": 17,
+     "peso": 600,
+     "colore": "#1d4a3a",
+     "sfondo": "#eaf1e6",
+     "sfondoSopra": "#ffffff",
+     "bordo": 2,
+     "coloreBordo": "#1d4a3a",
+     "angoli": 26
+    },
+    {
+     "id": "immagine-1",
+     "x": 540,
+     "y": 96,
+     "larghezza": 660,
+     "entrata": "zoom",
+     "tipo": "immagine",
+     "file": "forno-banco.svg",
+     "altezza": 580,
+     "descrizione": "Pagnotta, filone e cornetto davanti a un cerchio giallo"
+    },
+    {
+     "id": "fascia-2",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 740,
+     "larghezza": 100,
+     "altezza": 760,
+     "colore": "#ffffff",
+     "nome": "Cosa facciamo",
+     "usa": {
+      "colore": "c4"
+     }
+    },
+    {
+     "id": "testo-4",
+     "x": 0,
+     "y": 830,
+     "larghezza": 900,
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s10",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Che cosa trovi al banco"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Young Serif",
+     "corpo": 52,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#1d4a3a"
+    },
+    {
+     "id": "immagine-2",
+     "x": 0,
+     "y": 950,
+     "larghezza": 380,
+     "link": "pagina:p2",
+     "sopra": "alza",
+     "angoli": 18,
+     "tipo": "immagine",
+     "file": "forno-pane.svg",
+     "altezza": 279,
+     "descrizione": "Pane"
+    },
+    {
+     "id": "testo-5",
+     "x": 0,
+     "y": 1252,
+     "larghezza": 380,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s2",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Pane"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Young Serif",
+     "corpo": 30,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#17261f"
+    },
+    {
+     "id": "testo-6",
+     "x": 0,
+     "y": 1304,
+     "larghezza": 350,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s3",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Grano duro, cereali e filoni croccanti, con lievito madre."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Figtree",
+     "corpo": 18,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#17261f"
+    },
+    {
+     "id": "immagine-3",
+     "x": 410,
+     "y": 950,
+     "larghezza": 380,
+     "link": "pagina:p2",
+     "sopra": "alza",
+     "angoli": 18,
+     "tipo": "immagine",
+     "file": "forno-focaccia.svg",
+     "altezza": 279,
+     "descrizione": "Focaccia"
+    },
+    {
+     "id": "testo-7",
+     "x": 410,
+     "y": 1252,
+     "larghezza": 380,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s2",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Focaccia"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Young Serif",
+     "corpo": 30,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#17261f"
+    },
+    {
+     "id": "testo-8",
+     "x": 410,
+     "y": 1304,
+     "larghezza": 350,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s3",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Alta e morbida, con olio e sale grosso. Esce alle dieci."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Figtree",
+     "corpo": 18,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#17261f"
+    },
+    {
+     "id": "immagine-4",
+     "x": 820,
+     "y": 950,
+     "larghezza": 380,
+     "link": "pagina:p2",
+     "sopra": "alza",
+     "angoli": 18,
+     "tipo": "immagine",
+     "file": "forno-dolci.svg",
+     "altezza": 279,
+     "descrizione": "Dolci"
+    },
+    {
+     "id": "testo-9",
+     "x": 820,
+     "y": 1252,
+     "larghezza": 380,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s2",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Dolci"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Young Serif",
+     "corpo": 30,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#17261f"
+    },
+    {
+     "id": "testo-10",
+     "x": 820,
+     "y": 1304,
+     "larghezza": 350,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s3",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Cornetti sfogliati a mano, crostate e biscotti."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Figtree",
+     "corpo": 18,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#17261f"
+    },
+    {
+     "id": "fascia-3",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 1500,
+     "larghezza": 100,
+     "altezza": 600,
+     "colore": "#f7cb4d",
+     "nome": "Orari",
+     "usa": {
+      "colore": "c8"
+     }
+    },
+    {
+     "id": "testo-11",
+     "x": 0,
+     "y": 1600,
+     "larghezza": 460,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s11",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Siamo aperti dal martedì alla domenica"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Young Serif",
+     "corpo": 60,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#17261f"
+    },
+    {
+     "id": "testo-12",
+     "x": 0,
+     "y": 1850,
+     "larghezza": 420,
+     "usa": {
+      "colore": "c1"
+     },
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Per pane e torte su ordinazione chiama entro le 18 del giorno prima."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Figtree",
+     "corpo": 19,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#17261f"
+    },
+    {
+     "id": "pulsante-3",
+     "x": 0,
+     "y": 1950,
+     "larghezza": 210,
+     "link": "tel:0200000000",
+     "usa": {
+      "sfondo": "c2",
+      "colore": "c3",
+      "sfondoSopra": "c6"
+     },
+     "tipo": "pulsante",
+     "altezza": 52,
+     "testo": "Chiama il forno",
+     "carattere": "Figtree",
+     "corpo": 17,
+     "peso": 600,
+     "colore": "#ffffff",
+     "sfondo": "#1d4a3a",
+     "sfondoSopra": "#12332a",
+     "bordo": 0,
+     "coloreBordo": "#17261f",
+     "angoli": 26
+    },
+    {
+     "id": "tabella-1",
+     "x": 620,
+     "y": 1604,
+     "larghezza": 580,
+     "usa": {
+      "colore": "c1",
+      "coloreLinea": "c9"
+     },
+     "tipo": "tabella",
+     "righe": [
+      {
+       "celle": [
+        "Lunedì",
+        "Chiuso"
+       ]
+      },
+      {
+       "celle": [
+        "Da martedì a venerdì",
+        "7 – 13, 16 – 19"
+       ]
+      },
+      {
+       "celle": [
+        "Sabato",
+        "7 – 19"
+       ]
+      },
+      {
+       "celle": [
+        "Domenica",
+        "8 – 12:30"
+       ]
+      }
+     ],
+     "colonne": [
+      {
+       "larghezza": 1
+      },
+      {
+       "larghezza": 1,
+       "allineamento": "right",
+       "peso": 700
+      }
+     ],
+     "intestazione": false,
+     "carattere": "Figtree",
+     "corpo": 21,
+     "peso": 400,
+     "colore": "#17261f",
+     "coloreSopra": "#1d4a3a",
+     "linea": 1,
+     "coloreLinea": "#17261f",
+     "spazio": 21
+    },
+    {
+     "id": "fascia-4",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 2100,
+     "larghezza": 100,
+     "altezza": 200,
+     "colore": "#1d4a3a",
+     "nome": "Fondo",
+     "usa": {
+      "colore": "c2"
+     }
+    },
+    {
+     "id": "testo-13",
+     "x": 0,
+     "y": 2160,
+     "larghezza": 400,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s4",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Forno Aurora"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Young Serif",
+     "corpo": 32,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "testo-14",
+     "x": 0,
+     "y": 2208,
+     "larghezza": 500,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Via del Mulino 8, telefono 02 0000 0000"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Figtree",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "testo-15",
+     "x": 700,
+     "y": 2172,
+     "larghezza": 500,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s5",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Aperto da martedì a domenica\nChiuso il lunedì"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Figtree",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.7,
+     "spaziatura": 0,
+     "allineamento": "right",
+     "colore": "#ffffff"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "nome": "Listino",
+   "titolo": "Listino, Forno Aurora",
+   "larghezza": 1200,
+   "altezza": 1450,
+   "sfondo": "#ffffff",
+   "usa": {
+    "sfondo": "c4"
+   },
+   "descrizione": "I prezzi di pane, focaccia e dolci.",
+   "elementi": [
+    {
+     "id": "fascia-5",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 0,
+     "larghezza": 100,
+     "altezza": 1250,
+     "colore": "#ffffff",
+     "nome": "Listino",
+     "usa": {
+      "colore": "c4"
+     }
+    },
+    {
+     "id": "testo-16",
+     "x": 0,
+     "y": 150,
+     "larghezza": 900,
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s6",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Listino"
+      }
+     ],
+     "ruolo": "h1",
+     "carattere": "Young Serif",
+     "corpo": 84,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#1d4a3a"
+    },
+    {
+     "id": "testo-17",
+     "x": 0,
+     "y": 310,
+     "larghezza": 400,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s7",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Pane e focaccia"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Young Serif",
+     "corpo": 40,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#17261f"
+    },
+    {
+     "id": "tabella-2",
+     "x": 0,
+     "y": 380,
+     "larghezza": 1200,
+     "usa": {
+      "colore": "c1",
+      "coloreLinea": "c7"
+     },
+     "tipo": "tabella",
+     "righe": [
+      {
+       "celle": [
+        "Pane di grano duro",
+        "Lievito madre, crosta spessa",
+        "5,20 € al kg"
+       ]
+      },
+      {
+       "celle": [
+        "Pane ai cereali",
+        "Con semi di lino, girasole e zucca",
+        "6,50 € al kg"
+       ]
+      },
+      {
+       "celle": [
+        "Filone croccante",
+        "Buono fino a sera",
+        "1,80 €"
+       ]
+      },
+      {
+       "celle": [
+        "Focaccia all'olio",
+        "Alta, con il sale grosso",
+        "13,00 € al kg"
+       ]
+      }
+     ],
+     "colonne": [
+      {
+       "larghezza": 40,
+       "peso": 700
+      },
+      {
+       "larghezza": 40
+      },
+      {
+       "larghezza": 20,
+       "allineamento": "right",
+       "peso": 700
+      }
+     ],
+     "intestazione": false,
+     "carattere": "Figtree",
+     "corpo": 19,
+     "peso": 400,
+     "colore": "#17261f",
+     "coloreSopra": "#1d4a3a",
+     "linea": 1,
+     "coloreLinea": "#a9bfae",
+     "spazio": 18
+    },
+    {
+     "id": "testo-18",
+     "x": 0,
+     "y": 730,
+     "larghezza": 400,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s7",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Dolci"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Young Serif",
+     "corpo": 40,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#17261f"
+    },
+    {
+     "id": "tabella-3",
+     "x": 0,
+     "y": 800,
+     "larghezza": 1200,
+     "usa": {
+      "colore": "c1",
+      "coloreLinea": "c7"
+     },
+     "tipo": "tabella",
+     "righe": [
+      {
+       "celle": [
+        "Cornetto al burro",
+        "Sfogliato a mano, dalle 7",
+        "1,60 €"
+       ]
+      },
+      {
+       "celle": [
+        "Crostata di albicocche",
+        "Intera, da otto porzioni",
+        "18,00 €"
+       ]
+      },
+      {
+       "celle": [
+        "Biscotti alle nocciole",
+        "In sacchetto da 250 grammi",
+        "6,00 €"
+       ]
+      },
+      {
+       "celle": [
+        "Torta di mele",
+        "Solo il sabato",
+        "20,00 €"
+       ]
+      }
+     ],
+     "colonne": [
+      {
+       "larghezza": 40,
+       "peso": 700
+      },
+      {
+       "larghezza": 40
+      },
+      {
+       "larghezza": 20,
+       "allineamento": "right",
+       "peso": 700
+      }
+     ],
+     "intestazione": false,
+     "carattere": "Figtree",
+     "corpo": 19,
+     "peso": 400,
+     "colore": "#17261f",
+     "coloreSopra": "#1d4a3a",
+     "linea": 1,
+     "coloreLinea": "#a9bfae",
+     "spazio": 18
+    },
+    {
+     "id": "testo-19",
+     "x": 0,
+     "y": 1120,
+     "larghezza": 900,
+     "usa": {
+      "colore": "c10"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Gli ingredienti che possono dare allergia sono elencati al banco: chiedi pure."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Figtree",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#4d6156"
+    },
+    {
+     "id": "fascia-6",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 1250,
+     "larghezza": 100,
+     "altezza": 200,
+     "colore": "#1d4a3a",
+     "nome": "Fondo",
+     "usa": {
+      "colore": "c2"
+     }
+    },
+    {
+     "id": "testo-20",
+     "x": 0,
+     "y": 1310,
+     "larghezza": 400,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s4",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Forno Aurora"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Young Serif",
+     "corpo": 32,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "testo-21",
+     "x": 0,
+     "y": 1358,
+     "larghezza": 500,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Via del Mulino 8, telefono 02 0000 0000"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Figtree",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "testo-22",
+     "x": 700,
+     "y": 1322,
+     "larghezza": 500,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s5",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Aperto da martedì a domenica\nChiuso il lunedì"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Figtree",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.7,
+     "spaziatura": 0,
+     "allineamento": "right",
+     "colore": "#ffffff"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "nome": "Contatti",
+   "titolo": "Contatti, Forno Aurora",
+   "larghezza": 1200,
+   "altezza": 1240,
+   "sfondo": "#ffffff",
+   "usa": {
+    "sfondo": "c4"
+   },
+   "descrizione": "Indirizzo, telefono e ordinazioni.",
+   "elementi": [
+    {
+     "id": "fascia-7",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 0,
+     "larghezza": 100,
+     "altezza": 1040,
+     "colore": "#eaf1e6",
+     "nome": "Contatti",
+     "usa": {
+      "colore": "c5"
+     }
+    },
+    {
+     "id": "testo-23",
+     "x": 0,
+     "y": 150,
+     "larghezza": 900,
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s6",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Vieni a trovarci"
+      }
+     ],
+     "ruolo": "h1",
+     "carattere": "Young Serif",
+     "corpo": 84,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#1d4a3a"
+    },
+    {
+     "id": "testo-24",
+     "x": 0,
+     "y": 310,
+     "larghezza": 440,
+     "usa": {
+      "colore": "c1"
+     },
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Forno Aurora",
+       "grassetto": true
+      },
+      {
+       "testo": "\nVia del Mulino 8\nParcheggio nella piazza accanto"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Figtree",
+     "corpo": 21,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.6,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#17261f"
+    },
+    {
+     "id": "testo-25",
+     "x": 0,
+     "y": 460,
+     "larghezza": 300,
+     "link": "tel:0200000000",
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s8",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "02 0000 0000"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Figtree",
+     "corpo": 21,
+     "peso": 700,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#1d4a3a"
+    },
+    {
+     "id": "testo-26",
+     "x": 0,
+     "y": 500,
+     "larghezza": 300,
+     "link": "mailto:forno@esempio.it",
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s8",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "forno@esempio.it"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Figtree",
+     "corpo": 21,
+     "peso": 700,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#1d4a3a"
+    },
+    {
+     "id": "riquadro-1",
+     "x": 560,
+     "y": 290,
+     "larghezza": 640,
+     "usa": {
+      "colore": "c4"
+     },
+     "tipo": "riquadro",
+     "altezza": 600,
+     "colore": "#ffffff",
+     "bordo": 0,
+     "coloreBordo": "#17261f",
+     "angoli": 24
+    },
+    {
+     "id": "testo-27",
+     "x": 600,
+     "y": 326,
+     "larghezza": 560,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s12",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Ordina per domani"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Young Serif",
+     "corpo": 34,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#17261f"
+    },
+    {
+     "id": "modulo-1",
+     "x": 600,
+     "y": 396,
+     "larghezza": 560,
+     "usa": {
+      "colore": "c1",
+      "sfondo": "c2"
+     },
+     "tipo": "modulo",
+     "invia": "Invia l'ordine",
+     "grazie": "Ricevuto! Ti richiamiamo per confermare.",
+     "invio": "php",
+     "destinatario": "",
+     "servizio": "",
+     "campi": [
+      {
+       "nome": "Nome",
+       "tipo": "riga",
+       "obbligatorio": true
+      },
+      {
+       "nome": "Telefono",
+       "tipo": "telefono",
+       "obbligatorio": true
+      },
+      {
+       "nome": "Quando passi",
+       "tipo": "scelta",
+       "obbligatorio": true,
+       "opzioni": [
+        "La mattina",
+        "Il pomeriggio"
+       ]
+      },
+      {
+       "nome": "Che cosa ti prepariamo",
+       "tipo": "lungo",
+       "obbligatorio": true
+      }
+     ],
+     "carattere": "Figtree",
+     "corpo": 16,
+     "peso": 400,
+     "colore": "#17261f",
+     "sfondo": "#1d4a3a",
+     "angoli": 10
+    },
+    {
+     "id": "fascia-8",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 1040,
+     "larghezza": 100,
+     "altezza": 200,
+     "colore": "#1d4a3a",
+     "nome": "Fondo",
+     "usa": {
+      "colore": "c2"
+     }
+    },
+    {
+     "id": "testo-28",
+     "x": 0,
+     "y": 1100,
+     "larghezza": 400,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s4",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Forno Aurora"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Young Serif",
+     "corpo": 32,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "testo-29",
+     "x": 0,
+     "y": 1148,
+     "larghezza": 500,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Via del Mulino 8, telefono 02 0000 0000"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Figtree",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "testo-30",
+     "x": 700,
+     "y": 1112,
+     "larghezza": 500,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s5",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Aperto da martedì a domenica\nChiuso il lunedì"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Figtree",
+     "corpo": 17,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.7,
+     "spaziatura": 0,
+     "allineamento": "right",
+     "colore": "#ffffff"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1177 @@
+{
+ "versione": 4,
+ "lingua": "it",
+ "indirizzo": "",
+ "icona": "libro-icona.png",
+ "colori": [
+  {
+   "id": "c1",
+   "nome": "Turchese scuro",
+   "valore": "#0b2a33"
+  },
+  {
+   "id": "c2",
+   "nome": "Grigio chiaro dei testi",
+   "valore": "#dcefe9"
+  },
+  {
+   "id": "c3",
+   "nome": "Bianco dei testi",
+   "valore": "#ffffff"
+  },
+  {
+   "id": "c4",
+   "nome": "Turchese scuro 2",
+   "valore": "#0d3742"
+  },
+  {
+   "id": "c5",
+   "nome": "Arancione",
+   "valore": "#ff7d5c"
+  },
+  {
+   "id": "c6",
+   "nome": "Arancione 2",
+   "valore": "#ff9a80"
+  },
+  {
+   "id": "c7",
+   "nome": "Grigio chiaro degli sfondi",
+   "valore": "#dcefe9"
+  },
+  {
+   "id": "c8",
+   "nome": "Bianco degli sfondi",
+   "valore": "#ffffff"
+  },
+  {
+   "id": "c9",
+   "nome": "Turchese scuro 3",
+   "valore": "#17606b"
+  },
+  {
+   "id": "c10",
+   "nome": "Turchese scuro 4",
+   "valore": "#0f5a66"
+  },
+  {
+   "id": "c11",
+   "nome": "Turchese",
+   "valore": "#a9c8c4"
+  },
+  {
+   "id": "c12",
+   "nome": "Turchese 2",
+   "valore": "#2b6470"
+  }
+ ],
+ "stili": [
+  {
+   "id": "s1",
+   "nome": "Testo",
+   "carattere": "Literata",
+   "corpo": 16,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.5,
+   "spaziatura": 0,
+   "colore": "#dcefe9",
+   "usa": {
+    "colore": "c2"
+   }
+  },
+  {
+   "id": "s2",
+   "nome": "Sottotitolo",
+   "carattere": "Gloock",
+   "corpo": 56,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": 0,
+   "colore": "#0b2a33",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s3",
+   "nome": "Testo grande",
+   "carattere": "Literata",
+   "corpo": 21,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.7,
+   "spaziatura": 0,
+   "colore": "#0b2a33",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s4",
+   "nome": "Titolo",
+   "carattere": "Gloock",
+   "corpo": 80,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": 0,
+   "colore": "#ffffff",
+   "usa": {
+    "colore": "c3"
+   }
+  },
+  {
+   "id": "s5",
+   "nome": "Titolo grande",
+   "carattere": "Gloock",
+   "corpo": 124,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 0.98,
+   "spaziatura": -1,
+   "colore": "#ffffff",
+   "usa": {
+    "colore": "c3"
+   }
+  },
+  {
+   "id": "s6",
+   "nome": "Sottotitolo piccolo",
+   "carattere": "Gloock",
+   "corpo": 46,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.3,
+   "spaziatura": 0,
+   "colore": "#0b2a33",
+   "usa": {
+    "colore": "c1"
+   }
+  },
+  {
+   "id": "s7",
+   "nome": "Sottotitolo piccolo 2",
+   "carattere": "Gloock",
+   "corpo": 34,
+   "peso": 400,
+   "corsivo": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": 0,
+   "colore": "#ffffff",
+   "usa": {
+    "colore": "c3"
+   }
+  }
+ ],
+ "font": [
+  {
+   "nome": "Gloock",
+   "generico": "serif",
+   "facce": [
+    {
+     "file": "gloock-400-ext.woff2",
+     "pesoMin": 400,
+     "pesoMax": 400,
+     "corsivo": false,
+     "intervallo": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+    },
+    {
+     "file": "gloock-400.woff2",
+     "pesoMin": 400,
+     "pesoMax": 400,
+     "corsivo": false,
+     "intervallo": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+    }
+   ]
+  },
+  {
+   "nome": "Literata",
+   "generico": "serif",
+   "facce": [
+    {
+     "file": "literata-variabile-ext.woff2",
+     "pesoMin": 200,
+     "pesoMax": 900,
+     "corsivo": false,
+     "intervallo": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+    },
+    {
+     "file": "literata-variabile.woff2",
+     "pesoMin": 200,
+     "pesoMax": 900,
+     "corsivo": false,
+     "intervallo": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+    },
+    {
+     "file": "literata-variabile-corsivo-ext.woff2",
+     "pesoMin": 200,
+     "pesoMax": 900,
+     "corsivo": true,
+     "intervallo": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+    },
+    {
+     "file": "literata-variabile-corsivo.woff2",
+     "pesoMin": 200,
+     "pesoMax": 900,
+     "corsivo": true,
+     "intervallo": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+    }
+   ]
+  }
+ ],
+ "comuni": [
+  {
+   "id": "testo-1",
+   "x": 0,
+   "y": 28,
+   "larghezza": 400,
+   "link": "pagina:home",
+   "davanti": true,
+   "usa": {
+    "colore": "c3"
+   },
+   "tipo": "testo",
+   "tratti": [
+    {
+     "testo": "Il faro di sale"
+    }
+   ],
+   "ruolo": "p",
+   "carattere": "Gloock",
+   "corpo": 24,
+   "peso": 400,
+   "corsivo": false,
+   "sottolineato": false,
+   "maiuscolo": false,
+   "interlinea": 1.08,
+   "spaziatura": 0,
+   "allineamento": "left",
+   "colore": "#ffffff"
+  },
+  {
+   "id": "menu-1",
+   "x": 520,
+   "y": 28,
+   "larghezza": 600,
+   "css": "justify-content: flex-end;",
+   "davanti": true,
+   "usa": {
+    "colore": "c3",
+    "coloreQui": "c5"
+   },
+   "tipo": "menu",
+   "altezza": 32,
+   "carattere": "Literata",
+   "corpo": 17,
+   "peso": 500,
+   "colore": "#ffffff",
+   "coloreQui": "#ff7d5c",
+   "spazio": 32,
+   "verticale": false
+  }
+ ],
+ "pagine": [
+  {
+   "id": "p1",
+   "nome": "Il libro",
+   "titolo": "Il faro di sale, romanzo",
+   "larghezza": 1120,
+   "altezza": 2710,
+   "sfondo": "#0d3742",
+   "usa": {
+    "sfondo": "c4"
+   },
+   "descrizione": "Un romanzo di Livia Morandi: un'isola, un faro spento e una lettera mai spedita.",
+   "condivisione": "copertina.svg",
+   "elementi": [
+    {
+     "id": "fascia-1",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 0,
+     "larghezza": 100,
+     "altezza": 860,
+     "colore": "#0d3742",
+     "nome": "Copertina",
+     "usa": {
+      "colore": "c4"
+     }
+    },
+    {
+     "id": "immagine-1",
+     "x": 690,
+     "y": 130,
+     "larghezza": 400,
+     "rotazione": 3,
+     "ombra": "grande",
+     "entrata": "dal-basso",
+     "tipo": "immagine",
+     "file": "copertina.svg",
+     "altezza": 600,
+     "descrizione": "Copertina: un faro bianco e blu su un cielo arancione"
+    },
+    {
+     "id": "testo-2",
+     "x": 0,
+     "y": 170,
+     "larghezza": 640,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s5",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Il faro\ndi sale"
+      }
+     ],
+     "ruolo": "h1",
+     "carattere": "Gloock",
+     "corpo": 124,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 0.98,
+     "spaziatura": -1,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "testo-3",
+     "x": 0,
+     "y": 452,
+     "larghezza": 520,
+     "usa": {
+      "colore": "c2"
+     },
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Su un'isola di pescatori il faro si spegne senza motivo. Teresa ha sedici anni, una lettera mai spedita e una notte sola per riaccenderlo."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Literata",
+     "corpo": 22,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#dcefe9"
+    },
+    {
+     "id": "pulsante-1",
+     "x": 0,
+     "y": 640,
+     "larghezza": 240,
+     "link": "pagina:p2",
+     "usa": {
+      "colore": "c1",
+      "sfondo": "c5",
+      "sfondoSopra": "c6"
+     },
+     "tipo": "pulsante",
+     "altezza": 52,
+     "testo": "Leggi le prime pagine",
+     "carattere": "Literata",
+     "corpo": 17,
+     "peso": 600,
+     "colore": "#0b2a33",
+     "sfondo": "#ff7d5c",
+     "sfondoSopra": "#ff9a80",
+     "bordo": 0,
+     "coloreBordo": "#0b2a33",
+     "angoli": 0
+    },
+    {
+     "id": "pulsante-2",
+     "x": 260,
+     "y": 640,
+     "larghezza": 210,
+     "link": "file:estratto.pdf",
+     "usa": {
+      "colore": "c3",
+      "sfondo": "c4",
+      "coloreBordo": "c7",
+      "sfondoSopra": "c9"
+     },
+     "tipo": "pulsante",
+     "altezza": 52,
+     "testo": "Scarica l'estratto",
+     "carattere": "Literata",
+     "corpo": 17,
+     "peso": 600,
+     "colore": "#ffffff",
+     "sfondo": "#0d3742",
+     "sfondoSopra": "#17606b",
+     "bordo": 1,
+     "coloreBordo": "#dcefe9",
+     "angoli": 0
+    },
+    {
+     "id": "fascia-2",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 860,
+     "larghezza": 100,
+     "altezza": 520,
+     "colore": "#ff7d5c",
+     "nome": "Assaggio",
+     "usa": {
+      "colore": "c5"
+     }
+    },
+    {
+     "id": "testo-4",
+     "x": 100,
+     "y": 960,
+     "larghezza": 920,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s6",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "«La notte in cui il faro si spense, Teresa stava contando le onde. Ne aveva contate quattrocentododici quando il buio le arrivò addosso tutto insieme, come una coperta bagnata.»"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Gloock",
+     "corpo": 46,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.3,
+     "spaziatura": 0,
+     "allineamento": "center",
+     "colore": "#0b2a33"
+    },
+    {
+     "id": "fascia-3",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 1380,
+     "larghezza": 100,
+     "altezza": 640,
+     "colore": "#dcefe9",
+     "nome": "La storia",
+     "usa": {
+      "colore": "c7"
+     }
+    },
+    {
+     "id": "testo-5",
+     "x": 0,
+     "y": 1480,
+     "larghezza": 420,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s2",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "La storia"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Gloock",
+     "corpo": 56,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#0b2a33"
+    },
+    {
+     "id": "testo-6",
+     "x": 480,
+     "y": 1486,
+     "larghezza": 640,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s3",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Nel 1957 l'isola di Sant'Elmo vive di pesca e di sale. Il guardiano è sparito da tre giorni e nessuno ha il coraggio di dirlo ad alta voce.\n\nTeresa sale le duecento scale con una lampada e il cane. In cima trova la stanza in ordine, il letto rifatto e un quaderno pieno di nomi. L'ultimo è il suo."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Literata",
+     "corpo": 21,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.7,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#0b2a33"
+    },
+    {
+     "id": "testo-7",
+     "x": 480,
+     "y": 1780,
+     "larghezza": 400,
+     "link": "pagina:p2",
+     "usa": {
+      "colore": "c10"
+     },
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Continua con le prime pagine →"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Literata",
+     "corpo": 19,
+     "peso": 700,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#0f5a66"
+    },
+    {
+     "id": "fascia-4",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 2020,
+     "larghezza": 100,
+     "altezza": 560,
+     "colore": "#ffffff",
+     "nome": "Dettagli",
+     "usa": {
+      "colore": "c8"
+     }
+    },
+    {
+     "id": "testo-8",
+     "x": 0,
+     "y": 2120,
+     "larghezza": 420,
+     "usa": {
+      "colore": "c1"
+     },
+     "stile": "s2",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "L'edizione"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Gloock",
+     "corpo": 56,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#0b2a33"
+    },
+    {
+     "id": "tabella-1",
+     "x": 480,
+     "y": 2126,
+     "larghezza": 640,
+     "usa": {
+      "colore": "c1",
+      "coloreLinea": "c11"
+     },
+     "tipo": "tabella",
+     "righe": [
+      {
+       "celle": [
+        "Pagine",
+        "312"
+       ]
+      },
+      {
+       "celle": [
+        "Formato",
+        "14 × 21 cm"
+       ]
+      },
+      {
+       "celle": [
+        "Copertina",
+        "Morbida, con alette"
+       ]
+      },
+      {
+       "celle": [
+        "Prezzo",
+        "18,00 €"
+       ]
+      },
+      {
+       "celle": [
+        "In libreria",
+        "da maggio"
+       ]
+      }
+     ],
+     "colonne": [
+      {
+       "larghezza": 1
+      },
+      {
+       "larghezza": 1,
+       "allineamento": "right",
+       "peso": 700
+      }
+     ],
+     "intestazione": false,
+     "carattere": "Literata",
+     "corpo": 19,
+     "peso": 400,
+     "colore": "#0b2a33",
+     "coloreSopra": "#ff7d5c",
+     "linea": 1,
+     "coloreLinea": "#a9c8c4",
+     "spazio": 16
+    },
+    {
+     "id": "fascia-5",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 2580,
+     "larghezza": 100,
+     "altezza": 130,
+     "colore": "#0b2a33",
+     "nome": "Fondo",
+     "usa": {
+      "colore": "c1"
+     }
+    },
+    {
+     "id": "testo-9",
+     "x": 0,
+     "y": 2630,
+     "larghezza": 560,
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Il faro di sale, romanzo di Livia Morandi"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Literata",
+     "corpo": 16,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#dcefe9"
+    },
+    {
+     "id": "testo-10",
+     "x": 560,
+     "y": 2630,
+     "larghezza": 560,
+     "link": "mailto:stampa@esempio.it",
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "stampa@esempio.it"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Literata",
+     "corpo": 16,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "right",
+     "colore": "#dcefe9"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "nome": "Prime pagine",
+   "titolo": "Le prime pagine, Il faro di sale",
+   "larghezza": 1120,
+   "altezza": 1480,
+   "sfondo": "#0d3742",
+   "usa": {
+    "sfondo": "c4"
+   },
+   "descrizione": "L'inizio del romanzo.",
+   "elementi": [
+    {
+     "id": "fascia-6",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 0,
+     "larghezza": 100,
+     "altezza": 420,
+     "colore": "#0d3742",
+     "nome": "Titolo",
+     "usa": {
+      "colore": "c4"
+     }
+    },
+    {
+     "id": "testo-11",
+     "x": 210,
+     "y": 170,
+     "larghezza": 700,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s4",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Le prime pagine"
+      }
+     ],
+     "ruolo": "h1",
+     "carattere": "Gloock",
+     "corpo": 80,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "testo-12",
+     "x": 210,
+     "y": 288,
+     "larghezza": 700,
+     "usa": {
+      "colore": "c5"
+     },
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Capitolo uno"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Literata",
+     "corpo": 19,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ff7d5c"
+    },
+    {
+     "id": "fascia-7",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 420,
+     "larghezza": 100,
+     "altezza": 930,
+     "colore": "#ffffff",
+     "nome": "Lettura",
+     "usa": {
+      "colore": "c8"
+     }
+    },
+    {
+     "id": "testo-13",
+     "x": 210,
+     "y": 510,
+     "larghezza": 700,
+     "usa": {
+      "colore": "c1"
+     },
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "La notte in cui il faro si spense, Teresa stava contando le onde. Ne aveva contate quattrocentododici quando il buio le arrivò addosso tutto insieme, come una coperta bagnata.\n\nRimase ferma, con il dito ancora alzato. Il mare continuava a muoversi, lo sentiva, ma senza la luce sembrava più vicino.\n\n«Nonna», disse. «Il faro.»\n\nLa nonna non alzò gli occhi dalla rete. «Tornerà», rispose, come si dice di un gatto.\n\nMa la luce non tornò. Una dopo l'altra si accesero le finestre del paese, e gli uomini uscirono sulle porte a guardare in alto, verso il punto in cui per novant'anni c'era stato qualcosa."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Literata",
+     "corpo": 22,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.75,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#0b2a33"
+    },
+    {
+     "id": "pulsante-3",
+     "x": 210,
+     "y": 1190,
+     "larghezza": 260,
+     "link": "file:estratto.pdf",
+     "usa": {
+      "colore": "c1",
+      "sfondo": "c5",
+      "sfondoSopra": "c6"
+     },
+     "tipo": "pulsante",
+     "altezza": 52,
+     "testo": "Scarica l'estratto in PDF",
+     "carattere": "Literata",
+     "corpo": 17,
+     "peso": 600,
+     "colore": "#0b2a33",
+     "sfondo": "#ff7d5c",
+     "sfondoSopra": "#ff9a80",
+     "bordo": 0,
+     "coloreBordo": "#0b2a33",
+     "angoli": 0
+    },
+    {
+     "id": "fascia-8",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 1350,
+     "larghezza": 100,
+     "altezza": 130,
+     "colore": "#0b2a33",
+     "nome": "Fondo",
+     "usa": {
+      "colore": "c1"
+     }
+    },
+    {
+     "id": "testo-14",
+     "x": 0,
+     "y": 1400,
+     "larghezza": 560,
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Il faro di sale, romanzo di Livia Morandi"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Literata",
+     "corpo": 16,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#dcefe9"
+    },
+    {
+     "id": "testo-15",
+     "x": 560,
+     "y": 1400,
+     "larghezza": 560,
+     "link": "mailto:stampa@esempio.it",
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "stampa@esempio.it"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Literata",
+     "corpo": 16,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "right",
+     "colore": "#dcefe9"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "nome": "L'autrice",
+   "titolo": "Livia Morandi, l'autrice",
+   "larghezza": 1120,
+   "altezza": 1010,
+   "sfondo": "#0d3742",
+   "usa": {
+    "sfondo": "c4"
+   },
+   "descrizione": "Chi è l'autrice del romanzo.",
+   "elementi": [
+    {
+     "id": "fascia-9",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 0,
+     "larghezza": 100,
+     "altezza": 880,
+     "colore": "#0d3742",
+     "nome": "Autrice",
+     "usa": {
+      "colore": "c4"
+     }
+    },
+    {
+     "id": "immagine-2",
+     "x": 0,
+     "y": 160,
+     "larghezza": 420,
+     "tipo": "immagine",
+     "file": "autrice.svg",
+     "altezza": 420,
+     "descrizione": "Ritratto disegnato dell'autrice"
+    },
+    {
+     "id": "testo-16",
+     "x": 500,
+     "y": 150,
+     "larghezza": 620,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s4",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Livia Morandi"
+      }
+     ],
+     "ruolo": "h1",
+     "carattere": "Gloock",
+     "corpo": 80,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "testo-17",
+     "x": 500,
+     "y": 276,
+     "larghezza": 600,
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s3",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Livia Morandi è nata in una città di porto e ha lavorato come bibliotecaria, cuoca di bordo e insegnante. Scrive la mattina presto, a mano, su quaderni a quadretti.\n\nIl faro di sale è il suo secondo romanzo."
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Literata",
+     "corpo": 21,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.7,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#dcefe9"
+    },
+    {
+     "id": "testo-18",
+     "x": 500,
+     "y": 580,
+     "larghezza": 500,
+     "usa": {
+      "colore": "c3"
+     },
+     "stile": "s7",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Incontri"
+      }
+     ],
+     "ruolo": "h2",
+     "carattere": "Gloock",
+     "corpo": 34,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.08,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#ffffff"
+    },
+    {
+     "id": "tabella-2",
+     "x": 500,
+     "y": 640,
+     "larghezza": 620,
+     "usa": {
+      "colore": "c2",
+      "coloreLinea": "c12"
+     },
+     "tipo": "tabella",
+     "righe": [
+      {
+       "celle": [
+        "9 maggio",
+        "Libreria del Porto, ore 18"
+       ]
+      },
+      {
+       "celle": [
+        "17 maggio",
+        "Biblioteca comunale, ore 17"
+       ]
+      },
+      {
+       "celle": [
+        "6 giugno",
+        "Festa del libro, piazza grande"
+       ]
+      }
+     ],
+     "colonne": [
+      {
+       "larghezza": 1,
+       "peso": 700
+      },
+      {
+       "larghezza": 3
+      }
+     ],
+     "intestazione": false,
+     "carattere": "Literata",
+     "corpo": 17,
+     "peso": 400,
+     "colore": "#dcefe9",
+     "coloreSopra": "#ff7d5c",
+     "linea": 1,
+     "coloreLinea": "#2b6470",
+     "spazio": 14
+    },
+    {
+     "id": "fascia-10",
+     "tipo": "fascia",
+     "x": 0,
+     "y": 880,
+     "larghezza": 100,
+     "altezza": 130,
+     "colore": "#0b2a33",
+     "nome": "Fondo",
+     "usa": {
+      "colore": "c1"
+     }
+    },
+    {
+     "id": "testo-19",
+     "x": 0,
+     "y": 930,
+     "larghezza": 560,
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "Il faro di sale, romanzo di Livia Morandi"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Literata",
+     "corpo": 16,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "left",
+     "colore": "#dcefe9"
+    },
+    {
+     "id": "testo-20",
+     "x": 560,
+     "y": 930,
+     "larghezza": 560,
+     "link": "mailto:stampa@esempio.it",
+     "usa": {
+      "colore": "c2"
+     },
+     "stile": "s1",
+     "tipo": "testo",
+     "tratti": [
+      {
+       "testo": "stampa@esempio.it"
+      }
+     ],
+     "ruolo": "p",
+     "carattere": "Literata",
+     "corpo": 16,
+     "peso": 400,
+     "corsivo": false,
+     "sottolineato": false,
+     "maiuscolo": false,
+     "interlinea": 1.5,
+     "spaziatura": 0,
+     "allineamento": "right",
+     "colore": "#dcefe9"
+    }
+   ]
+  }
+ ]
+}
