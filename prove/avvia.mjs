@@ -12,7 +12,7 @@ export const presa = process.platform === "win32" ? `\\\\.\\pipe\\${basename(dir
 /** Il testo intero nel riquadro del codice: a schermo ci sono solo le righe che si vedono. */
 export const codice = async (w) => {
   await w.click("#copia"); await w.waitForTimeout(20);
-  return w.evaluate(() => navigator.clipboard.readText());
+  return w.evaluate(() => navigator.clipboard.readText().then((t) => t.replaceAll("\r\n", "\n")));
 };
 export function conMenu(w) {
   // Le voci dei menù a tendina: prima si apre il menù, come farebbe una persona.
@@ -28,7 +28,7 @@ export async function avvia(ambiente = {}) {
   const app = await _electron.launch({
     ...(pronta ? { executablePath: pronta, chromiumSandbox: true } : {}),
     args: [`--user-data-dir=${join(dir, "dati")}`, ...(process.getuid?.() === 0 ? ["--no-sandbox"] : []), ...(pronta ? [] : ["."])],
-    env: { ...process.env, EDITOR_VISIVO_PRESA: presa, ...ambiente }, timeout: 15000,
+    env: { ...process.env, EDITOR_VISIVO_PRESA: presa, ...ambiente, ...(process.platform === "win32" && ambiente.HOME ? { USERPROFILE: ambiente.HOME } : {}) }, timeout: 15000,
   });
   const w = await app.firstWindow({ timeout: 10000 });
   w.setDefaultTimeout(5000);

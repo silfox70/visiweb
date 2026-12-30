@@ -14,7 +14,7 @@ assert.equal((await mcp.listTools()).tools.length, 23);
 await assert.rejects(chiama("leggi_pagina"), /attivare "Permetti a Claude/); assert.equal(existsSync(presa), false); passo("spento: Claude non entra, e sa cosa chiedere");
 await w.click("#apri-claude"); await w.check("#mcp-acceso"); await w.waitForFunction(() => document.getElementById("comando-claude").textContent.includes("claude mcp add"));
 await w.screenshot({ path: join(process.env.SCATTI ?? dir, "claude.png") }); await w.click("#claude [data-chiudi]");
-assert.equal(statSync(presa).mode & 0o777, 0o600); assert.equal((await chiama("leggi_pagina")).progetto, "Senza nome"); passo("acceso: legge la pagina");
+if (process.platform !== "win32") assert.equal(statSync(presa).mode & 0o777, 0o600); assert.equal((await chiama("leggi_pagina")).progetto, "Senza nome"); passo("acceso: legge la pagina");
 assert.ok((await chiama("cerca_font", { testo: "vt323" })).primi.length === 1); await chiama("aggiungi_font", { nome: "VT323" }); passo("cerca e aggiunge un font");
 await chiama("modifica_pagina", { titolo: "Museo", altezza: 700, sfondo: "#f3efe6" });
 const fatti = await chiama("aggiungi_elementi", { elementi: [

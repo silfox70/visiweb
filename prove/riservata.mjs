@@ -50,7 +50,7 @@ const ora = await html(); await imposta({ apri: sito }); await w.click("#apri");
 assert.ok(await w.evaluate(() => [...document.getElementById("pagina").contentDocument.images].every((i) => i.naturalWidth === 1))); passo("riapre uguale, immagini riservate comprese");
 
 // Il sito vero
-const php = spawn("php", ["-d", "post_max_size=200K", "-S", "127.0.0.1:42090", "-t", sito], { stdio: "ignore", env: { ...process.env, PHP_CLI_SERVER_WORKERS: "4" }, detached: true }); process.on("exit", () => process.kill(-php.pid)); await new Promise((si) => setTimeout(si, 800));
+const php = spawn("php", ["-d", "post_max_size=200K", "-S", "127.0.0.1:42090", "-t", sito], { stdio: "ignore", env: { ...process.env, PHP_CLI_SERVER_WORKERS: "4" }, detached: true }); process.on("exit", () => process.platform === "win32" ? php.kill() : process.kill(-php.pid)); await new Promise((si) => setTimeout(si, 800));
 const giu = join(dir, "giu.bin");
 const vero = (passi, da = "") => app.evaluate(async ({ BrowserWindow }, [passi, da, giu]) => {
   const x = new BrowserWindow({ show: true, width: 1100, height: 800, webPreferences: { backgroundThrottling: false } }), esiti = [], guai = [], scatti = [];

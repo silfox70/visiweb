@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from "node:path";
 import { avvia, dir, errori, passo } from "./avvia.mjs";
 const base = join(dir, "server"), P = { sftp: 43022, ftps: 43021, ftp: 43020, ssh: 43023 }; mkdirSync(base); execFileSync("ssh-keygen", ["-q", "-t", "ed25519", "-N", "", "-f", join(dir, "k")]); writeFileSync(join(base, "autorizzate"), readFileSync(join(dir, "k.pub")));
-const srv = spawn("python3", ["prove/server.py", base, P.sftp, P.ftps, P.ftp, P.ssh], { stdio: ["ignore", "pipe", "ignore"], detached: true }); process.on("exit", () => process.kill(-srv.pid)); await new Promise((si) => srv.stdout.once("data", si));
+const srv = spawn(process.platform === "win32" ? "python" : "python3", ["prove/server.py", base, P.sftp, P.ftps, P.ftp, P.ssh], { stdio: ["ignore", "pipe", "ignore"], detached: true }); process.on("exit", () => process.platform === "win32" ? srv.kill() : process.kill(-srv.pid)); await new Promise((si) => srv.stdout.once("data", si));
 const { app, w, imposta, visti } = await avvia({ HOME: dir });
 await app.evaluate(({ dialog }) => { d.risposte = []; dialog.showMessageBox = async (_f, o) => { d.visti.push(`${o.message} ${o.detail}`); return { response: d.risposte.length ? d.risposte.shift() : 0 }; }; });
 const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64"), tasto = (k) => w.keyboard.press(k);

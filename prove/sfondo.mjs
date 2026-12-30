@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { avvia, dir, errori, passo } from "./avvia.mjs";
 const { app, w } = await avvia(), scatti = process.env.SCATTI ?? dir, f = w.frameLocator("iframe#pagina");
 const corpo = (prima) => f.locator("body").evaluate((b, prima) => { const s = getComputedStyle(b, prima); return { img: s.backgroundImage, size: s.backgroundSize, col: s.backgroundColor, rip: s.backgroundRepeat, top: s.top, alt: s.height, att: s.backgroundAttachment }; }, prima);
-const css = async () => { await w.click("#vedi-css"); await w.click("#copia"); await w.waitForTimeout(40); return w.evaluate(() => navigator.clipboard.readText()); };
+const css = async () => { await w.click("#vedi-css"); await w.click("#copia"); await w.waitForTimeout(40); return w.evaluate(() => navigator.clipboard.readText().then((t) => t.replaceAll("\r\n", "\n"))); };
 let volte = 0;
 const apri = async () => { if (volte++ % 2) await w.click("#apri-sfondo"); else await w.click("#proprieta >> text=Gradiente, trama o immagine"); await w.waitForSelector("#sfondo[open]"); };
 const metti = (n, v) => w.locator(`#sfondo-modulo [name=${n}]`).evaluate((c, v) => { c.value = v; c.dispatchEvent(new Event("input", { bubbles: true })); }, v);

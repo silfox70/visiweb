@@ -1,5 +1,5 @@
-# Prova VisiWeb, gia' impacchettato, su un Windows vero.
-name: Prove
+# Prova VisiWeb, gia' impacchettato, su un Windows vero. Parte a mano, o quando cambia il ramo prove-windows.
+name: Prove su Windows
 on:
   push:
     branches: [prove-windows]
@@ -7,14 +7,9 @@ on:
 permissions:
   contents: read
 jobs:
-  prove:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { sistema: windows-latest, piattaforma: win32, arch: x64, programma: "fuori/VisiWeb-win32-x64/VisiWeb.exe", icona: icona/icona.ico }
-    runs-on: ${{ matrix.sistema }}
-    timeout-minutes: 40
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
     defaults:
       run:
         shell: bash
@@ -25,9 +20,18 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci
       - run: npm run build
-      - run: npx electron-packager . VisiWeb --platform=${{ matrix.piattaforma }} --arch=${{ matrix.arch }} --out=fuori --overwrite --no-asar --icon=${{ matrix.icona }} --ignore="$(cat pacchetto-ignora.txt)"
+      - run: npx electron-packager . VisiWeb --platform=win32 --arch=x64 --out=fuori --overwrite --no-asar --icon=icona/icona.ico --ignore="$(cat pacchetto-ignora.txt)"
+      - run: python -m pip install -q asyncssh pyftpdlib pyopenssl
+      - name: ImageMagick e ffmpeg, se mancano
+        run: |
+          magick -version >/dev/null 2>&1 || choco install -y --no-progress imagemagick
+          ffmpeg -version >/dev/null 2>&1 || choco install -y --no-progress ffmpeg
+      - name: Schermo grande come quello di un computer normale
+        shell: pwsh
+        run: Set-DisplayResolution -Width 1920 -Height 1080 -Force
       - name: Prove sul programma impacchettato
         run: |
           mkdir -p scatti
-          export VISIWEB_APP="$PWD/${{ matrix.programma }}" SCATTI="$PWD/scatti"
-          node prove/tutte.mjs prova codice pagine progetto fasce spazio elementi modelli disegno caratteri esci tabelle clic sfondo stili raccolte social claude chiudi moduli forza
+          export VISIWEB_APP="$PWD/fuori/VisiWeb-win32-x64/VisiWeb.exe" SCATTI="$PWD/scatti"
+          # Le pagine PHP dei siti (moduli, forza, riservata) riguardano il server, non Windows.
+          node prove/tutte.mjs prova codice fasce spazio elementi disegno tabelle clic stili social claude chiudi pubblica pagine progetto raccolte modelli sfondo caratteri esci

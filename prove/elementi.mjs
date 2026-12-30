@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { avvia, dir, errori, passo } from "./avvia.mjs";
 const { app, w, f, imposta, css, html } = await avvia();
 const scatti = process.env.SCATTI ?? dir, foto = ["uno", "due", "tre", "quattro"].map((n) => join(dir, `${n}.jpg`));
-foto.forEach((p, i) => execFileSync("convert", ["-size", i % 2 ? "600x900" : "900x600", `gradient:${["#1b4965-#bee9e8", "#7f1d1d-#fecaca", "#14532d-#bbf7d0", "#4c1d95-#ddd6fe"][i]}`, p]));
+foto.forEach((p, i) => execFileSync(process.platform === "win32" ? "magick" : "convert", ["-size", i % 2 ? "600x900" : "900x600", `gradient:${["#1b4965-#bee9e8", "#7f1d1d-#fecaca", "#14532d-#bbf7d0", "#4c1d95-#ddd6fe"][i]}`, p]));
 const video = join(dir, "clip.webm"); execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "testsrc=size=320x180:rate=10:duration=1", video]);
 const scegli = async (bottone, file) => { const [c] = await Promise.all([w.waitForEvent("filechooser"), w.click(bottone)]); await c.setFiles(file); };
 const altro = async (id, file) => { await scegli(id, file); };

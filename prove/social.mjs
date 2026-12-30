@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Prova i collegamenti ai social: gli indirizzi, l'aspetto, il codice, il sito salvato.
+import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -8,7 +9,7 @@ import { build } from "esbuild";
 import { avvia, dir, errori, passo } from "./avvia.mjs";
 const cassa = join(mkdtempSync(join(tmpdir(), "social-")), "social.mjs");
 await build({ entryPoints: ["src/social.ts"], bundle: true, format: "esm", outfile: cassa, logLevel: "error" });
-const { indirizzoSocial: di, reteDi } = await import(cassa);
+const { indirizzoSocial: di, reteDi } = await import(pathToFileURL(cassa).href);
 for (const [rete, scritto, atteso] of [
   ["instagram", "@rc.retro", "https://www.instagram.com/rc.retro"], ["instagram", "instagram.com/rc", "https://instagram.com/rc"], ["facebook", "http://facebook.com/x", "https://facebook.com/x"], ["youtube", "canale", "https://www.youtube.com/@canale"],
   ["whatsapp", "333 1234567", "https://wa.me/393331234567"], ["whatsapp", "+44 7700 900123", "https://wa.me/447700900123"], ["whatsapp", "0039 333 1234567", "https://wa.me/393331234567"], ["telefono", "+39 02 123456", "tel:+3902123456"],
@@ -32,5 +33,5 @@ await w.selectOption("#proprieta [name=forma]", "semplice"); assert.equal(await 
 const dove = join(dir, "Social"); await app.evaluate((_e, x) => Object.assign(globalThis.d, x), { salva: dove }); await w.click("#salva"); await w.waitForFunction(() => document.querySelector("#nome").textContent === "Social");
 const html = readFileSync(join(dove, "index.html"), "utf8"); assert.match(html, /<a href="https:\/\/t\.me\/rcretro" target="_blank" rel="me noopener" aria-label="Telegram" title="Telegram"><svg/); assert.doesNotMatch(html, /simpleicons|<script/); passo("nel sito solo link e disegni, nessun codice dei social");
 await w.keyboard.press("Escape"); await w.click("#apri-controllo"); await w.waitForTimeout(100); assert.doesNotMatch(await w.innerText("#controllo"), /social/i); await w.click("#controllo [data-chiudi]");
-await w.click("#vedi-html"); await w.click("#copia"); await w.waitForTimeout(60); const testo = await w.evaluate(() => navigator.clipboard.readText()); await w.evaluate((t) => navigator.clipboard.writeText(t), testo.replace("https://t.me/rcretro", "https://t.me/altro")); await w.click(".cm-content"); await w.keyboard.press("Control+a"); await w.keyboard.press("Control+v"); await w.waitForTimeout(900); assert.match((await link())[2], /altro/); passo("si cambia anche dall'HTML");
+await w.click("#vedi-html"); await w.click("#copia"); await w.waitForTimeout(60); const testo = await w.evaluate(() => navigator.clipboard.readText().then((t) => t.replaceAll("\r\n", "\n"))); await w.evaluate((t) => navigator.clipboard.writeText(t), testo.replace("https://t.me/rcretro", "https://t.me/altro")); await w.click(".cm-content"); await w.keyboard.press("Control+a"); await w.keyboard.press("Control+v"); await w.waitForTimeout(900); assert.match((await link())[2], /altro/); passo("si cambia anche dall'HTML");
 assert.deepEqual(errori, []); console.log("tutto bene"); await app.evaluate(({ app }) => app.exit(0)).catch(() => {}); process.exit(0);

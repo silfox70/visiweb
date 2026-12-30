@@ -11,7 +11,7 @@ const casa = join(dir, "casa"), chiavi = join(casa, ".ssh"); mkdirSync(chiavi, {
 const crea = (nome, tipo, frase) => execFileSync("ssh-keygen", ["-q", "-t", tipo, "-N", frase, "-C", "", "-f", join(chiavi, nome)]);
 crea("id_ed25519", "ed25519", ""); crea("id_rsa", "rsa", "una frase"); crea("estranea", "ed25519", ""); writeFileSync(join(chiavi, "known_hosts"), "x");
 writeFileSync(join(base, "autorizzate"), readFileSync(join(chiavi, "id_ed25519.pub"), "utf8") + readFileSync(join(chiavi, "id_rsa.pub"), "utf8"));
-const srv = spawn("python3", ["prove/server.py", base, P.sftp, P.ftps, P.ftp, P.ssh], { stdio: ["ignore", "pipe", "ignore"], detached: true }); process.on("exit", () => process.kill(-srv.pid));
+const srv = spawn(process.platform === "win32" ? "python" : "python3", ["prove/server.py", base, P.sftp, P.ftps, P.ftp, P.ssh], { stdio: ["ignore", "pipe", "ignore"], detached: true }); process.on("exit", () => process.platform === "win32" ? srv.kill() : process.kill(-srv.pid));
 await new Promise((si) => srv.stdout.once("data", si));
 const { app, w, imposta, visti } = await avvia({ HOME: casa });
 await app.evaluate(({ dialog }) => { d.risposte = []; dialog.showMessageBox = async (_f, o) => { d.visti.push(`${o.message} ${o.detail}`); return { response: d.risposte.length ? d.risposte.shift() : 0 }; }; });

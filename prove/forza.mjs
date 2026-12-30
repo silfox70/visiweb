@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Prova a forzare l'area riservata: il servizio vero, servito da PHP, senza passare dalla pagina. Serve php.
+import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { pbkdf2Sync } from "node:crypto";
@@ -10,13 +11,13 @@ import { join } from "node:path";
 import { build } from "esbuild";
 const dir = mkdtempSync(join(tmpdir(), "forza-")), passo = (t) => console.log(`ok ${t}`);
 await build({ entryPoints: ["src/riservata.ts"], bundle: true, format: "esm", outfile: join(dir, "riservata.mjs"), logLevel: "error" });
-const { generaServizio, paginaProtetta, cartellaRiservata, SERVIZIO } = await import(join(dir, "riservata.mjs"));
+const { generaServizio, paginaProtetta, cartellaRiservata, SERVIZIO } = await import(pathToFileURL(join(dir, "riservata.mjs")).href);
 const impronta = (p, sale, giri) => pbkdf2Sync(p, Buffer.from(sale, "hex"), giri, 64, "sha512").toString("hex"), PASS = "Però lunga 1981 'x";
 const r = { attiva: true, utente: "io", sale: "ab".repeat(16), giri: 100_000, segreto: "cd".repeat(16), spazio: 1 }; r.impronta = impronta(PASS, r.sale, r.giri);
 const sito = join(dir, "sito"), chiusa = join(sito, cartellaRiservata(r)); mkdirSync(chiusa, { recursive: true });
 const metti = (x) => writeFileSync(join(sito, SERVIZIO), generaServizio(x)); metti(r);
 writeFileSync(join(sito, "index.html"), "pubblica"); writeFileSync(join(sito, "privata.php"), paginaProtetta("privata")); writeFileSync(join(chiusa, "privata.html"), "SEGRETISSIMA"); writeFileSync(join(chiusa, "immagini.x.png"), "0123456789"); writeFileSync(join(sito, "fuori.txt"), "fuori");
-const php = spawn("php", ["-d", "opcache.enable=0", "-S", "0.0.0.0:42091", "-t", sito], { stdio: ["ignore", "ignore", "pipe"], env: { ...process.env, PHP_CLI_SERVER_WORKERS: "8" }, detached: true }); process.on("exit", () => process.kill(-php.pid));
+const php = spawn("php", ["-d", "opcache.enable=0", "-S", "0.0.0.0:42091", "-t", sito], { stdio: ["ignore", "ignore", "pipe"], env: { ...process.env, PHP_CLI_SERVER_WORKERS: "8" }, detached: true }); process.on("exit", () => process.platform === "win32" ? php.kill() : process.kill(-php.pid));
 let registro = ""; php.stderr.on("data", (d) => { registro += d; }); await new Promise((si) => setTimeout(si, 800));
 /** Una richiesta grezza: qui servono anche intestazioni e percorsi che fetch aggiusterebbe. */
 const q = (percorso, { metodo = "GET", corpo, testate = {}, biscotto } = {}) => new Promise((si, no) => {
