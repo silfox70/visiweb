@@ -19,18 +19,41 @@ Un editor visivo, libero e gratuito, per fare siti in HTML e CSS. Disegni la pag
 
 I siti hanno una larghezza fissa, pensata per lo schermo di un computer: non c'è una versione per il telefono.
 
-## Scaricarlo per Mac
+## Scaricarlo
 
-Scarica il file `VisiWeb-1.6-Mac.zip` dalla pagina delle [versioni](https://github.com/silfox70/visiweb/releases/latest). Serve un Mac con Apple Silicon (M1 o più recente) e macOS 13 o successivo: sui Mac con processore Intel non funziona.
+I programmi pronti sono nella pagina delle [versioni](https://github.com/silfox70/visiweb/releases/latest). Scaricali solo da lì.
 
-L'app non è registrata presso Apple, quindi la prima volta il Mac la blocca:
+| Computer | File |
+| --- | --- |
+| Mac con Apple Silicon (M1 o più recente), macOS 13 o successivo | `VisiWeb-1.6.1-Mac.zip` |
+| Windows 10 o 11 a 64 bit | `VisiWeb-1.6.1-Windows.zip` |
+| Ubuntu, Debian e Mint a 64 bit | `VisiWeb-1.6.1-Linux.deb` |
+| Altri Linux a 64 bit | `VisiWeb-1.6.1-Linux.tar.gz` |
+
+VisiWeb non è registrato presso Apple e Microsoft, quindi la prima volta il computer ti avvisa.
+
+### Mac
 
 1. Apri lo zip con un doppio clic e sposta VisiWeb nella cartella Applicazioni.
 2. Apri VisiWeb: il Mac dice che non può verificarla. Chiudi l'avviso, senza spostarla nel Cestino.
 3. Apri Impostazioni di Sistema, Privacy e sicurezza, scorri fino a Sicurezza e premi "Apri comunque".
 4. Conferma con "Apri", e con la tua password se la chiede. Dalla volta dopo si apre normalmente.
 
-Fallo solo se hai scaricato l'app da questa pagina.
+### Windows
+
+1. Fai clic destro sullo zip e scegli "Estrai tutto". Non aprire il programma da dentro lo zip.
+2. Nella cartella VisiWeb apri `VisiWeb.exe`.
+3. Se compare l'avviso di Windows, premi "Ulteriori informazioni" e poi "Esegui comunque".
+
+### Linux
+
+Con Ubuntu, Debian o Mint apri il Terminale nella cartella del file e scrivi:
+
+```sh
+sudo apt install ./VisiWeb-1.6.1-Linux.deb
+```
+
+Poi trovi VisiWeb tra le applicazioni. Con gli altri Linux estrai il `.tar.gz` e apri `visiweb`. Se la distribuzione blocca la protezione interna di Chromium, il programma non parte.
 
 ## Avviarlo dal sorgente
 
@@ -41,7 +64,7 @@ npm install
 npm start
 ```
 
-È scritto per Mac, Windows e Linux. Finora le prove automatiche girano su Linux, e l'unico pacchetto pronto è quello per Mac con Apple Silicon (`sh pacchetto-mac.sh cartella`).
+I pacchetti si creano con `sh pacchetto-mac.sh cartella`, `sh pacchetto-windows.sh cartella` e `sh pacchetto-linux.sh cartella`. Le prove automatiche girano tutte su Linux, e in parte su Windows.
 
 Com'è fatto dentro è spiegato in [LEGGIMI.md](LEGGIMI.md).
 

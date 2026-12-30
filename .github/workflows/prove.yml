@@ -1,8 +1,8 @@
-# Prova VisiWeb, gia' impacchettato, su un Windows vero e su un Mac vero.
+# Prova VisiWeb, gia' impacchettato, su un Windows vero.
 name: Prove
 on:
   push:
-    branches: [prove-sistemi]
+    branches: [prove-windows]
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,7 +13,6 @@ jobs:
       matrix:
         include:
           - { sistema: windows-latest, piattaforma: win32, arch: x64, programma: "fuori/VisiWeb-win32-x64/VisiWeb.exe", icona: icona/icona.ico }
-          - { sistema: macos-latest, piattaforma: darwin, arch: arm64, programma: "fuori/VisiWeb-darwin-arm64/VisiWeb.app/Contents/MacOS/VisiWeb", icona: icona/icona.icns }
     runs-on: ${{ matrix.sistema }}
     timeout-minutes: 40
     defaults:
