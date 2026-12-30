@@ -3,6 +3,7 @@
 import { build } from "esbuild";
 import { packExtension } from "@anthropic-ai/mcpb";
 import { cpSync, copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -40,6 +41,8 @@ const componenti = [...librerie].map((dove) => {
   return { nome: p.name, versione: p.version, licenza, testo: file.map((f) => readFileSync(join(dove, f), "utf8").trim()).join("\n\n") };
 }).sort((a, b) => a.nome.localeCompare(b.nome));
 for (const c of componenti) if (!c.testo) console.warn(`senza testo della licenza: ${c.nome} (${c.licenza})`);
+// Electron si scarica al primo uso: dopo un "npm ci" pulito qui può ancora mancare.
+if (!existsSync("node_modules/electron/dist/LICENSE")) execFileSync(process.execPath, ["node_modules/electron/install.js"], { stdio: "inherit" });
 for (const [da, a] of [["LICENSE", "licenza-electron.txt"], ["LICENSES.chromium.html", "licenze-chromium.html"]]) copyFileSync(`node_modules/electron/dist/${da}`, `dist/${a}`);
 componenti.push({ nome: "Simple Icons", versione: "16.42.0", licenza: "CC0-1.0", testo: "Le icone dei social (tranne LinkedIn) vengono da Simple Icons, https://simpleicons.org, di pubblico dominio con CC0 1.0:\nhttps://creativecommons.org/publicdomain/zero/1.0/legalcode\nI marchi sono dei rispettivi proprietari." });
 writeFileSync("dist/componenti.json", JSON.stringify(componenti.map(({ testo, ...c }) => c)));
