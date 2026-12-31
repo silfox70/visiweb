@@ -43,6 +43,9 @@ export function regoleComuni(elementi: Elemento[], parti: Set<Parte>, nascosti: 
     r.push([".riservata .piano", ["padding: 4px 8px;", "font-weight: 400;", "text-decoration: underline;"]]);
     r.push([".riservata :is(.testa, .comandi, li)", ["display: flex;", "align-items: center;", "gap: 14px;"]]);
     r.push([".riservata .testa h2, .riservata li a", ["flex: 1;", "min-width: 0;", "overflow-wrap: anywhere;"]]);
+    r.push([".riservata :is(.viste, .strada)", ["display: flex;", "flex-wrap: wrap;", "align-items: center;", "gap: 8px;"]]);
+    r.push([".riservata .strada strong", ["outline: none;", "overflow-wrap: anywhere;"]]);
+    r.push([".riservata .cartella", ["flex: 1;", "min-width: 0;", "padding: 0;", "font-weight: 700;", "text-align: left;", "text-decoration: none;", "overflow-wrap: anywhere;"]]);
     r.push([".riservata ul", ["flex: 1;", "overflow-y: auto;", "list-style: none;"]]);
     r.push([".riservata li", ["padding: 8px 0;", "border-bottom: 1px solid rgb(128 128 128 / 0.4);", "border-radius: 0 !important;"]]);
     r.push([".riservata li a", ["color: inherit;", "font-weight: 700;"]]);
@@ -324,9 +327,9 @@ for (const area of document.querySelectorAll(".riservata")) {
   const servizio = area.dataset.servizio, titolo = area.querySelector("h2"), modulo = area.querySelector("form"), campi = area.querySelector("fieldset"), esito = area.querySelector("[role=status]");
   let gettone = "", grandezzaPezzo = 0, alLavoro = false;
   const fai = (nome, corpo, altro = "") => fetch(servizio + "?fai=" + nome + altro, { method: corpo === undefined ? "GET" : "POST", body: corpo, headers: gettone ? { "X-Gettone": gettone } : {}, credentials: "same-origin" });
-  const chiedi = async (nome, dati) => {
+  const chiedi = async (nome, dati, altro) => {
     let r;
-    try { r = await fai(nome, dati && new URLSearchParams(dati)); } catch { throw new Error("Il sito non risponde: controlla il collegamento."); }
+    try { r = await fai(nome, dati && new URLSearchParams(dati), altro); } catch { throw new Error("Il sito non risponde: controlla il collegamento."); }
     const v = await r.json().catch(() => null);
     if (r.status === 401) fuori();
     if (!r.ok || !v) throw new Error(v?.errore || "Il server non risponde come dovrebbe: controlla che l'hosting abbia PHP 7.3 o più recente.");
@@ -342,8 +345,57 @@ for (const area of document.querySelectorAll(".riservata")) {
     area.replaceChildren(titolo, modulo, esito);
     campi.disabled = false;
   }
+  const data = (secondi) => { const d = new Date(secondi * 1000), qui = document.documentElement.lang; return d.toLocaleDateString(qui) + " " + d.toLocaleTimeString(qui, { hour: "2-digit", minute: "2-digit" }); };
+  const daScaricare = (f, indirizzo) => { const a = nodo("a", f.nome); a.href = servizio + indirizzo + f.id; a.download = f.nome; return a; };
+
+  // Due viste: i file caricati da qui, e la cartella che c'era già sul server.
+  function viste(nome, quale) {
+    const scelta = (testo, ora, f) => { const b = pulsante(testo, f, ora ? "" : "piano"); b.setAttribute("aria-pressed", ora); return b; };
+    const n = nodo("div", "", "viste");
+    n.append(scelta("File caricati", quale === 0, () => prova(async () => { dentro(await chiedi("stato")); esito.textContent = ""; })), scelta(nome, quale === 1, () => prova(() => vai(""))));
+    return n;
+  }
+  // Nella cartella del server si guarda e si scarica, e basta.
+  let giro = 0, sfoglia = "";
+  async function vai(id) {
+    if (alLavoro) return;
+    const mio = ++giro;
+    esito.textContent = "Apro la cartella…";
+    const s = await chiedi("cartella", undefined, "&dove=" + encodeURIComponent(id));
+    if (mio !== giro) return;
+    const strada = nodo("div", "", "strada"), lista = nodo("ul"), altre = pulsante("", () => riempi());
+    s.percorso.forEach((p, i) => {
+      if (i) strada.append(nodo("span", "/"));
+      const qui = i === s.percorso.length - 1, b = qui ? nodo("strong", p.nome) : pulsante(p.nome, () => prova(() => vai(p.id)), "piano");
+      if (qui) b.tabIndex = -1;
+      strada.append(b);
+    });
+    let messe = 0;
+    // Le cartelle con migliaia di file si mostrano un po' alla volta.
+    const riempi = () => {
+      const fin = Math.min(s.voci.length, messe + 300);
+      for (; messe < fin; messe++) {
+        const v = s.voci[messe], li = nodo("li");
+        if (v.cartella) li.append(pulsante(v.nome + " /", () => prova(() => vai(v.id)), "piano cartella"));
+        else li.append(daScaricare(v, "?prendi="), nodo("small", misura(v.grandezza)));
+        li.append(nodo("small", data(v.quando)));
+        lista.append(li);
+      }
+      altre.textContent = "Mostra altri (" + (s.voci.length - messe) + ")";
+      altre.hidden = messe === s.voci.length;
+    };
+    riempi();
+    if (!s.voci.length) lista.append(nodo("li", "Questa cartella è vuota."));
+    const cartelle = s.voci.filter((v) => v.cartella).length, file = s.voci.length - cartelle;
+    area.replaceChildren(area.querySelector(".testa"), viste(sfoglia, 1), strada, esito, lista, altre);
+    esito.textContent = cartelle + (cartelle === 1 ? " cartella, " : " cartelle, ") + file + " file";
+    strada.lastChild.focus({ preventScroll: true });
+  }
+
   function dentro(s) {
+    giro++;
     gettone = s.gettone;
+    sfoglia = s.sfoglia || "";
     grandezzaPezzo ||= s.pezzo;
     modulo.reset();
     const testa = nodo("div", "", "testa"), comandi = nodo("div", "", "comandi"), lista = nodo("ul"), scelta = nodo("input");
@@ -354,16 +406,14 @@ for (const area of document.querySelectorAll(".riservata")) {
     testa.append(titolo, pulsante("Esci", () => prova(async () => { await chiedi("esci", {}); fuori(); esito.textContent = "Sei uscito."; }), "piano"));
     comandi.append(pulsante("Carica un file", () => scelta.click()), scelta, nodo("small", misura(s.occupato) + " di " + misura(s.spazio)));
     lista.append(...s.file.map((f) => {
-      const li = nodo("li"), a = nodo("a", f.nome), quando = new Date(f.quando * 1000);
-      a.href = servizio + "?scarica=" + f.id;
-      a.download = f.nome;
+      const li = nodo("li");
       const via = pulsante("Elimina", () => { if (confirm("Eliminare " + f.nome + " dal server?")) prova(async () => { dentro(await chiedi("elimina", { id: f.id })); esito.textContent = f.nome + " eliminato."; }); }, "piano");
       via.setAttribute("aria-label", "Elimina " + f.nome);
-      li.append(a, nodo("small", misura(f.grandezza)), nodo("small", quando.toLocaleDateString(document.documentElement.lang) + " " + quando.toLocaleTimeString(document.documentElement.lang, { hour: "2-digit", minute: "2-digit" })), via);
+      li.append(daScaricare(f, "?scarica="), nodo("small", misura(f.grandezza)), nodo("small", data(f.quando)), via);
       return li;
     }));
     if (!s.file.length) lista.append(nodo("li", "Ancora nessun file. Puoi anche trascinarli qui."));
-    area.replaceChildren(testa, comandi, esito, lista);
+    area.replaceChildren(testa, ...(sfoglia ? [viste(sfoglia, 0)] : []), comandi, esito, lista);
   }
 
   // A pezzi: così passano anche i file più grandi di quanto il server accetta in una volta sola.
@@ -402,7 +452,7 @@ for (const area of document.querySelectorAll(".riservata")) {
     removeEventListener("beforeunload", lascia);
     alLavoro = false;
   }
-  const porta = (e) => gettone && e.dataTransfer?.types.includes("Files");
+  const porta = (e) => gettone && area.querySelector(".comandi") && e.dataTransfer?.types.includes("Files");
   area.addEventListener("dragover", (e) => { if (porta(e)) { e.preventDefault(); area.classList.add("sopra"); } });
   area.addEventListener("dragleave", (e) => { if (!area.contains(e.relatedTarget)) area.classList.remove("sopra"); });
   area.addEventListener("drop", (e) => { area.classList.remove("sopra"); if (porta(e)) { e.preventDefault(); carica([...e.dataTransfer.files]); } });
@@ -447,7 +497,7 @@ const php = (s: string) => `'${s.replace(/[\\']/g, "\\$&").replace(/[\r\n]+/g, "
 export function generaPhp(s: Sito, tutti: Elemento[]): string | null {
   const moduli = tutti.filter((e): e is Modulo => e.tipo === "modulo" && e.invio === "php");
   if (!moduli.length) return null;
-  const voci = moduli.map((m) => `    ${php(m.id)} => ['a' => ${php(m.destinatario)}, 'grazie' => ${php(m.grazie)}, 'campi' => [${
+  const voci = moduli.map((m) => `    ${php(m.id)} => ['a' => ${php(m.destinatario)}, 'da' => ${php(m.mittente)}, 'grazie' => ${php(m.grazie)}, 'campi' => [${
     m.campi.map((c) => `[${php(c.nome)}, ${php(c.tipo)}, ${c.obbligatorio}]`).join(", ")}]],`);
   const casa = /^https?:\/\/(?:www\.)?([a-z0-9.-]+)/i.exec(s.indirizzo)?.[1] ?? "";
   return `<?php
@@ -490,10 +540,14 @@ foreach ($m['campi'] as $i => [$nome, $tipo, $deve]) {
     }
     $righe[] = "$nome:" . ($tipo === 'lungo' ? "\n" : ' ') . $v;
 }
-$testa = "From: sito@$casa\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: 8bit";
+$da = $m['da'] ?: "sito@$casa";
+$testa = "From: $da\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: 8bit";
 if ($risposta) $testa .= "\r\nReply-To: $risposta";
 $oggetto = '=?UTF-8?B?' . base64_encode("Messaggio dal sito $casa") . '?=';
-if (!mail($m['a'], $oggetto, implode("\n\n", $righe), $testa)) rispondi(500, 'Il server non riesce a spedire: riprova tra poco.');
+$testo = implode("\n\n", $righe);
+// Con una casella scelta è sua anche la busta: su molti hosting senza questo il messaggio non arriva. Dove non è permesso, si spedisce senza.
+$partita = ($m['da'] !== '' && @mail($m['a'], $oggetto, $testo, $testa, '-f' . $m['da'])) || mail($m['a'], $oggetto, $testo, $testa);
+if (!$partita) rispondi(500, 'Il server non riesce a spedire: riprova tra poco.');
 rispondi(200, $m['grazie']);
 `;
 }

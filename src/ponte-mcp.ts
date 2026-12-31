@@ -31,7 +31,7 @@ function chiedi(strumento: string, argomenti: unknown): Promise<Contenuto[]> {
   });
 }
 
-const server = new McpServer({ name: "editor-visivo", version: "1.6.1" }, {
+const server = new McpServer({ name: "editor-visivo", version: "1.7.1" }, {
   instructions:
     "VisiWeb disegna una pagina web a posizioni fisse, in pixel, con l'origine in alto a sinistra. " +
     "Il sito ha una o più pagine: gli strumenti lavorano su quella aperta, che cambi con vai_a_pagina. " +
@@ -100,7 +100,7 @@ const aspettoSpeciale = {
   nuovaScheda: z.literal(true).nullish().describe("Il link a un altro sito, o a un file, si apre in una nuova scheda"), nascosto: z.literal(true).nullish().describe("Nascosto finché un'azione mostra non lo fa comparire"),
   css: z.string().nullish().describe("Dichiarazioni CSS in più, una per riga: vincono su quelle generate"), attr: z.record(z.string(), z.string()).nullish().describe("Altri attributi HTML, class compresa"),
   campi: z.array(z.object({ nome: z.string(), tipo: z.enum(TIPI_CAMPO), obbligatorio: z.boolean().optional(), opzioni: z.array(z.string()).optional() })).optional().describe("Modulo di contatto"),
-  invio: z.enum(["php", "servizio"]).optional().describe("Modulo: email dal server con PHP, o servizio esterno"), destinatario: z.string().optional().describe("Modulo php: chiedi l'email alla persona"), servizio: z.string().optional(),
+  invio: z.enum(["php", "servizio"]).optional().describe("Modulo: email dal server con PHP, o servizio esterno"), destinatario: z.string().optional().describe("Modulo php: chiedi l'email alla persona"), mittente: z.string().optional().describe("Modulo php: la casella da cui partono i messaggi, che deve esistere sul dominio del sito; vuoto per sito@dominio. Chiedila alla persona"), servizio: z.string().optional(),
   grazie: z.string().optional(), invia: z.string().optional().describe("Modulo: testo del pulsante"),
   profili: z.array(z.object({ rete: z.enum(NOMI_RETI as [string, ...string[]]), indirizzo: z.string().describe("Nome utente o indirizzo del profilo: chiedilo alla persona, non inventarlo") })).optional().describe("Social"),
   forma: z.enum(FORME).optional().describe("Social: solo il segno, in un tondo o in un quadro"), marca: z.boolean().optional().describe("Social: con i colori di ogni social"), misura: numero.optional().describe("Social: px di ogni icona"),

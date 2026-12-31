@@ -365,6 +365,8 @@
       <label><span id="riservata-password">Password</span> <input name="password" type="password" autocomplete="new-password" maxlength="200"></label>
       <label class="spunta"><input name="mostra" type="checkbox"> Mostra la password</label>
       <label>Spazio per i file, in MB <input name="spazio" type="number" min="1" max="100000"></label>
+      <label>Una cartella già sul server da mostrare, se vuoi <input name="cartella" spellcheck="false" autocomplete="off" maxlength="500" placeholder="/ARCHIVIO"></label>
+      <p class="nota">Dopo la password si sfogliano le sue cartelle e si scaricano i file, senza poterli cambiare o cancellare. Scrivila come compare nell'indirizzo, dopo il nome del sito.</p>
       <p class="nota">La password non viene salvata, né qui né sul server: se la dimentichi, ne metti una nuova. Servono PHP 7.3 o più recente e un sito con https.</p>
       <p id="riservata-errore" class="errore" role="alert"></p>
       <div class="fondo"><button class="forte">Salva</button></div>

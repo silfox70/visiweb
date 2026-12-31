@@ -1178,6 +1178,7 @@
      "grazie": "Grazie, ti risponderò presto.",
      "invio": "php",
      "destinatario": "",
+     "mittente": "",
      "servizio": "",
      "campi": [
       {

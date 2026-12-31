@@ -3,7 +3,7 @@
 // Qui non c'è nulla di grafico, così si può provare e cambiare da solo.
 import { regoleComuni } from "./dotazione.js";
 import type { Parte } from "./dotazione.js";
-import { cartellaRiservata, piatto, SERVIZIO } from "./riservata.js";
+import { cartellaRiservata, cartellaSulServer, piatto, SERVIZIO } from "./riservata.js";
 import { DATI, detto, fileVoci, foto as fotoDi, gruppiDi, nomeVoce, pagineConNome, raccoltaDi, SENZA_FOTO, schedaDi, sembraBlog, sistemaRaccolte, TIPI_DATO, MASSIMO_DATI, MASSIMO_VOCI, voceDi } from "./raccolte.js";
 import { NOMI_RETI, RETI } from "./icone-social.js";
 import { FORME, indirizzoSocial, segno, sopraMarca } from "./social.js";
@@ -180,6 +180,7 @@ export interface Modulo extends Base {
   grazie: string; // dopo l'invio
   invio: "php" | "servizio"; // un'email spedita dal proprio server, oppure un servizio esterno
   destinatario: string; // email, resta nel file .php e chi visita non la vede
+  mittente: string; // la casella da cui partono, se il server ne vuole una che esiste; anche questa resta nel file .php
   servizio: string; // https://...
   carattere: string;
   corpo: number;
@@ -201,7 +202,7 @@ export interface AreaRiservata extends Base {
   angoli: number;
 }
 /** Il servizio: uno per tutto il sito. Della password c'è solo l'impronta. */
-export interface Riservata { attiva: boolean; utente: string; sale: string; giri: number; impronta: string; segreto: string; spazio: number } // spazio in MB
+export interface Riservata { attiva: boolean; utente: string; sale: string; giri: number; impronta: string; segreto: string; spazio: number; cartella?: string } // spazio in MB; cartella: una che c'è già sul server, da sfogliare
 /** Una striscia che nel sito arriva ai bordi dello schermo. Sta sotto a tutto e porta con sé ciò che ha sopra (vedi fasce.ts). */
 export const MODI_SFONDO = ["copri", "larga", "ripeti"] as const;
 /** Un'immagine come sfondo: copre tutto, è larga quanto lo schermo e sta in cima, oppure si ripete. */
@@ -398,6 +399,8 @@ export const fileCss = (nome: string) => (nome === "index" ? "stile.css" : `${no
 
 // ---------- Link ----------
 
+/** Più stretta di EMAIL: il mittente finisce anche nel comando che spedisce la posta. */
+export const MITTENTE = /^[a-z0-9_][a-z0-9._+-]*@[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
 export const EMAIL = /^[^\s"<>@:/,;\\]+@[^\s"<>@:/,;\\]+\.[^\s"<>@:/,;\\]+$/;
 const LINK = /^(pagina:p[1-9]\d{0,5}(?:-v[1-9]\d{0,5})?|voce:(?:prima|dopo)|pagina:home|https?:\/\/[^\s"<>]+|mailto:[^\s"<>]+@[^\s"<>]+|tel:[+\d][\d ().-]*|file:[a-z0-9][a-z0-9-]*\.[a-z0-9]{1,8})$/i;
 
@@ -1241,9 +1244,11 @@ export function leggiSito(dato: unknown): Sito {
       case "modulo": {
         const destinatario = str(e.destinatario ?? "", "destinatario"), servizio = str(e.servizio ?? "", "servizio");
         if (destinatario && !EMAIL.test(destinatario)) errore("email del modulo");
+        const mittente = str(e.mittente ?? "", "mittente");
+        if (mittente && (mittente.length > 200 || !MITTENTE.test(mittente))) errore("casella da cui partono i messaggi del modulo");
         if (servizio && !/^https:\/\/[^\s"<>]+$/i.test(servizio)) errore("indirizzo del servizio per il modulo, che deve cominciare con https://");
         return {
-          ...base, tipo, invia: str(e.invia, "testo del pulsante"), grazie: str(e.grazie, "ringraziamento"), invio: uno(e.invio, ["php", "servizio"] as const, "invio"), destinatario, servizio,
+          ...base, tipo, invia: str(e.invia, "testo del pulsante"), grazie: str(e.grazie, "ringraziamento"), invio: uno(e.invio, ["php", "servizio"] as const, "invio"), destinatario, mittente, servizio,
           campi: lista(e.campi, "campi").map((v): CampoModulo => {
             const c = ogg(v, "campo"), opzioni = c.opzioni === undefined ? [] : lista(c.opzioni, "opzioni").map((o) => str(o, "opzione"));
             return { nome: str(c.nome, "nome del campo"), tipo: uno(c.tipo, TIPI_CAMPO, "tipo di campo"), obbligatorio: c.obbligatorio === true, ...(c.tipo === "scelta" ? { opzioni } : {}) };
@@ -1323,7 +1328,8 @@ export function leggiSito(dato: unknown): Sito {
     const a = ogg(v, "area riservata"), utente = str(a.utente, "nome utente");
     if (!utente || utente.length > 100 || /[\0-\x1f]/.test(utente)) errore("nome utente dell'area riservata");
     for (const [k, regola] of [["sale", /^[0-9a-f]{32}$/], ["impronta", /^[0-9a-f]{128}$/], ["segreto", /^[0-9a-f]{32}$/]] as const) if (!regola.test(str(a[k], k))) errore(`area riservata (${k})`);
-    return { riservata: { attiva: a.attiva === true, utente, sale: a.sale as string, giri: intero(a.giri, "giri", 100_000, 5_000_000), impronta: a.impronta as string, segreto: a.segreto as string, spazio: intero(a.spazio, "spazio", 1, 100_000) } };
+    return { riservata: { attiva: a.attiva === true, utente, sale: a.sale as string, giri: intero(a.giri, "giri", 100_000, 5_000_000), impronta: a.impronta as string, segreto: a.segreto as string, spazio: intero(a.spazio, "spazio", 1, 100_000),
+      ...(a.cartella === undefined ? {} : { cartella: cartellaSulServer(str(a.cartella, "cartella dell'area riservata"), "") || errore("cartella dell'area riservata") }) } };
   };
   const area = riservata(s.riservata);
   if (!area.riservata?.attiva && pagineGrezze.some((p) => p.riservata === true)) errore("una pagina è riservata, ma l'area riservata è spenta. L'accende la persona dal menù Sito");

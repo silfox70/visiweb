@@ -1515,6 +1515,7 @@
      "grazie": "Ricevuto! Ti richiamiamo per confermare.",
      "invio": "php",
      "destinatario": "",
+     "mittente": "",
      "servizio": "",
      "campi": [
       {

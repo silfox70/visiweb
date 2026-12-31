@@ -1473,7 +1473,7 @@ const CAMPI: Record<Elemento["tipo"] | "pagina", Campo[]> = {
   ],
   modulo: [
     { chiave: "invio", etichetta: "I messaggi arrivano", classe: "largo", tipo: () => ({ php: "Per email, dal mio server (serve PHP)", servizio: "A un servizio esterno, come Formspree" }) },
-    { chiave: "destinatario", etichetta: "Email che li riceve", tipo: "testo", classe: "largo" }, { chiave: "servizio", etichetta: "Indirizzo del servizio (https://…)", tipo: "testo", classe: "largo" },
+    { chiave: "destinatario", etichetta: "Email che li riceve", tipo: "testo", classe: "largo" }, { chiave: "mittente", etichetta: "Partono dalla casella (vuoto: sito@ e il tuo dominio)", tipo: "testo", classe: "largo" }, { chiave: "servizio", etichetta: "Indirizzo del servizio (https://…)", tipo: "testo", classe: "largo" },
     { chiave: "grazie", etichetta: "Dopo l'invio dice", tipo: "testo", classe: "largo" }, { chiave: "invia", etichetta: "Pulsante", tipo: "testo", classe: "mezzo" },
     { chiave: "sfondo", etichetta: "Colore", tipo: "colore" }, { chiave: "angoli", etichetta: "Angoli", tipo: "numero", minimo: 0 },
     ...CARATTERE, { chiave: "corpo", etichetta: "Corpo", tipo: "numero", minimo: 1 }, { chiave: "colore", etichetta: "Testo", tipo: "colore" }, ...POSIZIONE,

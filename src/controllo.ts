@@ -80,6 +80,8 @@ export function controlla({ sito, immagini, media }: Progetto): Avviso[] {
       if (e.tipo === "modulo") {
         if (e.invio === "php" ? !e.destinatario : !e.servizio) di("da sistemare", "Il modulo non sa dove mandare i messaggi: scrivi l'email o l'indirizzo del servizio.", e.id);
         else if (e.invio === "php") di("consiglio", "Il modulo spedisce con PHP: controlla che il tuo hosting lo offra, e fai una prova dopo la pubblicazione.", e.id);
+        const casa = URL.canParse(sito.indirizzo) ? new URL(sito.indirizzo).hostname.replace(/^www\./, "") : "", da = e.mittente.split("@")[1]?.toLowerCase();
+        if (e.invio === "php" && da && casa && da !== casa && !casa.endsWith(`.${da}`)) di("consiglio", `I messaggi partono da una casella di ${da}, ma il sito è su ${casa}: di solito il server spedisce solo con le caselle del suo dominio.`, e.id);
         if (!e.campi.some((c) => c.tipo === "email" || c.tipo === "telefono")) di("consiglio", "Il modulo non chiede un'email o un telefono: non potrai rispondere.", e.id);
       }
       if (e.link?.startsWith("http:") && CON_LINK.has(e.tipo)) di("consiglio", "Il link usa http: prova con https, che è protetto.", e.id);

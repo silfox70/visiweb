@@ -66,7 +66,7 @@ export const mediaNuovo = (m: { file: string; esterno: string }): Nuovo<Media> =
 });
 export const codiceNuovo = (): Nuovo<Codice> => ({ tipo: "codice", larghezza: 400, altezza: 200, html: "<p>Scrivi qui il tuo codice</p>" });
 export const moduloNuovo = (): Nuovo<Modulo> => ({
-  tipo: "modulo", larghezza: 460, invia: "Invia", grazie: "Grazie! Ti risponderò presto.", invio: "php", destinatario: "", servizio: "",
+  tipo: "modulo", larghezza: 460, invia: "Invia", grazie: "Grazie! Ti risponderò presto.", invio: "php", destinatario: "", mittente: "", servizio: "",
   campi: [{ nome: "Nome", tipo: "riga", obbligatorio: true }, { nome: "Email", tipo: "email", obbligatorio: true }, { nome: "Messaggio", tipo: "lungo", obbligatorio: true }],
   carattere: "Helvetica", corpo: 16, peso: 400, colore: "#222222", sfondo: "#0b7a75", angoli: 5,
 });

@@ -15,6 +15,18 @@ export const HTACCESS = `# Da qui non si scarica nulla direttamente: ci pensa ${
   Deny from all
 </IfModule>
 `;
+/** Dal modo in cui una persona la scrive ("www.sito.it/Archivio/", un indirizzo, un percorso FTP) a "/Archivio". Null se non va bene. */
+export function cartellaSulServer(scritta: string, indirizzo: string): string | null {
+  let t = scritta.trim().replaceAll("\\", "/");
+  if (/^https?:\/\//i.test(t)) {
+    if (!URL.canParse(t)) return null;
+    try { t = decodeURIComponent(t.replace(/^https?:\/\/[^/]*/i, "").replace(/[?#].*$/, "")); } catch { return null; }
+  }
+  const parti = t.split("/").filter(Boolean), sito = URL.canParse(indirizzo) ? new URL(indirizzo).hostname : "";
+  if (parti.length > 1 && (/^www\.[^.]+\./i.test(parti[0]) || parti[0].toLowerCase() === sito)) parti.shift();
+  if (!parti.length || t.length > 500 || parti.some((p) => p.startsWith(".") || /[\0-\x1f]/.test(p))) return null;
+  return `/${parti.join("/")}`;
+}
 /** Una pagina protetta: chi non è entrato vede solo la richiesta della password. */
 export const paginaProtetta = (nome: string) => `<?php
 // Pagina riservata. Creata da VisiWeb.
@@ -34,6 +46,7 @@ const SALE = ${php(r.sale)};
 const GIRI = ${r.giri};
 const IMPRONTA = ${php(r.impronta)}; // della password: da qui non si può risalire
 const SPAZIO = ${r.spazio} * 1000000; // quanto possono occupare i file, in tutto
+const SFOGLIA = ${php(r.cartella ?? "")}; // una cartella che c'era già sul server: si guarda e si scarica, e basta
 define('CARTELLA', __DIR__ . '/${cartellaRiservata(r)}');
 const BISCOTTO = 'riservata_${r.sale.slice(0, 8)}';
 const FERMO = 3600; // dopo un'ora senza fare nulla si esce
@@ -57,7 +70,7 @@ function bene(array $dati = []): void {
 }
 function campo(string $nome, array $da): string {
     $v = $da[$nome] ?? '';
-    return is_string($v) ? substr($v, 0, 2000) : '';
+    return is_string($v) ? substr($v, 0, 8000) : '';
 }
 function sicura(): bool {
     $s = $_SERVER;
@@ -202,18 +215,91 @@ function pezzo(): int {
     return max(65536, min(4194304, (int) ($massimo * 0.9)));
 }
 function stato(): array {
-    return ['gettone' => $_SESSION['gettone'], 'file' => elenco(), 'occupato' => occupato(), 'spazio' => SPAZIO, 'pezzo' => pezzo()];
+    return ['gettone' => $_SESSION['gettone'], 'sfoglia' => basename(SFOGLIA), 'file' => elenco(), 'occupato' => occupato(), 'spazio' => SPAZIO, 'pezzo' => pezzo()];
 }
 
-/** Manda un file, anche a pezzi: i video ne hanno bisogno per poter andare avanti e indietro. */
+// ---------- La cartella che c'era già ----------
+// Qui si legge soltanto. Ogni percorso si risolve davvero prima di usarlo, collegamenti compresi: fuori da SFOGLIA non si arriva.
+
+function sotto(string $percorso, string $base): bool {
+    $base = rtrim($base, '/\\');
+    return $percorso === $base || strncmp($percorso, $base . DIRECTORY_SEPARATOR, strlen($base) + 1) === 0;
+}
+function radice(): string {
+    if (SFOGLIA === '') errore(404, 'Questa cartella non c\'è.');
+    // L'inizio del sito si ricava da dove sta questo file; dove non torna, lo dice il server.
+    $web = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
+    $qui = str_replace('\\', '/', __DIR__);
+    $inizi = [substr($qui, -strlen($web) ?: strlen($qui)) === $web ? substr($qui, 0, strlen($qui) - strlen($web)) : '', rtrim((string) ($_SERVER['DOCUMENT_ROOT'] ?? ''), '/\\')];
+    foreach ($inizi as $inizio) {
+        $p = $inizio === '' ? false : @realpath($inizio . SFOGLIA);
+        if ($p !== false && @is_dir($p)) return $p;
+    }
+    throw new RuntimeException('Non riesco ad aprire ' . SFOGLIA . ' sul server: controlla che il nome sia scritto uguale, maiuscole comprese. Se è giusto, è l\'hosting che non permette a PHP di leggerla.');
+}
+/** Un percorso viaggia in base64: sui server vecchi i nomi possono non essere in UTF-8. */
+function chiave(string $percorso): string {
+    return rtrim(strtr(base64_encode($percorso), '+/', '-_'), '=');
+}
+function daChiave(string $chiave): string {
+    $p = base64_decode(strtr($chiave, '-_', '+/'), true);
+    // Niente nomi che cominciano con un punto: né ".." né i file nascosti del server.
+    if ($p === false || strpos($p, "\0") !== false || preg_match('#(^|[/\\\\])\.#', $p)) errore(404, 'Questa cartella o questo file non c\'è.');
+    return trim($p, '/');
+}
+function percorsoVero(string $relativo): string {
+    $base = radice();
+    $p = @realpath($relativo === '' ? $base : "$base/$relativo");
+    $chiusa = realpath(CARTELLA);
+    if ($p === false || !sotto($p, $base) || ($chiusa !== false && sotto($p, $chiusa))) errore(404, 'Questa cartella o questo file non c\'è più.');
+    return $p;
+}
+function leggibile(string $nome): string {
+    if (preg_match('//u', $nome)) return $nome;
+    return function_exists('mb_convert_encoding') ? mb_convert_encoding($nome, 'UTF-8', 'Windows-1252') : preg_replace('/[\x80-\xff]/', '_', $nome);
+}
+function sfoglia(string $relativo): array {
+    $dove = percorsoVero($relativo);
+    $nomi = is_dir($dove) ? @scandir($dove) : false;
+    if ($nomi === false) errore(403, 'L\'hosting non permette a PHP di leggere questa cartella.');
+    $base = radice();
+    $chiusa = realpath(CARTELLA);
+    $voci = [];
+    foreach ($nomi as $n) {
+        $n = (string) $n;
+        if ($n[0] === '.') continue;
+        $p = "$dove/$n";
+        $vero = @is_link($p) ? @realpath($p) : $dove . DIRECTORY_SEPARATOR . $n;
+        if ($vero === false || !sotto($vero, $base) || ($chiusa !== false && sotto($vero, $chiusa))) continue;
+        $e = @is_dir($p);
+        if (!$e && !@is_file($p)) continue;
+        $voci[] = ['id' => chiave($relativo === '' ? $n : "$relativo/$n"), 'nome' => leggibile($n), 'cartella' => $e, 'grandezza' => $e ? 0 : (int) @filesize($p), 'quando' => (int) @filemtime($p)];
+    }
+    usort($voci, function ($a, $b) { return $b['cartella'] <=> $a['cartella'] ?: strnatcasecmp($a['nome'], $b['nome']); });
+    $percorso = [['id' => '', 'nome' => basename(SFOGLIA)]];
+    $fin = '';
+    foreach ($relativo === '' ? [] : explode('/', $relativo) as $x) {
+        $fin .= ($fin === '' ? '' : '/') . $x;
+        $percorso[] = ['id' => chiave($fin), 'nome' => leggibile($x)];
+    }
+    return ['percorso' => $percorso, 'voci' => $voci];
+}
+
+/** Manda un file, anche a pezzi: ne hanno bisogno i video, e i file grandi per riprendere da dove si erano interrotti. */
 function manda(string $file, string $tipo, string $nome, bool $scarica): void {
     session_write_close(); // intanto si può fare altro
     $f = @fopen($file, 'rb');
     if (!$f) errore(404, 'Questo file non c\'è più.');
-    $lungo = (int) fstat($f)['size'];
+    $com = fstat($f);
+    $lungo = (int) $com['size'];
+    $segno = '"' . dechex($lungo) . '-' . dechex((int) $com['mtime']) . '"';
+    header("ETag: $segno");
+    header('Last-Modified: ' . gmdate('D, d M Y H:i:s', (int) $com['mtime']) . ' GMT');
+    // Si riprende solo se il file è ancora quello di prima.
+    $stesso = in_array($_SERVER['HTTP_IF_RANGE'] ?? $segno, [$segno, gmdate('D, d M Y H:i:s', (int) $com['mtime']) . ' GMT'], true);
     $da = 0;
     $a = $lungo - 1;
-    if (preg_match('/^bytes=(\d*)-(\d*)$/D', $_SERVER['HTTP_RANGE'] ?? '', $m) && $m[1] . $m[2] !== '') {
+    if ($stesso && preg_match('/^bytes=(\d*)-(\d*)$/D', $_SERVER['HTTP_RANGE'] ?? '', $m) && $m[1] . $m[2] !== '') {
         if ($m[1] === '') $da = max(0, $lungo - (int) $m[2]);
         else { $da = (int) $m[1]; if ($m[2] !== '') $a = min($a, (int) $m[2]); }
         if ($da > $a) { http_response_code(416); header("Content-Range: bytes */$lungo"); exit; }
@@ -225,9 +311,11 @@ function manda(string $file, string $tipo, string $nome, bool $scarica): void {
     @set_time_limit(0);
     header("Content-Type: $tipo");
     header('Accept-Ranges: bytes');
+    header('X-Accel-Buffering: no'); // i file grandi passano, senza fermarsi sul disco del server
     header('Content-Length: ' . ($a - $da + 1));
     if ($scarica) header("Content-Security-Policy: sandbox; default-src 'none'");
     header('Content-Disposition: ' . ($scarica ? 'attachment' : 'inline') . '; filename="' . preg_replace('/[^\x20-\x7e]|["\\\\%]/', '_', $nome) . "\"; filename*=UTF-8''" . rawurlencode($nome));
+    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'HEAD') exit;
     fseek($f, $da);
     for ($resta = $a - $da + 1; $resta > 0 && !feof($f) && !connection_aborted(); $resta -= strlen($b)) {
         $b = (string) fread($f, min(262144, $resta));
@@ -328,7 +416,19 @@ try {
         manda("$dove.dati", 'application/octet-stream', $s['nome'], true);
     }
 
+    if (!$posta && isset($_GET['prendi'])) {
+        if (!dentro()) errore(401, 'Prima devi entrare.');
+        $dove = percorsoVero(daChiave(campo('prendi', $_GET)));
+        if (!is_file($dove)) errore(404, 'Questo file non c\'è più.');
+        manda($dove, 'application/octet-stream', leggibile(basename($dove)), true);
+    }
+
     $fai = campo('fai', $_GET);
+    if (!$posta && $fai === 'cartella') {
+        if (!dentro()) errore(401, 'Sei rimasto fermo a lungo: entra di nuovo.');
+        session_write_close();
+        bene(sfoglia(daChiave(campo('dove', $_GET))));
+    }
     if (!$posta) {
         if ($fai !== 'stato') { header('Location: ./'); exit; }
         if (!sicura()) errore(403, 'L\'area riservata funziona solo con https: apri il sito con https:// davanti.');

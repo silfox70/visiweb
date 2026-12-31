@@ -6,7 +6,7 @@ VisiWeb: editor visivo per pagine HTML e CSS, in TypeScript con Electron. Più p
 
 - `npm install`, poi `npm start` per avviarlo.
 - `node prove/NOME.mjs` prova il programma vero: `prova` (disegno), `progetto` (file), `caratteri` (font, usa la rete), `pagine`, `elementi` (gallerie, video, effetti; servono ImageMagick e ffmpeg), `disegno` (selezione, livelli, zoom, controllo), `pubblica` (server veri in locale, serve `pip install pyftpdlib asyncssh pyopenssl`), `claude` (MCP), `codice` (HTML e CSS a mano), `moduli` (finestre e moduli, serve `php`), `spazio` (righelli, griglia, fine pagina, miniature), `clic` ("Al clic", serve ffmpeg), `fasce`, `tabelle`. Prima `npm run build`; su Linux serve `LC_ALL=C.UTF-8`.
-- Per l'area riservata: `riservata` (dall'editor al sito servito da PHP), `forza` (prova a forzare il servizio), `chiudi` (che cosa resta sul server). Servono php e, per l'ultima, i server di `pubblica`.
+- Per l'area riservata: `riservata` (dall'editor al sito servito da PHP), `forza` (prova a forzare il servizio), `cartella` (una cartella già sul server), `chiudi` (che cosa resta sul server). Servono php e, per l'ultima, i server di `pubblica`.
 - `node prove/tutte.mjs [NOMI]` esegue le prove una dopo l'altra, anche su Windows. Con `VISIWEB_APP=percorso-del-programma` provano un pacchetto già fatto invece del sorgente.
 - `sh pacchetto-windows.sh cartella` e `sh pacchetto-linux.sh cartella` creano lo zip per Windows, e `.deb` e `.tar.gz` per Linux.
 - `sh pacchetto-mac.sh cartella` crea l'app per Mac.
@@ -20,6 +20,8 @@ I file da scaricare stanno in `media/` e si collegano con `file:nome.pdf`. La fa
 La finestra Informazioni prende la versione e l'autore da `package.json`; `costruisci.mjs` raccoglie le licenze delle librerie davvero incluse in `dist/licenze.txt`.
 
 L'area riservata (`src/riservata.ts`) è spenta finché non la si attiva per un sito, e da spenta non pubblica nulla. Da accesa genera `servizio-riservata.php` (PHP 7.3 o più recente, https) e la cartella `riservata-<nome a caso>`, con dentro le pagine protette, le risorse usate solo da loro e, in `dati/file`, i file caricati: nome a caso, senza estensione vera, quindi il server non può eseguirli. Nel progetto e sul server della password c'è solo l'impronta (PBKDF2). Il nome della cartella resta sempre lo stesso, anche spegnendo e riaccendendo il servizio.
+
+Se la persona la indica, l'area mostra anche una cartella che c'era già sul server (`SFOGLIA` nel PHP): solo lettura, a partire dall'inizio del sito, con ogni percorso risolto da `realpath` prima dell'uso. I file si mandano a blocchi, con `Range`, `ETag` e `If-Range` per riprendere i download interrotti.
 
 I colori e gli stili condivisi stanno in `src/stili.ts` (i conti) e `src/stili-finestra.ts` (la finestra). Ogni elemento tiene il suo valore vero e in più il legame (`usa`, `stile`): cambiando il colore del sito si aggiornano quelli legati, e chi cambia un valore a mano si slega.
 

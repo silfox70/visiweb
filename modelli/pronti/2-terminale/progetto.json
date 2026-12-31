@@ -1652,6 +1652,7 @@
      "grazie": "Ricevuto. Fine del messaggio.",
      "invio": "php",
      "destinatario": "",
+     "mittente": "",
      "servizio": "",
      "campi": [
       {

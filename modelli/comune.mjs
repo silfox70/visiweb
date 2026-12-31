@@ -28,7 +28,7 @@ export function attrezzi({ titoli, testi, inchiostro, accento, sopra = accento, 
       tipo: "raccolta", raccolta, x, y, larghezza, disposizione: "schede", colonne: 3, spazio: 32, foto: "", altezzaFoto: 220, intera: false, mostra: [], massimo: 0, carattere: titoli, corpo: 24, peso: 700, colore: inchiostro, coloreSopra: accento, sfondo: "#ffffff", vuoto: true, bordo: 0, coloreBordo: inchiostro, angoli: 0, margine: 0, ...o,
     }),
     modulo: (x, y, larghezza, o = {}) => ({
-      tipo: "modulo", x, y, larghezza, invia: "Invia il messaggio", grazie: "Grazie, ti risponderò presto.", invio: "php", destinatario: "", servizio: "",
+      tipo: "modulo", x, y, larghezza, invia: "Invia il messaggio", grazie: "Grazie, ti risponderò presto.", invio: "php", destinatario: "", mittente: "", servizio: "",
       campi: [{ nome: "Nome", tipo: "riga", obbligatorio: true }, { nome: "Email", tipo: "email", obbligatorio: true }, { nome: "Messaggio", tipo: "lungo", obbligatorio: true }],
       carattere: testi, corpo: 16, peso: 400, colore: inchiostro, sfondo: accento, angoli, ...o,
     }),

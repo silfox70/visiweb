@@ -7,6 +7,7 @@ import type { Profilo } from "./social.js";
 import { controlla, descrivi, grandezza, TROPPO } from "./controllo.js";
 import { usaRiservata, fileProgetto, tuttiGliElementi, videoEsterno } from "./modello.js";
 import "./ponte.js";
+import { cartellaSulServer } from "./riservata.js";
 import type { CampoModulo, Foto, Progetto, Riservata, Sito } from "./modello.js";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -168,10 +169,11 @@ export function chiediRiservata(sito: () => Sito, registra: () => void, accendi 
   campo("password").value = "";
   campo("mostra").checked = false;
   campo("spazio").value = String(r?.spazio ?? 1000);
+  campo("cartella").value = r?.cartella ?? "";
   $("riservata-password").textContent = r ? "Password nuova, vuoto per tenere quella che c'è" : "Password, almeno 10 caratteri";
   errore("");
   const adatta = () => {
-    for (const n of ["utente", "password", "mostra", "spazio"]) campo(n).disabled = !campo("attiva").checked;
+    for (const n of ["utente", "password", "mostra", "spazio", "cartella"]) campo(n).disabled = !campo("attiva").checked;
     campo("password").type = campo("mostra").checked ? "text" : "password";
   };
   campo("attiva").onchange = campo("mostra").onchange = adatta;
@@ -193,6 +195,8 @@ export function chiediRiservata(sito: () => Sito, registra: () => void, accendi 
       if (!s.riservata && !password) { errore("Scrivi una password di almeno 10 caratteri."); return; }
       if (password.trim() !== password) { errore("La password comincia o finisce con uno spazio: toglilo."); return; }
       if (!Number.isInteger(spazio) || spazio < 1 || spazio > 100_000) { errore("Lo spazio va da 1 a 100000 MB."); return; }
+      const scritta = campo("cartella").value.trim(), cartella = scritta ? cartellaSulServer(scritta, s.indirizzo) : undefined;
+      if (cartella === null) { errore("La cartella sul server si scrive come nell'indirizzo del sito, per esempio /ARCHIVIO. Non può essere il sito intero."); return; }
       let nuova = {};
       if (password) {
         alLavoro = true;
@@ -204,6 +208,7 @@ export function chiediRiservata(sito: () => Sito, registra: () => void, accendi 
       // Il segreto è il nome della cartella con i file: resta lo stesso, altrimenti sembrerebbero spariti.
       const era = s.riservata;
       s.riservata = { ...era, ...nuova, ...(era ? { segreto: era.segreto } : {}), attiva, utente, spazio } as Riservata;
+      if (cartella) s.riservata.cartella = cartella; else delete s.riservata.cartella;
       registra();
       finestra.close();
     };
