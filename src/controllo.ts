@@ -23,6 +23,7 @@ export function descrivi(e: Elemento, sito?: Sito): string {
     case "menu": return "Menù delle pagine";
     case "raccolta": return `${sito ? paroleDi(raccoltaDi(sito, e)).elenco : "Elenco"} ${e.id.split("-")[1]}`;
     case "social": return "Collegamenti ai social";
+    case "contatore": return "Contatore di visite";
     case "riquadro": return `Riquadro ${e.id.split("-")[1]}`;
     case "galleria": return `Galleria (${e.foto.length} foto)`;
     case "confronto": return "Prima e dopo";
@@ -77,6 +78,7 @@ export function controlla({ sito, immagini, media }: Progetto): Avviso[] {
       if (e.nascosto && !nascosti(sito, p).includes(e)) di("consiglio", "Doveva essere nascosto all'inizio, ma nessun clic lo mostra: per ora si vede sempre.", e.id);
       if (e.tipo === "pulsante" && contrasto(e.colore, e.sfondo) < 3) di("consiglio", "Il testo si legge male sul colore del pulsante.", e.id);
       if (e.tipo === "testo" && e.corpo < 12) di("consiglio", "Il testo è molto piccolo.", e.id);
+      if (e.tipo === "contatore") di("consiglio", "Il contatore conta con PHP, solo sul sito pubblicato e solo le pagine in cui si trova: controlla che il tuo hosting offra PHP, e fai una prova dopo la pubblicazione.", e.id);
       if (e.tipo === "modulo") {
         if (e.invio === "php" ? !e.destinatario : !e.servizio) di("da sistemare", "Il modulo non sa dove mandare i messaggi: scrivi l'email o l'indirizzo del servizio.", e.id);
         else if (e.invio === "php") di("consiglio", "Il modulo spedisce con PHP: controlla che il tuo hosting lo offra, e fai una prova dopo la pubblicazione.", e.id);

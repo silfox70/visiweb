@@ -5,6 +5,7 @@ import { regoleComuni } from "./dotazione.js";
 import type { Parte } from "./dotazione.js";
 import { cartellaRiservata, cartellaSulServer, piatto, SERVIZIO } from "./riservata.js";
 import { DATI, detto, fileVoci, foto as fotoDi, gruppiDi, nomeVoce, pagineConNome, raccoltaDi, SENZA_FOTO, schedaDi, sembraBlog, sistemaRaccolte, TIPI_DATO, MASSIMO_DATI, MASSIMO_VOCI, voceDi } from "./raccolte.js";
+import { CONTATORE } from "./contatore.js";
 import { NOMI_RETI, RETI } from "./icone-social.js";
 import { FORME, indirizzoSocial, segno, sopraMarca } from "./social.js";
 import type { Profilo } from "./social.js";
@@ -153,6 +154,23 @@ export interface MenuPagine extends Base {
   spazio: number;
   verticale: boolean;
 }
+export const ASPETTI_CONTATORE = ["cifre", "testo"] as const;
+/** Quante visite ha avuto il sito. Le conta il server (vedi contatore.ts): nell'editor si vede il numero di partenza. */
+export interface Contatore extends Base {
+  tipo: "contatore";
+  etichetta: string; // davanti al numero, anche vuota
+  aspetto: (typeof ASPETTI_CONTATORE)[number]; // ogni cifra nella sua casella, come nei siti di una volta, o un numero nel testo
+  minimo: number; // quante cifre almeno: gli zeri davanti
+  partenza: number;
+  allineamento: "left" | "center" | "right";
+  carattere: string;
+  corpo: number;
+  peso: number;
+  colore: string;
+  coloreCifre: string; // questi tre solo per le caselle
+  sfondo: string;
+  angoli: number;
+}
 /** Le icone dei social, ognuna con il suo link. */
 export interface Social extends Base {
   tipo: "social";
@@ -264,8 +282,8 @@ export interface VistaRaccolta extends Base {
 }
 export const VISTE = ["schede", "righe"] as const;
 export const MASSIMO_COLONNE = 12, MASSIMO_RIGHE = 500;
-export type Elemento = Social | VistaRaccolta | AreaRiservata | Fascia | Tabella | Modulo | MenuPagine | Testo | Immagine | Riquadro | Pulsante | Galleria | Confronto | Media | Codice;
-export const TIPI_ELEMENTO = ["testo", "immagine", "riquadro", "pulsante", "galleria", "confronto", "media", "codice", "menu", "modulo", "fascia", "tabella", "riservata", "raccolta", "social"] as const;
+export type Elemento = Contatore | Social | VistaRaccolta | AreaRiservata | Fascia | Tabella | Modulo | MenuPagine | Testo | Immagine | Riquadro | Pulsante | Galleria | Confronto | Media | Codice;
+export const TIPI_ELEMENTO = ["testo", "immagine", "riquadro", "pulsante", "galleria", "confronto", "media", "codice", "menu", "modulo", "fascia", "tabella", "riservata", "raccolta", "social", "contatore"] as const;
 
 /** Le proprietà che possono mancare, e per quali elementi. */
 export const FACOLTATIVE: Record<Elemento["tipo"] | "tutti", string[]> = {
@@ -273,7 +291,7 @@ export const FACOLTATIVE: Record<Elemento["tipo"] | "tutti", string[]> = {
   raccolta: ["gruppi", "solo", "vuoto"],
   immagine: ["angoli", "filtro", "ingrandisci"], riquadro: ["vuoto", "riempimento", "colore2", "direzione"], galleria: ["filtro"],
   fascia: ["nome", "vuoto", "riempimento", "colore2", "direzione", "immagine", "usa"], tabella: [], riservata: [],
-  menu: [], modulo: [], testo: ["stile"], pulsante: [], confronto: [], media: [], codice: [], social: [],
+  menu: [], modulo: [], testo: ["stile"], pulsante: [], confronto: [], media: [], codice: [], social: [], contatore: [],
 };
 
 /** Un file di font. Se i pesi sono diversi il font è variabile e li copre tutti. */
@@ -374,7 +392,7 @@ export const nuovaPaginaId = (s: Sito) => `p${Math.max(...s.pagine.map((p) => Nu
 
 /** Il nome del file di ogni pagina, senza estensione. La prima è sempre index. */
 export function nomiFile(s: Sito): Map<string, string> {
-  const nomi = new Map<string, string>(), presi = new Set(["index", "stile", "servizio-riservata"]);
+  const nomi = new Map<string, string>(), presi = new Set(["index", "stile", "servizio-riservata", "servizio-contatore", "servizio-contatore-dati"]);
   pagineConNome(s).forEach((p, i) => {
     const base = nomeFile(p.nome, "pagina");
     let nome = base;
@@ -535,7 +553,7 @@ export function facceUsate(s: Sito, p: Pagina): Set<Faccia> {
     if (!("carattere" in e) || e.manca) continue;
     const famiglia = s.font.find((f) => f.nome === e.carattere);
     if (!famiglia) continue;
-    const testo = e.tipo === "testo" ? e : e.tipo === "raccolta" ? { tratti: pezziVista(s, e), corsivo: false, maiuscolo: false } : e.tipo === "tabella" ? { tratti: pezziTabella(e), corsivo: false, maiuscolo: false } : { tratti: [{ testo: e.tipo === "menu" ? pagineMenu(s).map((x) => x.nome).join(" ") : e.tipo === "modulo" ? [e.invia, e.grazie, ...e.campi.flatMap((x) => [x.nome, ...(x.opzioni ?? [])])].join(" ") : e.tipo === "riservata" ? `${e.titolo} Nome utente Password Entra Esci Carica un file Scarica Elimina 0123456789` : e.testo }] as Tratto[], corsivo: false, maiuscolo: false };
+    const testo = e.tipo === "testo" ? e : e.tipo === "raccolta" ? { tratti: pezziVista(s, e), corsivo: false, maiuscolo: false } : e.tipo === "tabella" ? { tratti: pezziTabella(e), corsivo: false, maiuscolo: false } : { tratti: [{ testo: e.tipo === "menu" ? pagineMenu(s).map((x) => x.nome).join(" ") : e.tipo === "modulo" ? [e.invia, e.grazie, ...e.campi.flatMap((x) => [x.nome, ...(x.opzioni ?? [])])].join(" ") : e.tipo === "riservata" ? `${e.titolo} Nome utente Password Entra Esci Carica un file Scarica Elimina 0123456789` : e.tipo === "contatore" ? `${e.etichetta} 0123456789` : e.testo }] as Tratto[], corsivo: false, maiuscolo: false };
     for (const t of testo.tratti as (Tratto & { peso?: number })[]) {
       const corsivo = testo.corsivo || t.corsivo === true, peso = t.peso ?? (t.grassetto ? Math.max(700, e.peso) : e.peso);
       const giuste = famiglia.facce.filter((f) => f.corsivo === corsivo);
@@ -663,6 +681,9 @@ function tagElemento(s: Sito, e: Elemento, p: Pagina): string {
         "      <label>Password <input name=\"password\" type=\"password\" autocomplete=\"current-password\" required></label>",
         "      <button>Entra</button>", "    </fieldset>", "  </form>", "  <p role=\"status\"></p>", "</section>",
       ].join("\n");
+    case "contatore": // il numero vero lo mette sito.js, chiedendolo al server
+      return `<p id="${e.id}" class="contatore ${e.aspetto}" data-servizio="${CONTATORE}">${e.etichetta ? `<span>${sicuro(e.etichetta)}</span> ` : ""}<b role="img" aria-label="${e.partenza}" data-cifre="${e.minimo}">${
+        [...String(e.partenza).padStart(e.minimo, "0")].map((c) => `<i>${c}</i>`).join("")}</b></p>`;
     case "fascia":
       return `<div id="${e.id}" class="fascia"></div>`;
     case "tabella": {
@@ -704,7 +725,7 @@ export function videoEsterno(link: string): string | null {
 export const eAudio = (file: string) => /\.(mp3|m4a|ogg|wav)$/.test(file);
 const LATI = { left: "flex-start", center: "center", right: "flex-end" };
 /** Vero se l'altezza la decide il contenuto. */
-export const altezzaLibera = (e: Elemento) => e.tipo === "testo" || e.tipo === "modulo" || e.tipo === "tabella" || e.tipo === "raccolta" || e.tipo === "social" || (e.tipo === "galleria" && e.disposizione === "muratura");
+export const altezzaLibera = (e: Elemento) => e.tipo === "testo" || e.tipo === "modulo" || e.tipo === "tabella" || e.tipo === "raccolta" || e.tipo === "social" || e.tipo === "contatore" || (e.tipo === "galleria" && e.disposizione === "muratura");
 
 /** Le parti di sito.js che servono a una pagina. */
 /** In parallasse c'è lo sfondo, per una fascia; tutto l'elemento, per gli altri. */
@@ -720,6 +741,7 @@ export function partiScript(s: Sito, p: Pagina): Set<Parte> {
     if (!p.finestra && (apre(e.link) || (e.tipo === "testo" && e.tratti.some((t) => apre(t.link))) || (e.tipo === "tabella" && e.righe.some((x) => apre(x.link))))) parti.add("finestra");
     if (e.tipo === "modulo") parti.add("modulo");
     if (e.tipo === "riservata") parti.add("riservata");
+    if (e.tipo === "contatore") parti.add("contatore");
     if (e.entrata) parti.add("entrata");
     if (siMuove(e)) parti.add("parallasse");
     if ((e.tipo === "galleria" || e.tipo === "immagine") && e.ingrandisci && !siClicca(s, p, e)) parti.add("foto");
@@ -857,7 +879,7 @@ function sfondoRiquadro(e: Pick<Fascia, "colore" | "vuoto" | "riempimento" | "co
   }
 }
 
-const font = (s: Sito, e: Testo | Pulsante | MenuPagine | Modulo | Tabella | AreaRiservata | VistaRaccolta, interlinea: number) =>
+const font = (s: Sito, e: Testo | Pulsante | MenuPagine | Modulo | Tabella | AreaRiservata | VistaRaccolta | Contatore, interlinea: number) =>
   `${e.peso === 700 ? "bold " : e.peso === 400 ? "" : `${e.peso} `}${e.corpo}px/${interlinea} ${pilaFont(s, e.carattere)};`;
 
 function regoleElemento(s: Sito, e: Elemento): string[] {
@@ -909,6 +931,9 @@ function regoleElemento(s: Sito, e: Elemento): string[] {
     case "social":
       r.push("display: flex;", "flex-wrap: wrap;", ...(e.verticale ? ["flex-direction: column;", `align-items: ${LATI[e.allineamento]};`] : [`justify-content: ${LATI[e.allineamento]};`]), `gap: ${e.spazio}px;`, `color: ${e.colore};`);
       break;
+    case "contatore":
+      r.push("display: flex;", "flex-wrap: wrap;", "align-items: center;", `justify-content: ${LATI[e.allineamento]};`, "gap: 0.5em;", `font: ${font(s, e, 1.2)}`, `color: ${e.colore};`);
+      break;
     case "codice":
       r.push(`height: ${e.altezza}px;`);
       break;
@@ -923,7 +948,7 @@ function regoleElemento(s: Sito, e: Elemento): string[] {
       break;
   }
   if ("bordo" in e && e.bordo && e.tipo !== "raccolta") r.push(`border: ${e.bordo}px solid ${e.coloreBordo};`);
-  if ("angoli" in e && e.angoli && e.tipo !== "galleria" && e.tipo !== "modulo" && e.tipo !== "riservata" && e.tipo !== "raccolta") r.push(`border-radius: ${e.angoli}px;`);
+  if ("angoli" in e && e.angoli && e.tipo !== "galleria" && e.tipo !== "modulo" && e.tipo !== "riservata" && e.tipo !== "raccolta" && e.tipo !== "contatore") r.push(`border-radius: ${e.angoli}px;`);
   if (e.opacita !== undefined) r.push(`opacity: ${e.opacita / 100};`);
   if (e.davanti) r.push("z-index: 5;");
   if (e.rotazione) r.push(`rotate: ${e.rotazione}deg;`);
@@ -1010,6 +1035,10 @@ export function generaCss(s: Sito, p: Pagina, conFont = true): Riga[] {
     if (e.tipo === "menu") {
       blocco(`#${e.id} a`, ["color: inherit;", "text-decoration: none;"], e.id);
       blocco(`#${e.id} a:hover, #${e.id} a[aria-current]`, [`color: ${e.coloreQui};`, "text-decoration: underline;", "text-underline-offset: 0.35em;"], e.id);
+    }
+    if (e.tipo === "contatore") {
+      if (e.aspetto === "cifre") blocco(`#${e.id} i`, [`color: ${e.coloreCifre};`, `background-color: ${e.sfondo};`, ...(e.angoli ? [`border-radius: ${e.angoli}px;`] : [])], e.id);
+      if (conFont) blocco(`#${e.id}:not(.pronto)`, ["visibility: hidden;"], e.id); // finché il server non risponde; nell'editor si vede sempre
     }
     if (e.tipo === "social") {
       const piena = e.forma !== "semplice";
@@ -1296,6 +1325,15 @@ export function leggiSito(dato: unknown): Sito {
           corpo: num(e.corpo, "corpo", 1), peso: Math.min(1000, num(e.peso, "peso", 1)), colore: col(e.colore, "colore"), coloreQui: col(e.coloreQui, "colore della pagina aperta"),
           spazio: num(e.spazio, "spazio", 0), verticale: e.verticale === true,
         };
+      case "contatore": {
+        const cifra = (v: unknown, cosa: string, da: number, a: number) => (Number.isInteger(v) && (v as number) >= da && (v as number) <= a ? (v as number) : errore(cosa));
+        return {
+          ...base, tipo, etichetta: str(e.etichetta ?? "", "etichetta"), aspetto: uno(e.aspetto, ASPETTI_CONTATORE, "aspetto del contatore"),
+          minimo: cifra(e.minimo, "numero di cifre, da 1 a 9", 1, 9), partenza: cifra(e.partenza, "numero di partenza", 0, 999_999_999), allineamento: uno(e.allineamento, ["left", "center", "right"] as const, "allineamento"),
+          carattere: uno(e.carattere, caratteri, `carattere "${String(e.carattere)}" non presente nel progetto`), corpo: num(e.corpo, "corpo", 1), peso: Math.min(1000, num(e.peso, "peso", 1)),
+          colore: col(e.colore, "colore"), coloreCifre: col(e.coloreCifre, "colore delle cifre"), sfondo: col(e.sfondo, "sfondo"), angoli: num(e.angoli, "angoli", 0),
+        };
+      }
       case "social":
         return {
           ...base, tipo, profili: lista(e.profili, "profili").slice(0, 40).map((x): Profilo => {

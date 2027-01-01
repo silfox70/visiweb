@@ -8,7 +8,7 @@ import { DATI, DATI_SENZA_FOTO, leggiValore, nomeVoce, nuovaRaccolta, nuovoNumer
 import type { CampoRaccolta, Raccolta, Valore } from "./raccolte.js";
 import { controlla } from "./controllo.js";
 import { allunga, eFascia, porta, posti } from "./fasce.js";
-import type { Social, VistaRaccolta, StileTesto, AreaRiservata, Fascia, Tabella, Modulo, MenuPagine, Codice, Confronto, Elemento, Famiglia, Foto, Galleria, Immagine, Media, Pagina, Progetto, Pulsante, Risorse, Riquadro, Sito, Testo } from "./modello.js";
+import type { Contatore, Social, VistaRaccolta, StileTesto, AreaRiservata, Fascia, Tabella, Modulo, MenuPagine, Codice, Confronto, Elemento, Famiglia, Foto, Galleria, Immagine, Media, Pagina, Progetto, Pulsante, Risorse, Riquadro, Sito, Testo } from "./modello.js";
 import "./ponte.js";
 
 export type Esito<T> = { ok: T } | { errore: string };
@@ -69,6 +69,10 @@ export const moduloNuovo = (): Nuovo<Modulo> => ({
   tipo: "modulo", larghezza: 460, invia: "Invia", grazie: "Grazie! Ti risponderò presto.", invio: "php", destinatario: "", mittente: "", servizio: "",
   campi: [{ nome: "Nome", tipo: "riga", obbligatorio: true }, { nome: "Email", tipo: "email", obbligatorio: true }, { nome: "Messaggio", tipo: "lungo", obbligatorio: true }],
   carattere: "Helvetica", corpo: 16, peso: 400, colore: "#222222", sfondo: "#0b7a75", angoli: 5,
+});
+export const contatoreNuovo = (): Nuovo<Contatore> => ({
+  tipo: "contatore", larghezza: 320, etichetta: "Visitatori", aspetto: "cifre", minimo: 6, partenza: 0, allineamento: "center", carattere: "Helvetica", corpo: 20, peso: 400,
+  colore: "#222222", coloreCifre: "#ffffff", sfondo: "#000000", angoli: 0,
 });
 export const socialNuovo = (): Nuovo<Social> => ({
   tipo: "social", larghezza: 320, profili: (["instagram", "facebook", "youtube"] as const).map((rete) => ({ rete, indirizzo: "" })), forma: "tondo", marca: false, misura: 44, spazio: 12, verticale: false, allineamento: "left",
@@ -144,7 +148,7 @@ export function blogNuovo(s: Sito, come: Pagina): { raccolta: Raccolta; elenco: 
 }
 const BASI: Record<string, () => Omit<Elemento, "id" | "x" | "y">> = {
   raccolta: () => vistaNuova({ ...sitoVuoto() }, { id: "", nome: "", campi: [], voci: [] }), riservata: riservataNuova, fascia: fasciaNuova, tabella: tabellaNuova, testo: testoNuovo, pulsante: pulsanteNuovo, riquadro: riquadroNuovo, menu: menuNuovo, modulo: moduloNuovo, codice: codiceNuovo, galleria: () => galleriaNuova([]),
-  social: () => ({ ...socialNuovo(), profili: [] }), confronto: () => confrontoNuovo({ file: "", didascalia: "" }, { file: "", didascalia: "" }), media: () => mediaNuovo({ file: "", esterno: "" }),
+  contatore: contatoreNuovo, social: () => ({ ...socialNuovo(), profili: [] }), confronto: () => confrontoNuovo({ file: "", didascalia: "" }, { file: "", didascalia: "" }), media: () => mediaNuovo({ file: "", esterno: "" }),
 };
 
 type Dati = Record<string, unknown>;

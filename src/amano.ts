@@ -84,7 +84,7 @@ function riporta(s: Sito, e: Elemento, { prop, valore }: Dichiarazione): boolean
     }
     case "border-radius":
       if (e.tipo === "immagine" && n !== null && n >= 0) { if (n) e.angoli = n; else delete e.angoli; return true; }
-      return e.tipo !== "galleria" && e.tipo !== "modulo" && e.tipo !== "riservata" && metti("angoli", n, 0);
+      return e.tipo !== "galleria" && e.tipo !== "modulo" && e.tipo !== "riservata" && e.tipo !== "contatore" && metti("angoli", n, 0);
     case "gap": return e.tipo === "menu" && metti("spazio", n, 0);
     case "opacity": {
       const v = Number(valore);
@@ -204,7 +204,7 @@ export function tagAperti(t: string): string | null {
 
 /** Gli attributi che scrive l'editor: gli altri si conservano così come sono. */
 const NOSTRI = /^(id|href|src|alt|class|data-foto|data-finestra|data-mostra|data-suona|data-secondi|data-parallasse|data-alto|data-grazie|controls|loop|autoplay|muted|playsinline|preload|loading|referrerpolicy|allow|method|action|download|data-servizio)$/;
-const CLASSI = new Set(["galleria", "griglia", "muratura", "scorrimento", "confronto", "modulo", "fascia", "tabella", "riservata", "raccolta", "schede", "righe", "social"]);
+const CLASSI = new Set(["galleria", "griglia", "muratura", "scorrimento", "confronto", "modulo", "fascia", "tabella", "riservata", "raccolta", "schede", "righe", "social", "contatore", "cifre", "testo"]);
 
 /** Un documento uguale per il browser ma senza gli spazi che non contano, per confrontarli. */
 function pulito(d: ParentNode & Node): string {
@@ -350,6 +350,12 @@ export function daHtml(partenza: Sito, idPagina: string, scritto: string, risors
           return i ? [{ rete, indirizzo: i }] : [];
         });
         break;
+      case "contatore": { // si cambiano la scritta e il numero di partenza
+        const cifre = n.querySelector("b")?.textContent?.replace(/\s+/g, "") ?? "";
+        if (/^\d{1,9}$/.test(cifre)) e.partenza = Number(cifre); else guai.push("Nel contatore manca il numero di partenza, da 0 a 999999999.");
+        e.etichetta = n.querySelector("span")?.textContent?.replace(/\s+/g, " ").trim() ?? "";
+        break;
+      }
       case "riservata": e.titolo = n.querySelector("h2")?.textContent?.replace(/\s+/g, " ").trim() ?? ""; break;
       case "codice": e.html = n.innerHTML.replace(/^\n/, "").replace(/\n\s*$/, ""); break;
       case "modulo": {

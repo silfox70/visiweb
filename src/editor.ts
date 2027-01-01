@@ -5,9 +5,9 @@ import {
   senzaFermi, filePagina, NOME_DOCUMENTO, altezzaLibera, IMMAGINE_CSS, paginaDelLink, CARATTERI, CON_LINK, elementiDi, facceUsate, fileCss, generaCss, generaHtml, htmlTratti, inTesto, leggiSito, nomeFile, nomiFile, nuovaPaginaId, nuovoId,
   pesiDi, pilaFont, pesoVicino, regoleFaccia, sitoVuoto, testoPiano, tuttiGliElementi,
 } from "./modello.js";
-import type { VistaRaccolta, AreaRiservata, Fascia, Tabella, Modulo, MenuPagine, Elemento, Famiglia, Fondo, Foto, Progetto, Pulsante, Risorse, Sito, Testo } from "./modello.js";
+import type { Contatore, VistaRaccolta, AreaRiservata, Fascia, Tabella, Modulo, MenuPagine, Elemento, Famiglia, Fondo, Foto, Progetto, Pulsante, Risorse, Sito, Testo } from "./modello.js";
 import { applica, leggiNodo, leggiSelezione, mettiSelezione, sostituisci, tuttiHanno } from "./testi.js";
-import { schedaNuova, socialNuovo, blogNuovo, vistaNuova, riservataNuova, codiceNuovo, elencoNuovo, fasciaNuova, tabellaNuova, moduloNuovo, homeNuovo, menuNuovo, confrontoNuovo, eseguiStrumento, galleriaNuova, mediaNuovo, progettoVuoto, pulsanteNuovo, riquadroNuovo, testoNuovo } from "./strumenti.js";
+import { contatoreNuovo, schedaNuova, socialNuovo, blogNuovo, vistaNuova, riservataNuova, codiceNuovo, elencoNuovo, fasciaNuova, tabellaNuova, moduloNuovo, homeNuovo, menuNuovo, confrontoNuovo, eseguiStrumento, galleriaNuova, mediaNuovo, progettoVuoto, pulsanteNuovo, riquadroNuovo, testoNuovo } from "./strumenti.js";
 import { apriCaratteri, preparaCaratteri } from "./caratteri.js";
 import { preparaClaude } from "./claude.js";
 import { chiediLink } from "./link.js";
@@ -961,6 +961,7 @@ const AGGIUNTE: Record<string, () => Promise<void>> = {
     if (scelta) aggiungi({ ...mediaNuovo(scelta), id: nuovoId(sito, "media"), ...posto(640, 360) });
   },
   "piu-social": async () => { aggiungi({ ...socialNuovo(), id: nuovoId(sito, "social"), ...posto(320, 44) }); cambiaSocial(); },
+  "piu-contatore": async () => { aggiungi({ ...contatoreNuovo(), id: nuovoId(sito, "contatore"), ...posto(320, 34) }); (modulo.elements.namedItem("etichetta") as HTMLInputElement).select(); },
   "piu-modulo": async () => { aggiungi({ ...moduloNuovo(), id: nuovoId(sito, "modulo"), ...posto(460, 400) }); (modulo.elements.namedItem("destinatario") as HTMLElement).focus(); },
   "piu-fascia": async () => {
     concludi();
@@ -1158,7 +1159,7 @@ async function importaFont(file: File): Promise<void> {
     : `"${r.ok.famiglia.nome}" aggiunto al progetto.`);
 }
 
-function cambiaCarattere(e: Testo | Pulsante | MenuPagine | Modulo | Tabella | AreaRiservata | VistaRaccolta, carattere: string): void {
+function cambiaCarattere(e: Testo | Pulsante | MenuPagine | Modulo | Tabella | AreaRiservata | VistaRaccolta | Contatore, carattere: string): void {
   e.carattere = carattere;
   e.peso = pesoVicino(pesiDi(sito, carattere), e.peso);
   if (e.tipo === "tabella") for (const c of e.colonne) if (c.peso) c.peso = pesoVicino(pesiDi(sito, carattere), c.peso);
@@ -1334,6 +1335,7 @@ interface Campo {
   tipo: "numero" | "colore" | "testo" | "lungo" | "si" | (() => Record<string, string>);
   classe?: string;
   minimo?: number;
+  massimo?: number;
   passo?: number;
   base?: string | number | boolean; // il valore quando la proprietà manca
 }
@@ -1464,6 +1466,13 @@ const CAMPI: Record<Elemento["tipo"] | "pagina", Campo[]> = {
     { chiave: "linea", etichetta: "Linea", tipo: "numero", minimo: 0 }, { chiave: "coloreLinea", etichetta: "Colore linea", tipo: "colore" }, { chiave: "spazio", etichetta: "Spazio righe", tipo: "numero", minimo: 0 },
     ...POSIZIONE, { chiave: "intestazione", etichetta: "La prima riga fa da titolo delle colonne", tipo: "si", classe: "largo" },
   ],
+  contatore: [
+    { chiave: "etichetta", etichetta: "Scritta davanti", tipo: "testo", classe: "largo" },
+    { chiave: "aspetto", etichetta: "Aspetto", classe: "mezzo", tipo: () => ({ cifre: "Cifre in caselle", testo: "Numero semplice" }) }, { chiave: "allineamento", etichetta: "Allineato", classe: "mezzo", tipo: () => ({ left: "A sinistra", center: "Al centro", right: "A destra" }) },
+    { chiave: "partenza", etichetta: "Parte da (conta solo sul sito pubblicato)", tipo: "numero", minimo: 0, massimo: 999_999_999, passo: 1, classe: "largo" }, { chiave: "minimo", etichetta: "Quante cifre", tipo: "numero", minimo: 1, massimo: 9, passo: 1 },
+    ...CARATTERE, { chiave: "corpo", etichetta: "Corpo", tipo: "numero", minimo: 1 }, { chiave: "colore", etichetta: "Testo", tipo: "colore" },
+    { chiave: "coloreCifre", etichetta: "Cifre", tipo: "colore" }, { chiave: "sfondo", etichetta: "Caselle", tipo: "colore" }, { chiave: "angoli", etichetta: "Angoli", tipo: "numero", minimo: 0 }, ...POSIZIONE,
+  ],
   social: [
     { chiave: "forma", etichetta: "Forma", classe: "mezzo", tipo: () => ({ semplice: "Solo il segno", tondo: "In un tondo", quadro: "In un quadro" }) }, { chiave: "allineamento", etichetta: "Allineate", classe: "mezzo", tipo: () => ({ left: "A sinistra", center: "Al centro", right: "A destra" }) },
     { chiave: "misura", etichetta: "Misura", tipo: "numero", minimo: 4 }, { chiave: "spazio", etichetta: "Spazio", tipo: "numero", minimo: 0 },
@@ -1490,7 +1499,7 @@ const CAMPI: Record<Elemento["tipo"] | "pagina", Campo[]> = {
     { chiave: "sfondoSopra", etichetta: "Col mouse", tipo: "colore" }, ...BORDO, ...POSIZIONE, ALTEZZA,
   ],
 };
-const TITOLI = { pagina: "Pagina", testo: "Testo", immagine: "Immagine", riquadro: "Riquadro", pulsante: "Pulsante", galleria: "Galleria", confronto: "Prima e dopo", media: "Video o audio", codice: "Codice HTML", menu: "Menù delle pagine", modulo: "Modulo di contatto", fascia: "Fascia", tabella: "Tabella", riservata: "Area riservata", raccolta: "Elenco", social: "Collegamenti ai social" };
+const TITOLI = { pagina: "Pagina", testo: "Testo", immagine: "Immagine", riquadro: "Riquadro", pulsante: "Pulsante", galleria: "Galleria", confronto: "Prima e dopo", media: "Video o audio", codice: "Codice HTML", menu: "Menù delle pagine", modulo: "Modulo di contatto", fascia: "Fascia", tabella: "Tabella", riservata: "Area riservata", raccolta: "Elenco", social: "Collegamenti ai social", contatore: "Contatore di visite" };
 
 // "Annulla" e il codice a mano rifanno gli oggetti: il pannello deve lavorare su quelli vivi.
 const serieDi = new WeakMap<Elemento, number>();
@@ -1544,6 +1553,7 @@ function mostraProprieta(): void {
   // Il secondo colore e la direzione si vedono solo quando servono.
   if (e && "colore" in e && (e.tipo === "riquadro" || eFascia(e))) for (const [k, serve] of [["colore2", e.riempimento !== undefined], ["direzione", e.riempimento === "lineare"]] as const)
     (modulo.elements.namedItem(k) as HTMLElement).closest("label")!.hidden = !serve;
+  if (e?.tipo === "contatore") for (const k of ["coloreCifre", "sfondo", "angoli"]) (modulo.elements.namedItem(k) as HTMLElement).closest("label")!.hidden = e.aspetto !== "cifre";
   if (e?.tipo === "social") for (const [k, serve] of [["colore", !e.marca], ["sfondo", !e.marca && e.forma !== "semplice"], ["coloreSopra", !e.marca]] as const) (modulo.elements.namedItem(k) as HTMLElement).closest("label")!.hidden = !serve;
   mostraFormato();
 }
@@ -1815,7 +1825,7 @@ function mostraInsieme(): void {
   rifacendo = false;
 }
 
-function creaCampo({ chiave, etichetta, tipo, classe = "", minimo = 0, passo, base }: Campo): HTMLElement {
+function creaCampo({ chiave, etichetta, tipo, classe = "", minimo = 0, massimo, passo, base }: Campo): HTMLElement {
   const label = document.createElement("label"), nomeCampo = document.createElement("span");
   label.className = classe;
   nomeCampo.textContent = etichetta;
@@ -1828,7 +1838,7 @@ function creaCampo({ chiave, etichetta, tipo, classe = "", minimo = 0, passo, ba
   } else {
     c = document.createElement("input");
     c.type = { numero: "number", colore: "color", testo: "text", si: "checkbox" }[tipo];
-    if (tipo === "numero") { c.min = String(minimo); c.max = "20000"; if (passo) c.step = String(passo); }
+    if (tipo === "numero") { c.min = String(minimo); c.max = String(massimo ?? 20000); if (passo) c.step = String(passo); }
   }
   c.name = chiave;
   if (tipo === "si") { label.classList.add("spunta"); label.append(c, nomeCampo); } else label.append(nomeCampo, c);
@@ -1837,7 +1847,7 @@ function creaCampo({ chiave, etichetta, tipo, classe = "", minimo = 0, passo, ba
     const v = c.validity;
     if (e && eFascia(e) && chiave === "altezza") return; // sposta tutto ciò che sta sotto: si aspetta il numero intero
     if (tipo === "numero") {
-      if (c.value === "" || v.badInput || v.rangeUnderflow || v.rangeOverflow) return; // valore a metà: si aspetta
+      if (c.value === "" || v.badInput || v.rangeUnderflow || v.rangeOverflow || (passo === 1 && !Number.isInteger(Number(c.value)))) return; // valore a metà: si aspetta
       valori[chiave] = Number(c.value);
     } else if (chiave === "riservata" && (c as HTMLInputElement).checked && !sito.riservata?.attiva) {
       const { id } = pagina; // prima il servizio, poi la pagina: in mezzo il progetto non sarebbe valido

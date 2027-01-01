@@ -31,7 +31,7 @@ function chiedi(strumento: string, argomenti: unknown): Promise<Contenuto[]> {
   });
 }
 
-const server = new McpServer({ name: "editor-visivo", version: "1.7.1" }, {
+const server = new McpServer({ name: "editor-visivo", version: "1.8.0" }, {
   instructions:
     "VisiWeb disegna una pagina web a posizioni fisse, in pixel, con l'origine in alto a sinistra. " +
     "Il sito ha una o più pagine: gli strumenti lavorano su quella aperta, che cambi con vai_a_pagina. " +
@@ -42,6 +42,7 @@ const server = new McpServer({ name: "editor-visivo", version: "1.7.1" }, {
     "Per gallerie, confronti e video carica prima i file con carica_file. Prima di finire usa controlla_sito. " +
     "Per far scaricare un PDF o un altro file, caricalo con carica_file e usa il link \"file:nome.pdf\". " +
     "Il tipo riservata è il riquadro da cui la persona entra con la password, carica e scarica i suoi file: si può usare solo se ha attivato l'area riservata. " +
+    "Il contatore di visite conta con PHP solo sul sito pubblicato, e solo le pagine in cui si trova; un visitatore vale una volta al giorno. " +
     "Non puoi pubblicare il sito: lo fa la persona dal pulsante Pubblica. " +
     "Comincia da leggi_pagina. Dopo le modifiche guarda il risultato con schermata e correggi sovrapposizioni e testi tagliati. " +
     "La persona vede ogni modifica dal vivo e può annullarla. Salva solo se te lo chiede.",
@@ -102,6 +103,7 @@ const aspettoSpeciale = {
   campi: z.array(z.object({ nome: z.string(), tipo: z.enum(TIPI_CAMPO), obbligatorio: z.boolean().optional(), opzioni: z.array(z.string()).optional() })).optional().describe("Modulo di contatto"),
   invio: z.enum(["php", "servizio"]).optional().describe("Modulo: email dal server con PHP, o servizio esterno"), destinatario: z.string().optional().describe("Modulo php: chiedi l'email alla persona"), mittente: z.string().optional().describe("Modulo php: la casella da cui partono i messaggi, che deve esistere sul dominio del sito; vuoto per sito@dominio. Chiedila alla persona"), servizio: z.string().optional(),
   grazie: z.string().optional(), invia: z.string().optional().describe("Modulo: testo del pulsante"),
+  etichetta: z.string().optional().describe("Contatore di visite: la scritta davanti al numero"), aspetto: z.enum(["cifre", "testo"]).optional().describe("Contatore: ogni cifra in una casella come nei siti di una volta, o un numero semplice"), partenza: numero.optional().describe("Contatore: da che numero comincia; chiedilo alla persona"), minimo: numero.optional().describe("Contatore: quante cifre almeno"), coloreCifre: colore.optional().describe("Contatore a cifre; sfondo è il colore delle caselle"),
   profili: z.array(z.object({ rete: z.enum(NOMI_RETI as [string, ...string[]]), indirizzo: z.string().describe("Nome utente o indirizzo del profilo: chiedilo alla persona, non inventarlo") })).optional().describe("Social"),
   forma: z.enum(FORME).optional().describe("Social: solo il segno, in un tondo o in un quadro"), marca: z.boolean().optional().describe("Social: con i colori di ogni social"), misura: numero.optional().describe("Social: px di ogni icona"),
   titolo: z.string().optional().describe("Area riservata"),
@@ -140,7 +142,7 @@ strumento("schermata", "Fotografa la pagina come la vedrà chi visita il sito.",
   da_y: numero.optional().describe("Da che altezza partire, in px"), altezza: numero.optional().describe("Quanti px fotografare, al massimo 2400"),
 }, true);
 strumento("aggiungi_elementi", "Aggiunge testi, riquadri, pulsanti, fasce, tabelle, gallerie, confronti prima/dopo, video o audio (media) e codice HTML alla pagina aperta, sopra quelli esistenti. Restituisce gli id.", {
-  elementi: z.array(z.object({ tipo: z.enum(["testo", "riquadro", "pulsante", "galleria", "confronto", "media", "codice", "menu", "modulo", "fascia", "tabella", "riservata", "raccolta", "social"]), ...posto, ...aspettoTesto, ...aspettoRiquadro, ...effetti, ...aspettoSpeciale, descrizione: z.string().optional() })).min(1),
+  elementi: z.array(z.object({ tipo: z.enum(["testo", "riquadro", "pulsante", "galleria", "confronto", "media", "codice", "menu", "modulo", "fascia", "tabella", "riservata", "raccolta", "social", "contatore"]), ...posto, ...aspettoTesto, ...aspettoRiquadro, ...effetti, ...aspettoSpeciale, descrizione: z.string().optional() })).min(1),
 });
 strumento("aggiungi_immagine", "Aggiunge un'immagine da un file sul computer, oppure dai suoi dati.", {
   percorso: z.string().optional().describe("Percorso completo del file"),

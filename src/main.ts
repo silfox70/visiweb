@@ -14,6 +14,7 @@ import {
 import type { Famiglia, Progetto, Risorse, Sito } from "./modello.js";
 import { espandi } from "./raccolte.js";
 import { generaPhp, generaScript } from "./dotazione.js";
+import { CONTATORE, generaContatore } from "./contatore.js";
 import { cartellaRiservata, generaServizio, HTACCESS, paginaProtetta, piatto, SERVIZIO } from "./riservata.js";
 import type { Parte } from "./dotazione.js";
 import { anteprimaFont, catalogo, genericoNoto, scaricaFont } from "./googlefont.js";
@@ -87,7 +88,9 @@ function fileDelSito({ sito: disegno, immagini, font, media }: Progetto): Map<st
   }
   if (conFavicon(sito)) for (const [nome, b] of generaFavicon(daDati(immagini[sito.icona!]))) file.set(nome, b);
   if (parti.size) file.set("sito.js", Buffer.from(generaScript(parti)));
-  const php = generaPhp(sito, [...new Map(tuttiGliElementi(sito).map((e) => [e.id, e])).values()]); // le pagine di una scheda hanno lo stesso modulo
+  const diversi = [...new Map(tuttiGliElementi(sito).map((e) => [e.id, e])).values()]; // le pagine di una scheda hanno lo stesso modulo
+  const php = generaPhp(sito, diversi), contatore = generaContatore(diversi);
+  if (contatore) file.set(CONTATORE, Buffer.from(contatore));
   if (php) file.set("modulo.php", Buffer.from(php));
   const mappa = generaMappa(sito);
   if (mappa) file.set("sitemap.xml", Buffer.from(mappa));
@@ -100,7 +103,7 @@ function generati(disegno: Sito): string[] {
   const s = espandi(disegno);
   const nomi = nomiFile(s), chiusa = s.riservata && cartellaRiservata(s.riservata);
   return [...s.pagine.flatMap((p) => { const n = nomi.get(p.id)!; return protetta(s, p) ? [`${n}.php`, `${chiusa}/${n}.html`, `${chiusa}/${fileCss(n)}`] : [`${n}.html`, fileCss(n)]; }),
-    ...(s.riservata?.attiva ? [SERVIZIO, `${chiusa}/.htaccess`, `${chiusa}/index.html`] : []), "sito.js", "modulo.php", "sitemap.xml", ...(conFavicon(s) ? FAVICON : [])];
+    ...(s.riservata?.attiva ? [SERVIZIO, `${chiusa}/.htaccess`, `${chiusa}/index.html`] : []), "sito.js", "modulo.php", CONTATORE, "sitemap.xml", ...(conFavicon(s) ? FAVICON : [])];
 }
 /** I nomi che adesso devono sparire dalla parte pubblica, qualunque cosa ci fosse prima. */
 const daChiudere = (disegno: Sito) => {
@@ -618,7 +621,7 @@ function menu(): Menu {
       submenu: [
         clic("Testo", "piu-testo"), clic("Immagine…", "piu-immagine"), clic("Riquadro", "piu-riquadro"), clic("Pulsante", "piu-pulsante"), separa,
         clic("Fascia a tutta larghezza", "piu-fascia"), clic("Tabella", "piu-tabella"), clic("Elenco a righe", "piu-elenco"), clic("Elenco degli articoli", "piu-blog"), clic("Elenco del catalogo", "piu-catalogo"), separa,
-        clic("Galleria…", "piu-galleria"), clic("Prima e dopo…", "piu-confronto"), clic("Video o audio…", "piu-media"), clic("Collegamenti ai social…", "piu-social"), clic("Modulo di contatto", "piu-modulo"), clic("File da scaricare…", "piu-file"), clic("Codice HTML", "piu-codice"), separa, clic("Area riservata", "piu-riservata"),
+        clic("Galleria…", "piu-galleria"), clic("Prima e dopo…", "piu-confronto"), clic("Video o audio…", "piu-media"), clic("Collegamenti ai social…", "piu-social"), clic("Modulo di contatto", "piu-modulo"), clic("Contatore di visite", "piu-contatore"), clic("File da scaricare…", "piu-file"), clic("Codice HTML", "piu-codice"), separa, clic("Area riservata", "piu-riservata"),
       ],
     },
     {

@@ -4,7 +4,7 @@
 import { ridisponi } from "./raccolte.js";
 import type { Elemento, Modulo, Sito } from "./modello.js";
 
-export type Parte = "altezze" | "entrata" | "foto" | "scorrimento" | "confronto" | "finestra" | "modulo" | "azioni" | "riservata" | "parallasse";
+export type Parte = "altezze" | "entrata" | "foto" | "scorrimento" | "confronto" | "finestra" | "modulo" | "azioni" | "riservata" | "parallasse" | "contatore";
 type Regole = [selettore: string, regole: string[]];
 
 const ENTRATE: Record<string, string[]> = {
@@ -53,6 +53,14 @@ export function regoleComuni(elementi: Elemento[], parti: Set<Parte>, nascosti: 
     r.push([".riservata .barra", ["height: 10px;", "overflow: hidden;", "background: rgb(128 128 128 / 0.3);"]]);
     r.push([".riservata .barra span", ["display: block;", "width: 0;", "height: 100%;"]]);
     r.push([".riservata.sopra", ["outline: 3px dashed currentColor;", "outline-offset: 8px;"]]);
+  }
+  if (elementi.some((e) => e.tipo === "contatore")) {
+    r.push([".contatore b", ["display: inline-flex;", "font-weight: inherit;", "font-variant-numeric: tabular-nums;"]]);
+    r.push([".contatore i", ["font-style: normal;"]]);
+  }
+  if (elementi.some((e) => e.tipo === "contatore" && e.aspetto === "cifre")) {
+    r.push([".contatore.cifre b", ["gap: 2px;", "padding: 3px;", "background: #1a1a1a;", "border-radius: 3px;"]]);
+    r.push([".contatore.cifre i", ["min-width: 1.05em;", "padding: 0.12em 0;", "font-weight: 700;", "text-align: center;", "background-image: linear-gradient(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.04) 48%, rgb(0 0 0 / 0.55) 50%, rgb(0 0 0 / 0) 54%);", "box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);"]]);
   }
   if (elementi.some((e) => e.tipo === "modulo")) {
     r.push([".modulo label", ["display: grid;", "gap: 4px;"]]);
@@ -466,6 +474,28 @@ for (const area of document.querySelectorAll(".riservata")) {
   });
   if (location.protocol === "file:") esito.textContent = "L'area riservata funziona solo sul sito pubblicato.";
   else prova(async () => { const s = await chiedi("stato"); if (s.fuori) fuori(); else dentro(s); });
+}
+`,
+  contatore: `// Il contatore: la visita la conta il server, che risponde con il numero. Nessun cookie.
+{
+  const contatori = [...document.querySelectorAll(".contatore")];
+  const conta = async () => {
+    try {
+      const r = await fetch(contatori[0].dataset.servizio, { method: "POST", body: new URLSearchParams({ conta: navigator.webdriver ? "" : "1" }), credentials: "omit" }), v = await r.json();
+      if (!r.ok) throw new Error(v.errore);
+      for (const c of contatori) {
+        const n = v.numeri[c.id], cifre = c.querySelector("b");
+        if (n === undefined) continue;
+        cifre.replaceChildren(...[...String(n).padStart(Number(cifre.dataset.cifre), "0")].map((x) => { const i = document.createElement("i"); i.textContent = x; return i; }));
+        cifre.setAttribute("aria-label", n);
+        c.classList.add("pronto");
+      }
+    } catch (e) { console.warn("Il contatore resta nascosto: " + e.message); }
+  };
+  if (!contatori.length) ;
+  else if (!location.protocol.startsWith("http")) for (const c of contatori) c.classList.add("pronto"); // sul proprio computer non si conta: resta il numero di partenza
+  else if (document.prerendering) document.addEventListener("prerenderingchange", conta, { once: true });
+  else conta();
 }
 `,
   modulo: `// I moduli partono senza lasciare la pagina.

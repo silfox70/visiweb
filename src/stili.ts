@@ -110,6 +110,7 @@ function coloriDi(o: Portatore): [chiave: string, testo: boolean][] {
     case "testo": return [["colore", true]];
     case "pulsante": return [["colore", true], ["sfondo", false], ["sfondoSopra", false], ...(c.bordo ? [["coloreBordo", false] as [string, boolean]] : [])];
     case "menu": return [["colore", true], ["coloreQui", true]];
+    case "contatore": return [["colore", true], ...(c.aspetto === "cifre" ? [["coloreCifre", true], ["sfondo", false]] as [string, boolean][] : [])];
     case "modulo": case "riservata": return [["colore", true], ["sfondo", false]];
     case "raccolta": return [["colore", true], ["coloreSopra", true], ...(c.vuoto ? [] : [["sfondo", false] as [string, boolean]]), ...(c.bordo ? [["coloreBordo", false] as [string, boolean]] : [])];
     case "social": return c.marca ? [] : [["colore", c.forma === "semplice"], ...(c.forma === "semplice" ? [] : [["sfondo", false] as [string, boolean]]), ["coloreSopra", c.forma === "semplice"]];

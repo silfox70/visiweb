@@ -27,6 +27,8 @@ I colori e gli stili condivisi stanno in `src/stili.ts` (i conti) e `src/stili-f
 
 Chi usa il programma non legge mai la parola "raccolta": con `blog: true` è il Blog, altrimenti un Catalogo (le parole stanno in `paroleDi`). Nei progetti della 1.4 `blog` manca, e si capisce dai campi. Le raccolte stanno in `src/raccolte.ts` (tutto il ragionamento, senza grafica) e `src/raccolte-finestra.ts` (la finestra). Una scheda è una pagina normale con `raccolta`; i suoi elementi hanno `campo` e tengono il valore vero della voce che si vede, `voce`. `sincronizza` porta sulla voce ciò che si cambia sul disegno, `riempi` il contrario, e `espandi` crea il sito vero, con una pagina per voce: si usa solo quando si salva, si guarda l'anteprima o si pubblica. `ridisponi` sposta ciò che sta sotto a un testo più lungo: è la stessa funzione nell'editor e, copiata dentro a `sito.js`, nelle pagine pubblicate.
 
+Il contatore di visite (`src/contatore.ts`, prova `contatore`) genera `servizio-contatore.php`. Il conto sta in `servizio-contatore-dati.php`, che scrive solo il server: ripubblicare non lo azzera. Una visita vale una volta al giorno per visitatore, riconosciuto da un'impronta di indirizzo e browser fatta con una chiave che cambia ogni giorno; niente cookie, e gli indirizzi non si conservano.
+
 I collegamenti ai social stanno in `src/social.ts` (da un nome utente al link) e `src/icone-social.ts` (i disegni, da Simple Icons). Nel sito finiscono solo link e SVG: nessun codice dei social.
 
 La licenza è la GPL 3 (`LICENSE`), con un permesso in più per i siti creati (`ECCEZIONE.md`): se il programma copia nel sito qualcosa di nuovo, che sia coperto da quel testo.

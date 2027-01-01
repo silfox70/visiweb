@@ -14,6 +14,7 @@ Un editor visivo, libero e gratuito, per fare siti in HTML e CSS. Disegni la pag
 - Colori e stili di testo condivisi, font di Google, animazioni, parallasse.
 - HTML e CSS si possono anche scrivere a mano: il disegno si aggiorna.
 - Un'area riservata con password per caricare e scaricare file, e per sfogliare una cartella che hai già sul server (serve PHP).
+- Un contatore di visite che gira sul tuo server, senza cookie e senza servizi esterni (serve PHP).
 - Pubblicazione via SFTP, SSH, FTPS e FTP.
 - Un collegamento facoltativo con Claude, che può lavorare sulla pagina insieme a te. È spento finché non lo accendi.
 
@@ -25,10 +26,10 @@ I programmi pronti sono nella pagina delle [versioni](https://github.com/silfox7
 
 | Computer | File |
 | --- | --- |
-| Mac con Apple Silicon (M1 o più recente), macOS 13 o successivo | `VisiWeb-1.7.1-Mac.zip` |
-| Windows 10 o 11 a 64 bit | `VisiWeb-1.7.1-Windows.zip` |
-| Ubuntu, Debian e Mint a 64 bit | `VisiWeb-1.7.1-Linux.deb` |
-| Altri Linux a 64 bit | `VisiWeb-1.7.1-Linux.tar.gz` |
+| Mac con Apple Silicon (M1 o più recente), macOS 13 o successivo | `VisiWeb-1.8-Mac.zip` |
+| Windows 10 o 11 a 64 bit | `VisiWeb-1.8-Windows.zip` |
+| Ubuntu, Debian e Mint a 64 bit | `VisiWeb-1.8-Linux.deb` |
+| Altri Linux a 64 bit | `VisiWeb-1.8-Linux.tar.gz` |
 
 VisiWeb non è registrato presso Apple e Microsoft, quindi la prima volta il computer ti avvisa.
 
@@ -50,7 +51,7 @@ VisiWeb non è registrato presso Apple e Microsoft, quindi la prima volta il com
 Con Ubuntu, Debian o Mint apri il Terminale nella cartella del file e scrivi:
 
 ```sh
-sudo apt install ./VisiWeb-1.7.1-Linux.deb
+sudo apt install ./VisiWeb-1.8-Linux.deb
 ```
 
 Poi trovi VisiWeb tra le applicazioni. Con gli altri Linux estrai il `.tar.gz` e apri `visiweb`. Se la distribuzione blocca la protezione interna di Chromium, il programma non parte.
